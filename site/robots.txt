@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://autonomous-luca.pages.dev/sitemap.xml
