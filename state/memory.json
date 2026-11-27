@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "mode": "normal",
+  "consecutive_failures": 0,
+  "tools": [],
+  "rejected_ideas": [],
+  "cycles": 0,
+  "next_plan": ""
+}

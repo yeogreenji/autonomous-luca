@@ -1,0 +1,71 @@
+# Autonomous Luca 설정. 무료 한도는 자주 바뀌므로 숫자는 코드가 아니라 여기서만 바꾼다.
+
+site:
+  name: "생활 계산기 연구소"
+  # Cloudflare Pages 주소. 연결 후 실제 주소로 바꾸면 sitemap과 canonical에 반영된다.
+  base_url: "https://autonomous-luca.pages.dev"
+  language: "ko"
+
+models:
+  # 앞에서부터 시도. 계정에서 사용할 수 없는 모델(404)은 자동으로 건너뛴다.
+  light:   ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"]
+  strong:  ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3-flash-preview", "gemini-2.5-flash"]
+  # 독립 채점용. 코드를 쓰지 않은 다른 계열 모델이어야 한다.
+  judge:   ["gemma-4-27b-it", "gemma-4-12b-it", "gemma-3-27b-it"]
+
+quota:
+  # 하루 호출 상한(측정치보다 낮게 잡음). 하루 기준은 태평양 시간 자정.
+  daily_limit:
+    light: 120
+    strong: 8
+    judge: 200
+  min_interval_seconds: 15
+  max_retries: 4
+
+publishing:
+  max_new_tools_per_week: 2
+  max_fix_attempts: 2
+  kill_switch_consecutive_failures: 3
+
+gates:
+  max_page_kb: 200
+  min_test_cases: 5
+  min_quality_score: 7.0
+  min_seo_score: 90
+  allowed_script_hosts:
+    - "t1.daumcdn.net"            # 카카오 애드핏
+    - "pagead2.googlesyndication.com"  # 애드센스
+    - "static.cloudflareinsights.com"  # Cloudflare Web Analytics
+
+ads:
+  # 승인 후 단위 ID만 넣으면 모든 페이지 광고 슬롯에 반영된다. 비어 있으면 슬롯은 숨김.
+  adfit_unit: ""
+  adsense_client: ""
+  adsense_slot: ""
+  cf_analytics_token: ""
+
+topics:
+  # 수요가 꾸준한 한국어 생활 유틸리티 영역. 트렌드는 아이디어 참고용.
+  evergreen:
+    - "생활비·가계부 계산"
+    - "단위·날짜·시간 변환"
+    - "근무·급여 시간 계산(참고용)"
+    - "요리·레시피 분량 환산"
+    - "운동·걷기 기록 계산"
+    - "1인 가구 생활 체크리스트"
+    - "글자 수·텍스트 정리 도구"
+    - "여행 준비·환율 없는 예산 분배"
+  # 이 주제는 기획 단계와 G5에서 모두 차단한다.
+  banned_keywords:
+    - "진단"
+    - "처방"
+    - "복용량"
+    - "투자 추천"
+    - "종목"
+    - "코인 시세"
+    - "도박"
+    - "토토"
+    - "성인"
+    - "법률 상담"
+    - "소송"
+    - "대출 승인"

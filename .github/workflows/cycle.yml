@@ -1,0 +1,47 @@
+name: luca-cycle
+
+on:
+  schedule:
+    - cron: "7 0,12 * * *"   # 매일 09:07, 21:07 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: luca
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Self-test (gates must still work)
+        run: python -m pytest -q tests
+      - name: Run Luca
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m agent.main cycle
+      - name: Guard (agent may only change site/ and state/)
+        run: |
+          bad=$(git status --porcelain | awk '{print $2}' | grep -vE '^(site|state)/' || true)
+          if [ -n "$bad" ]; then echo "허용 범위 밖 변경: $bad"; git checkout -- . ; exit 1; fi
+      - name: Commit
+        run: |
+          git config user.name "luca-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site state
+          git diff --cached --quiet && exit 0
+          git commit -m "luca: cycle $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*10)); done
+          exit 1

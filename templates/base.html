@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | {{site_name}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonical}}">
+<meta name="robots" content="{{robots}}">
+<script type="application/ld+json">{{jsonld}}</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#5f5b53;--line:#dcd8cf;--accent:#1f5fbf;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#15161a;--ink:#ecebe7;--muted:#a7a39a;--line:#34363d;--accent:#7fa8ff;--card:#1d1f24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px;border-bottom:1px solid var(--line)}
+header.site a{color:var(--ink);text-decoration:none;font-weight:700}
+h1{font-size:1.6rem;line-height:1.3;margin:24px 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+#tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:24px}
+#tool input,#tool select,#tool textarea{width:100%;max-width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#tool button{font:inherit;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;margin-top:8px}
+#tool label{display:block;font-weight:600;margin:12px 0 4px}
+.explainer h2{font-size:1.2rem;margin-top:28px}
+.faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
+.ad-slot{margin:24px 0;min-height:0;text-align:center}
+.ad-slot:empty{display:none}
+.notice{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:32px}
+footer{font-size:.85rem;color:var(--muted);padding:24px 0}
+footer a{color:var(--muted)}
+{{tool_css}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a href="/">{{site_name}}</a></header>
+<main>
+<h1>{{h1}}</h1>
+<p class="lead">{{description}}</p>
+<section id="tool">
+{{tool_html}}
+</section>
+<div class="ad-slot" data-slot="mid">{{ad_mid}}</div>
+<article class="explainer">
+{{explainer_html}}
+</article>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<dl>
+{{faq_html}}
+</dl>
+</section>
+<div class="ad-slot" data-slot="bottom">{{ad_bottom}}</div>
+<p class="notice">이 도구와 설명은 AI가 작성하고 자동 테스트를 통과한 뒤 공개되었습니다. 계산 결과는 참고용이며, 중요한 결정 전에는 공식 기준을 확인하세요. 입력한 값은 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+</main>
+<footer>
+<a href="/">전체 도구</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · 마지막 업데이트 {{updated}}
+</footer>
+</div>
+<script>
+{{tool_js}}
+</script>
+{{analytics}}
+</body>
+</html>
