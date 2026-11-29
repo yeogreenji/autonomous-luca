@@ -127,7 +127,7 @@ def rebuild_index(mem: dict) -> None:
     live = [t for t in mem["tools"] if t.get("status") == "live"]
     live.sort(key=lambda t: t.get("created_at", ""), reverse=True)
     items = "\n".join(
-        f'<li><a href="/tools/{html.escape(t["slug"])}/">{html.escape(t["title"])}</a>'
+        f'<li><a href="tools/{html.escape(t["slug"])}/">{html.escape(t["title"])}</a>'
         f'<p>{html.escape(t.get("summary", ""))}</p></li>'
         for t in live
     ) or "<li>첫 도구를 준비하고 있습니다.</li>"
@@ -149,7 +149,7 @@ a{{color:var(--accent);font-weight:600}} li p{{margin:4px 0 0;color:var(--muted)
 <ul>
 {items}
 </ul>
-<footer><a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a></footer>
+<footer><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></footer>
 </div></body></html>
 """
     (config.SITE / "index.html").write_text(page, encoding="utf-8")

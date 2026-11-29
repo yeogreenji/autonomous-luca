@@ -29,7 +29,7 @@ def check(page_html: str, impl: dict, cfg: dict) -> GateResult:
     notice = soup.find(class_="notice")
     if not notice or "AI가 작성" not in notice.get_text():
         problems.append("AI 생성 고지 없음")
-    if not soup.find("a", href="/privacy.html"):
+    if not soup.find("a", href=lambda h: bool(h) and h.endswith("privacy.html")):
         problems.append("개인정보처리방침 링크 없음")
     slots = {d.get("data-slot") for d in soup.find_all(class_="ad-slot")}
     if not {"mid", "bottom"} <= slots:

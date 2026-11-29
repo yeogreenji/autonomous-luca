@@ -2,8 +2,8 @@
 
 site:
   name: "생활 계산기 연구소"
-  # Cloudflare Pages 주소. 연결 후 실제 주소로 바꾸면 sitemap과 canonical에 반영된다.
-  base_url: "https://autonomous-luca.pages.dev"
+  # GitHub Pages 주소. 도메인을 바꾸면 여기만 고치면 sitemap과 canonical에 반영된다.
+  base_url: "https://yeogreenji.github.io/autonomous-luca"
   language: "ko"
 
 models:

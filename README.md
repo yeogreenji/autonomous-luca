@@ -1,6 +1,6 @@
 # Autonomous Luca
 
-사람 검수 없이 한국어 생활 유틸리티(계산기·변환기·체크리스트)를 기획·제작·공개·개선하는 자율 에이전트입니다. 사람이 하던 검수는 자동 게이트가 대신합니다. 비용은 Gemini API 무료 티어, GitHub Actions(공개 레포 무료), Cloudflare Pages 무료 플랜 기준 0원입니다.
+사람 검수 없이 한국어 생활 유틸리티(계산기·변환기·체크리스트)를 기획·제작·공개·개선하는 자율 에이전트입니다. 사람이 하던 검수는 자동 게이트가 대신합니다. 비용은 Gemini API 무료 티어, GitHub Actions(공개 레포 무료), GitHub Pages 기준 0원입니다. 새 가입 없이 기존 GitHub 계정만 씁니다.
 
 ## 한 사이클
 
@@ -10,7 +10,7 @@
 4. **교차 검증** 같은 규칙으로 따로 다시 계산시켜 답이 일치하는 케이스만 남김
 5. **구현** Flash가 도구 본문만 작성. 페이지 틀·광고 슬롯·AI 고지는 템플릿이 고정
 6. **게이트** 하나라도 탈락하면 피드백과 함께 최대 2회 재작성, 그래도 탈락이면 `state/quarantine/`에 격리
-7. **공개** `site/`에 쓰고 목록·sitemap 갱신, 워크플로가 커밋·푸시 → Cloudflare Pages 자동 배포
+7. **공개** `site/`에 쓰고 목록·sitemap 갱신, 워크플로가 커밋·푸시 → `pages.yml`이 GitHub Pages로 자동 배포
 
 | 게이트 | 검사 |
 | --- | --- |
@@ -30,13 +30,14 @@
 
 ## 처음 한 번만 할 일
 
-1. 이 레포를 **공개(Public)** 로 둡니다. 공개 레포는 GitHub Actions 기본 러너가 무료입니다.
-2. Settings › Secrets and variables › Actions › New repository secret: 이름 `GEMINI_API_KEY`, 값은 Google AI Studio 키.
-3. Cloudflare 대시보드 › Workers & Pages › Create › Pages › Connect to Git → 이 레포 선택. Build command는 비우고, Build output directory는 `site`.
-4. 배포 주소가 `https://autonomous-luca.pages.dev`와 다르면 `config.yaml`의 `site.base_url`을 바꿉니다.
-5. Actions 탭에서 `luca-cycle`을 한 번 수동 실행(Run workflow)해 동작을 확인합니다.
+레포 생성, Pages 활성화는 끝났습니다. 남은 것은 하나입니다.
 
-이후에는 매일 09:07, 21:07(KST)에 제작 사이클, 03:37에 헬스체크가 돕니다.
+- Settings › Secrets and variables › Actions › New repository secret: 이름 `GEMINI_API_KEY`, 값은 Google AI Studio 키.
+
+사이트 주소: https://yeogreenji.github.io/autonomous-luca/
+매일 09:07, 21:07(KST)에 제작 사이클, 03:37에 헬스체크가 돕니다.
+
+호스팅 참고: GitHub Pages 약관은 온라인 상거래·SaaS 운영용 무료 호스팅을 금지합니다. 무료 도구에 광고를 붙이는 정도는 흔한 사용이지만 회색 지대입니다(추정). 수익이 커지면 Cloudflare Pages로 옮기고 `config.yaml`의 `base_url`만 바꾸면 됩니다.
 
 ## 수익화 연결(트래픽이 생긴 뒤)
 
