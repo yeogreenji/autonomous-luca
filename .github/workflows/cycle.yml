@@ -1,8 +1,8 @@
 name: luca-cycle
 
+# Gemini API 경로. GEMINI_API_KEY가 없으므로 예약 실행은 끄고 수동 실행만 남김.
+# 기본 운영은 Claude 예약 작업(CLAUDE.md)이 맡는다.
 on:
-  schedule:
-    - cron: "7 0,12 * * *"   # 매일 09:07, 21:07 KST
   workflow_dispatch:
 
 permissions:

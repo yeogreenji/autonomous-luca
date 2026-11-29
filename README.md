@@ -1,6 +1,6 @@
 # Autonomous Luca
 
-사람 검수 없이 한국어 생활 유틸리티(계산기·변환기·체크리스트)를 기획·제작·공개·개선하는 자율 에이전트입니다. 사람이 하던 검수는 자동 게이트가 대신합니다. 비용은 Gemini API 무료 티어, GitHub Actions(공개 레포 무료), GitHub Pages 기준 0원입니다. 새 가입 없이 기존 GitHub 계정만 씁니다.
+사람 검수 없이 한국어 생활 유틸리티(계산기·변환기·체크리스트)를 기획·제작·공개·개선하는 자율 에이전트입니다. 사람이 하던 검수는 자동 게이트가 대신합니다. 기본 운영은 **Claude 예약 작업**이 매일 한 번 `CLAUDE.md` 지침대로 기획·작성하고 `agent/manual.py`가 게이트·공개·기록을 맡습니다(API 키 불필요). Gemini 경로(`agent/main.py`, `cycle.yml`)는 키를 넣으면 쓸 수 있는 예비 경로입니다. 비용은 GitHub Actions(공개 레포 무료), GitHub Pages 기준 0원입니다. 새 가입 없이 기존 GitHub 계정만 씁니다.
 
 ## 한 사이클
 
@@ -30,12 +30,10 @@
 
 ## 처음 한 번만 할 일
 
-레포 생성, Pages 활성화는 끝났습니다. 남은 것은 하나입니다.
-
-- Settings › Secrets and variables › Actions › New repository secret: 이름 `GEMINI_API_KEY`, 값은 Google AI Studio 키.
+없습니다. 레포, Pages, 예약 작업 모두 설정돼 있습니다.
 
 사이트 주소: https://yeogreenji.github.io/autonomous-luca/
-매일 09:07, 21:07(KST)에 제작 사이클, 03:37에 헬스체크가 돕니다.
+매일 15:23(KST) Claude 예약 작업이 한 사이클을 돌고, 03:37에 헬스체크가 돕니다.
 
 호스팅 참고: GitHub Pages 약관은 온라인 상거래·SaaS 운영용 무료 호스팅을 금지합니다. 무료 도구에 광고를 붙이는 정도는 흔한 사용이지만 회색 지대입니다(추정). 수익이 커지면 Cloudflare Pages로 옮기고 `config.yaml`의 `base_url`만 바꾸면 됩니다.
 
