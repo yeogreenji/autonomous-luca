@@ -2,8 +2,28 @@
   "version": 1,
   "mode": "normal",
   "consecutive_failures": 0,
-  "tools": [],
+  "tools": [
+    {
+      "slug": "korean-age-calculator",
+      "title": "만 나이 계산기 (생일·연 나이·D-day)",
+      "summary": "생년월일과 기준일로 만 나이, 연 나이, 다음 생일까지 남은 날, 태어난 지 지난 날수를 계산합니다.",
+      "target_query": "만 나이 계산기",
+      "path": "/tools/korean-age-calculator/",
+      "status": "live",
+      "created_at": "2026-11-29T15:26:54+09:00",
+      "improved_at": null,
+      "quality": 8.0,
+      "problems": [
+        "결과에 세는 나이(연 나이+1)를 직접 보여주지 않아, 설명만 있고 사용자가 따로 계산해야 함",
+        "2023년 6월 만 나이 통일 시행 같은, 검색자가 궁금해할 법적 맥락 설명이 없음",
+        "예시가 사용법 문단 하나와 2월 29일생 사례뿐이고, 여러 생년월일을 비교하는 예시 표가 없음",
+        "'일부 법령에서 연 나이를 쓴다'고만 하고 어떤 경우(예: 청소년보호법, 병역법)인지 예를 들지 않아 막연함",
+        "기준일을 비우면 기기의 현지 날짜를 쓰므로, 자정 무렵이나 시간대가 다르면 결과가 하루 어긋날 수 있다는 점을 더 분명히 알려야 함"
+      ]
+    }
+  ],
   "rejected_ideas": [],
-  "cycles": 0,
-  "next_plan": ""
+  "cycles": 1,
+  "next_plan": "",
+  "last_run": "2026-11-29T15:26:54+09:00"
 }

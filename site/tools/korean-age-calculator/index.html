@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만 나이 계산기 (생일·연 나이·D-day) | 생활 계산기 연구소</title>
+<meta name="description" content="생년월일만 넣으면 오늘 기준 만 나이와 연 나이, 다음 생일까지 남은 날, 태어난 지 며칠인지 한 번에 계산합니다. 2월 29일생과 기준일 지정도 지원하는 참고용 도구입니다.">
+<link rel="canonical" href="https://yeogreenji.github.io/autonomous-luca/tools/korean-age-calculator/">
+<meta property="og:title" content="만 나이 계산기 (생일·연 나이·D-day)">
+<meta property="og:description" content="생년월일만 넣으면 오늘 기준 만 나이와 연 나이, 다음 생일까지 남은 날, 태어난 지 며칠인지 한 번에 계산합니다. 2월 29일생과 기준일 지정도 지원하는 참고용 도구입니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeogreenji.github.io/autonomous-luca/tools/korean-age-calculator/">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "만 나이 계산기 (생일·연 나이·D-day)", "description": "생년월일만 넣으면 오늘 기준 만 나이와 연 나이, 다음 생일까지 남은 날, 태어난 지 며칠인지 한 번에 계산합니다. 2월 29일생과 기준일 지정도 지원하는 참고용 도구입니다.", "url": "https://yeogreenji.github.io/autonomous-luca/tools/korean-age-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "만 나이와 연 나이는 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "만 나이는 생일이 지나야 한 살이 늘고, 연 나이는 해가 바뀌면 모두 한 살이 늘어납니다. 생일이 아직 안 지났다면 연 나이가 만 나이보다 1살 많습니다."}}, {"@type": "Question", "name": "생일 당일에는 몇 살로 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "생일 당일부터 한 살 늘어난 나이로 계산합니다. 다음 생일까지 남은 날은 0일로 표시됩니다."}}, {"@type": "Question", "name": "2월 29일생은 평년에 언제 나이를 먹나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 평년에는 3월 1일에 한 살이 늘어나는 것으로 계산합니다. 2월 28일까지는 이전 나이로 나옵니다."}}, {"@type": "Question", "name": "과거나 미래 특정 날짜의 나이도 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 기준일 칸에 원하는 날짜를 넣으면 그날 기준 만 나이와 연 나이가 나옵니다. 생년월일보다 이른 날짜는 계산하지 않습니다."}}, {"@type": "Question", "name": "백일이나 1000일은 어떻게 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "태어난 지 항목은 출생일을 0일로 셉니다. 태어난 날을 1일째로 세는 백일 기준이라면 표시된 날수에 1을 더해 비교하세요."}}]}]</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#5f5b53;--line:#dcd8cf;--accent:#1f5fbf;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#15161a;--ink:#ecebe7;--muted:#a7a39a;--line:#34363d;--accent:#7fa8ff;--card:#1d1f24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px;border-bottom:1px solid var(--line)}
+header.site a{color:var(--ink);text-decoration:none;font-weight:700}
+h1{font-size:1.6rem;line-height:1.3;margin:24px 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+#tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:24px}
+#tool input,#tool select,#tool textarea{width:100%;max-width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#tool button{font:inherit;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;margin-top:8px}
+#tool label{display:block;font-weight:600;margin:12px 0 4px}
+.explainer h2{font-size:1.2rem;margin-top:28px}
+.faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
+.ad-slot{margin:24px 0;min-height:0;text-align:center}
+.ad-slot:empty{display:none}
+.notice{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:32px}
+footer{font-size:.85rem;color:var(--muted);padding:24px 0}
+footer a{color:var(--muted)}
+.age-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:480px){.age-grid{grid-template-columns:1fr}}.age-field{display:flex;flex-direction:column;gap:4px;min-width:0}.age-field input{width:100%;box-sizing:border-box;min-width:0}#btn-calc{margin-top:12px;width:100%}.age-result{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:4px 14px}.age-result p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.age-result p:last-child{border-bottom:0}.age-result span{color:var(--muted)}.age-main strong{font-size:1.4em;color:var(--accent)}.age-hint{color:var(--muted);font-size:.9em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a href="../../">생활 계산기 연구소</a></header>
+<main>
+<h1>만 나이 계산기</h1>
+<p class="lead">생년월일만 넣으면 오늘 기준 만 나이와 연 나이, 다음 생일까지 남은 날, 태어난 지 며칠인지 한 번에 계산합니다. 2월 29일생과 기준일 지정도 지원하는 참고용 도구입니다.</p>
+<section id="tool">
+<div class="age-grid"><div class="age-field"><label for="in-birth">생년월일</label><input id="in-birth" type="date" min="1900-01-01" max="2100-12-31"></div><div class="age-field"><label for="in-base">기준일 (비우면 오늘)</label><input id="in-base" type="date" min="1900-01-01" max="2100-12-31"></div></div><button id="btn-calc" type="button">나이 계산하기</button><div class="age-result" aria-live="polite"><p class="age-main"><span>만 나이</span><strong id="out-age">-</strong></p><p><span>연 나이 (현재연도 − 출생연도)</span><strong id="out-year-age">-</strong></p><p><span>다음 생일까지</span><strong id="out-next">-</strong></p><p><span>태어난 지</span><strong id="out-days">-</strong></p></div><p class="age-hint">입력한 날짜는 이 브라우저 안에서만 계산되며 어디에도 저장되지 않습니다.</p>
+</section>
+<div class="ad-slot" data-slot="mid"></div>
+<article class="explainer">
+<h2>사용법</h2><p>생년월일을 고르고 나이 계산하기를 누르면 오늘 기준 만 나이가 나옵니다. 특정 날짜의 나이가 궁금하면 기준일을 지정하세요. 예를 들어 1990년 5월 15일생은 2026년 11월 29일 기준 만 36세이고, 다음 생일까지 167일이 남았으며 태어난 지 13,347일이 지났습니다. 서류 제출일, 시험 응시일, 계약일처럼 정해진 날의 나이를 확인할 때 기준일을 바꿔 보면 편합니다.</p><h2>계산 방식</h2><p>만 나이는 기준연도에서 출생연도를 뺀 뒤, 기준일이 그해 생일보다 앞서면 1을 더 뺍니다. 생일 당일부터 한 살이 늘어납니다. 연 나이는 생일과 상관없이 기준연도에서 출생연도만 뺀 값으로, 일부 법령에서 연 단위로 나이를 따질 때 쓰는 방식입니다. 예전에 흔히 쓰던 세는 나이는 연 나이에 1을 더한 값입니다.</p><p>2월 29일에 태어난 경우 평년에는 생일이 없으므로 이 계산기는 3월 1일에 한 살이 늘어나는 것으로 계산합니다. 그래서 2000년 2월 29일생은 2025년 2월 28일에는 만 24세, 3월 1일에는 만 25세로 나옵니다. 태어난 지 지난 날수는 출생일 당일을 0일로 셉니다. 백일처럼 태어난 날을 1일째로 세는 행사 날짜를 알고 싶다면 결과에 1을 더하세요.</p><h2>주의사항</h2><ul><li>결과는 참고용입니다. 기관이나 서류마다 나이 기준(만 나이, 연 나이)이 다를 수 있으니 해당 안내문을 함께 확인하세요.</li><li>기준일을 비우면 사용 중인 기기의 오늘 날짜를 씁니다. 기기 날짜가 틀리면 결과도 달라집니다.</li><li>입력한 생년월일은 서버로 보내지지 않고 브라우저 안에서만 계산됩니다.</li></ul>
+</article>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<dl>
+<dt>만 나이와 연 나이는 어떻게 다른가요?</dt><dd>만 나이는 생일이 지나야 한 살이 늘고, 연 나이는 해가 바뀌면 모두 한 살이 늘어납니다. 생일이 아직 안 지났다면 연 나이가 만 나이보다 1살 많습니다.</dd>
+<dt>생일 당일에는 몇 살로 나오나요?</dt><dd>생일 당일부터 한 살 늘어난 나이로 계산합니다. 다음 생일까지 남은 날은 0일로 표시됩니다.</dd>
+<dt>2월 29일생은 평년에 언제 나이를 먹나요?</dt><dd>이 계산기는 평년에는 3월 1일에 한 살이 늘어나는 것으로 계산합니다. 2월 28일까지는 이전 나이로 나옵니다.</dd>
+<dt>과거나 미래 특정 날짜의 나이도 볼 수 있나요?</dt><dd>네. 기준일 칸에 원하는 날짜를 넣으면 그날 기준 만 나이와 연 나이가 나옵니다. 생년월일보다 이른 날짜는 계산하지 않습니다.</dd>
+<dt>백일이나 1000일은 어떻게 확인하나요?</dt><dd>태어난 지 항목은 출생일을 0일로 셉니다. 태어난 날을 1일째로 세는 백일 기준이라면 표시된 날수에 1을 더해 비교하세요.</dd>
+</dl>
+</section>
+<div class="ad-slot" data-slot="bottom"></div>
+<p class="notice">이 도구와 설명은 AI가 작성하고 자동 테스트를 통과한 뒤 공개되었습니다. 계산 결과는 참고용이며, 중요한 결정 전에는 공식 기준을 확인하세요. 입력한 값은 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+</main>
+<footer>
+<a href="../../">전체 도구</a> · <a href="../../about.html">소개</a> · <a href="../../privacy.html">개인정보처리방침</a> · 마지막 업데이트 2026-11-29
+</footer>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function parse(v){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');
+    if(!m) return null;
+    var y=+m[1],mo=+m[2],d=+m[3];
+    var t=Date.UTC(y,mo-1,d), c=new Date(t);
+    if(c.getUTCFullYear()!==y||c.getUTCMonth()!==mo-1||c.getUTCDate()!==d) return null;
+    return {y:y,m:mo,d:d,t:t};
+  }
+  function leap(y){return (y%4===0&&y%100!==0)||y%400===0;}
+  function bdayT(y,m,d){
+    if(m===2&&d===29&&!leap(y)) return Date.UTC(y,2,1);
+    return Date.UTC(y,m-1,d);
+  }
+  function today(){
+    var n=new Date();
+    return {y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate(),t:Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
+  }
+  var DAY=86400000;
+  function fmt(n){return n.toLocaleString('ko-KR');}
+  function clear(msg){
+    $('out-age').textContent=msg;
+    $('out-year-age').textContent='-';$('out-next').textContent='-';$('out-days').textContent='-';
+  }
+  function calc(){
+    var bv=$('in-birth').value, tv=$('in-base').value;
+    if(!bv){clear('생년월일을 입력하세요');return;}
+    var b=parse(bv);
+    if(!b){clear('생년월일 형식이 올바르지 않습니다');return;}
+    var t=tv?parse(tv):today();
+    if(!t){clear('기준일 형식이 올바르지 않습니다');return;}
+    if(b.t>t.t){clear('생년월일이 기준일보다 늦습니다');return;}
+    var before=(t.m<b.m)||(t.m===b.m&&t.d<b.d);
+    var age=t.y-b.y-(before?1:0);
+    var yage=t.y-b.y;
+    var nb=bdayT(t.y,b.m,b.d);
+    if(nb<t.t) nb=bdayT(t.y+1,b.m,b.d);
+    var left=Math.round((nb-t.t)/DAY);
+    var lived=Math.round((t.t-b.t)/DAY);
+    $('out-age').textContent='만 '+fmt(age)+'세';
+    $('out-year-age').textContent=fmt(yage)+'세';
+    $('out-next').textContent=left===0?'0일 (오늘이 생일입니다)':fmt(left)+'일';
+    $('out-days').textContent=fmt(lived)+'일';
+  }
+  $('btn-calc').addEventListener('click',calc);
+  $('in-birth').addEventListener('change',function(){if($('in-birth').value)calc();});
+  $('in-base').addEventListener('change',function(){if($('in-birth').value)calc();});
+})();
+</script>
+
+</body>
+</html>
