@@ -32,6 +32,13 @@ def _ads(cfg: dict) -> tuple[str, str]:
             "<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>"
         )
         return "", tag
+    if ads.get("adsense_client"):
+        # 광고 단위가 없을 때는 자동 광고 스크립트만 넣는다(승인 전에도 무해).
+        client = html.escape(ads["adsense_client"], quote=True)
+        return "", (
+            f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client}" '
+            'crossorigin="anonymous"></script>'
+        )
     return "", ""
 
 

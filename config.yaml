@@ -40,7 +40,7 @@ gates:
 ads:
   # 승인 후 단위 ID만 넣으면 모든 페이지 광고 슬롯에 반영된다. 비어 있으면 슬롯은 숨김.
   adfit_unit: ""
-  adsense_client: ""
+  adsense_client: "ca-pub-3460345178700798"
   adsense_slot: ""
   cf_analytics_token: ""
 
