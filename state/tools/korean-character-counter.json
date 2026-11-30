@@ -1,0 +1,235 @@
+{
+  "spec": {
+    "slug": "korean-character-counter",
+    "title": "글자 수 세기",
+    "target_query": "글자수 세기",
+    "summary": "붙여 넣은 글의 공백 포함·제외 글자 수, 단어 수, 바이트(UTF-8, 한글 2바이트 방식)를 세고 자기소개서 같은 제한 글자 수 대비 남은 글자를 알려 줍니다.",
+    "inputs": [
+      {
+        "id": "in-text",
+        "label": "글 입력",
+        "type": "textarea",
+        "options": [],
+        "example": "안녕하세요 반갑습니다"
+      },
+      {
+        "id": "in-limit",
+        "label": "제한 글자 수(선택)",
+        "type": "number",
+        "options": [],
+        "example": "500"
+      },
+      {
+        "id": "in-basis",
+        "label": "제한 기준",
+        "type": "select",
+        "options": [
+          "with",
+          "without"
+        ],
+        "example": "with"
+      }
+    ],
+    "action_id": "btn-calc",
+    "outputs": [
+      {
+        "id": "out-chars",
+        "label": "공백 포함"
+      },
+      {
+        "id": "out-nospace",
+        "label": "공백 제외"
+      },
+      {
+        "id": "out-words",
+        "label": "단어 수"
+      },
+      {
+        "id": "out-utf8",
+        "label": "UTF-8 바이트"
+      },
+      {
+        "id": "out-bytes2",
+        "label": "한글 2바이트 방식"
+      },
+      {
+        "id": "out-remain",
+        "label": "제한 대비"
+      }
+    ],
+    "formula": "줄바꿈(\\r\\n, \\r)은 \\n 하나로 바꾼 뒤 센다. 글자는 유니코드 코드포인트 단위(Array.from). 공백 문자 = 스페이스(U+0020), 탭, 줄바꿈, NBSP(U+00A0), 전각 공백(U+3000). 공백 포함 = 줄바꿈을 뺀 모든 글자 수. 공백 제외 = 공백 문자를 뺀 글자 수. 단어 수 = 공백 문자로 나눈 비어 있지 않은 덩어리 수. UTF-8 바이트 = UTF-8 인코딩 길이(줄바꿈 1바이트). 한글 2바이트 방식 = 코드 0~127 문자 1바이트, 줄바꿈 2바이트, 그 밖의 문자 2바이트. 제한 대비: 제한 글자 수가 비면 '제한 없음', 1 미만이거나 정수가 아니면 안내 문구, 아니면 기준(with=공백 포함, without=공백 제외) 글자 수가 제한 이하이면 '(제한−글자 수)자 남음', 넘으면 '(글자 수−제한)자 초과'. 모두 정수, 반올림 없음. 숫자는 천 단위 쉼표.",
+    "test_cases": [
+      {
+        "name": "한글 문장",
+        "inputs": {
+          "in-text": "안녕하세요 반갑습니다"
+        },
+        "expect": {
+          "out-chars": "11자",
+          "out-nospace": "10자",
+          "out-words": "2단어",
+          "out-utf8": "31바이트",
+          "out-bytes2": "21바이트",
+          "out-remain": "제한 없음"
+        }
+      },
+      {
+        "name": "영문 문장",
+        "inputs": {
+          "in-text": "Hello world"
+        },
+        "expect": {
+          "out-chars": "11자",
+          "out-nospace": "10자",
+          "out-utf8": "11바이트",
+          "out-bytes2": "11바이트"
+        }
+      },
+      {
+        "name": "줄바꿈 포함",
+        "inputs": {
+          "in-text": "첫 줄\n둘째 줄"
+        },
+        "expect": {
+          "out-chars": "7자",
+          "out-nospace": "5자",
+          "out-words": "4단어",
+          "out-utf8": "18바이트",
+          "out-bytes2": "14바이트"
+        }
+      },
+      {
+        "name": "빈 값",
+        "inputs": {
+          "in-text": ""
+        },
+        "expect": {
+          "out-chars": "0자",
+          "out-nospace": "0자",
+          "out-words": "0단어",
+          "out-utf8": "0바이트"
+        }
+      },
+      {
+        "name": "공백 포함 제한 남음",
+        "inputs": {
+          "in-text": "가나다라마 바사",
+          "in-limit": "10",
+          "in-basis": "with"
+        },
+        "expect": {
+          "out-chars": "8자",
+          "out-remain": "2자 남음"
+        }
+      },
+      {
+        "name": "공백 제외 제한 초과",
+        "inputs": {
+          "in-text": "abc def",
+          "in-limit": "5",
+          "in-basis": "without"
+        },
+        "expect": {
+          "out-nospace": "6자",
+          "out-remain": "1자 초과"
+        }
+      },
+      {
+        "name": "제한과 정확히 같음",
+        "inputs": {
+          "in-text": "가나다",
+          "in-limit": "3",
+          "in-basis": "with"
+        },
+        "expect": {
+          "out-chars": "3자",
+          "out-remain": "0자 남음"
+        }
+      },
+      {
+        "name": "제한 0 입력",
+        "inputs": {
+          "in-text": "가나다",
+          "in-limit": "0",
+          "in-basis": "with"
+        },
+        "expect": {
+          "out-remain": "1 이상"
+        }
+      },
+      {
+        "name": "큰 수 4천 자",
+        "inputs": {
+          "in-text": "가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 가나다 "
+        },
+        "expect": {
+          "out-chars": "4,000자",
+          "out-nospace": "3,000자",
+          "out-words": "1,000단어",
+          "out-utf8": "10,000바이트",
+          "out-bytes2": "7,000바이트"
+        }
+      },
+      {
+        "name": "이모지",
+        "inputs": {
+          "in-text": "😀a"
+        },
+        "expect": {
+          "out-chars": "2자",
+          "out-utf8": "5바이트",
+          "out-bytes2": "3바이트"
+        }
+      },
+      {
+        "name": "탭 문자",
+        "inputs": {
+          "in-text": "a\tb"
+        },
+        "expect": {
+          "out-chars": "3자",
+          "out-nospace": "2자",
+          "out-words": "2단어"
+        }
+      },
+      {
+        "name": "공백만",
+        "inputs": {
+          "in-text": "   "
+        },
+        "expect": {
+          "out-chars": "3자",
+          "out-nospace": "0자",
+          "out-words": "0단어"
+        }
+      }
+    ]
+  },
+  "impl": {
+    "title": "글자 수 세기 (공백 포함·제외, 바이트)",
+    "description": "자기소개서·과제·게시글을 붙여 넣으면 공백 포함·제외 글자 수, 단어 수, UTF-8과 한글 2바이트 방식 바이트를 바로 세고, 제한 글자 수 대비 남은 글자도 알려 주는 참고용 도구입니다.",
+    "h1": "글자 수 세기",
+    "tool_html": "<div class=\"cc-field\"><label for=\"in-text\">글 입력</label><textarea id=\"in-text\" rows=\"9\" placeholder=\"여기에 자기소개서, 과제, 게시글 등을 붙여 넣으세요\"></textarea></div><div class=\"cc-row\"><div class=\"cc-field\"><label for=\"in-limit\">제한 글자 수 (선택)</label><input id=\"in-limit\" type=\"number\" min=\"1\" step=\"1\" inputmode=\"numeric\" placeholder=\"예: 500\"></div><div class=\"cc-field\"><label for=\"in-basis\">제한 기준</label><select id=\"in-basis\"><option value=\"with\">공백 포함</option><option value=\"without\">공백 제외</option></select></div></div><button id=\"btn-calc\" type=\"button\">글자 수 세기</button><div class=\"cc-result\" aria-live=\"polite\"><p class=\"cc-main\"><span>공백 포함</span><strong id=\"out-chars\">0자</strong></p><p class=\"cc-main\"><span>공백 제외</span><strong id=\"out-nospace\">0자</strong></p><p><span>제한 대비</span><strong id=\"out-remain\">제한 없음</strong></p><p><span>단어 수 (띄어쓰기 기준)</span><strong id=\"out-words\">0단어</strong></p><p><span>UTF-8 바이트 (한글 3바이트)</span><strong id=\"out-utf8\">0바이트</strong></p><p><span>한글 2바이트 방식 (줄바꿈 2바이트)</span><strong id=\"out-bytes2\">0바이트</strong></p></div><p class=\"cc-hint\">입력한 글은 이 브라우저 안에서만 세며, 어디로도 전송하거나 저장하지 않습니다.</p>",
+    "tool_css": ".cc-field{display:flex;flex-direction:column;gap:4px;min-width:0;margin-bottom:12px}.cc-field textarea,.cc-field input,.cc-field select{width:100%;box-sizing:border-box;min-width:0;font:inherit}.cc-field textarea{resize:vertical;min-height:180px;line-height:1.6}.cc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:480px){.cc-row{grid-template-columns:1fr}}#btn-calc{width:100%}.cc-result{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:4px 14px}.cc-result p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.cc-result p:last-child{border-bottom:0}.cc-result span{color:var(--muted)}.cc-main strong{font-size:1.3em;color:var(--accent)}.cc-over{color:var(--accent);text-decoration:underline}.cc-hint{color:var(--muted);font-size:.9em}",
+    "tool_js": "(function(){\n  function $(id){return document.getElementById(id);}\n  var WS=/[ \\t\\n 　]/;\n  function fmt(n){return n.toLocaleString('ko-KR');}\n  function count(t){\n    t=t.replace(/\\r\\n?/g,'\\n');\n    var cps=Array.from(t), chars=0, nos=0, kr=0, words=0, inWord=false;\n    for(var i=0;i<cps.length;i++){\n      var c=cps[i], code=c.codePointAt(0), ws=WS.test(c);\n      if(c!=='\\n') chars++;\n      if(!ws){nos++; if(!inWord){words++; inWord=true;}} else inWord=false;\n      kr += (c==='\\n') ? 2 : (code<128 ? 1 : 2);\n    }\n    var u8=0;\n    for(var j=0;j<cps.length;j++){var k=cps[j].codePointAt(0); u8 += k<0x80?1:k<0x800?2:k<0x10000?3:4;}\n    return {chars:chars,nos:nos,words:words,u8:u8,kr:kr};\n  }\n  function calc(){\n    var r=count($('in-text').value||'');\n    $('out-chars').textContent=fmt(r.chars)+'자';\n    $('out-nospace').textContent=fmt(r.nos)+'자';\n    $('out-words').textContent=fmt(r.words)+'단어';\n    $('out-utf8').textContent=fmt(r.u8)+'바이트';\n    $('out-bytes2').textContent=fmt(r.kr)+'바이트';\n    var lv=($('in-limit').value||'').trim(), out=$('out-remain');\n    out.classList.remove('cc-over');\n    if(lv===''){out.textContent='제한 없음';return;}\n    var n=Number(lv);\n    if(!isFinite(n)||n<1||Math.floor(n)!==n){out.textContent='제한 글자 수는 1 이상의 정수로 입력하세요';return;}\n    var basis=$('in-basis').value==='without'?r.nos:r.chars;\n    var label=$('in-basis').value==='without'?'공백 제외 ':'공백 포함 ';\n    if(basis<=n){out.textContent=label+fmt(n-basis)+'자 남음';}\n    else{out.textContent=label+fmt(basis-n)+'자 초과';out.classList.add('cc-over');}\n  }\n  $('btn-calc').addEventListener('click',calc);\n  $('in-text').addEventListener('input',calc);\n  $('in-limit').addEventListener('input',calc);\n  $('in-basis').addEventListener('change',calc);\n  calc();\n})();",
+    "explainer_html": "<h2>사용법</h2><p>세고 싶은 글을 입력 칸에 붙여 넣으면 글자 수가 바로 바뀝니다. 자기소개서처럼 분량 제한이 있다면 제한 글자 수와 기준(공백 포함 또는 공백 제외)을 고르세요. 남은 글자 수나 초과한 글자 수를 함께 보여 줍니다.</p><h2>계산 방식</h2><ul><li>공백 포함: 띄어쓰기와 탭은 세고, 줄바꿈(엔터)은 세지 않습니다.</li><li>공백 제외: 띄어쓰기, 탭, 줄바꿈, 전각 공백을 모두 빼고 셉니다.</li><li>단어 수: 공백으로 나뉜 덩어리 수입니다. '반갑습니다.'처럼 문장부호가 붙어도 한 단어로 셉니다.</li><li>UTF-8 바이트: 웹과 대부분의 시스템이 쓰는 방식으로 한글 1자는 3바이트, 영문·숫자·공백은 1바이트, 이모지는 보통 4바이트입니다.</li><li>한글 2바이트 방식: 예전 문자 메시지나 일부 입력 시스템처럼 영문·숫자·공백은 1바이트, 한글과 그 밖의 문자는 2바이트, 줄바꿈은 2바이트로 셉니다.</li></ul><p>예를 들어 '안녕하세요 반갑습니다'는 공백 포함 11자, 공백 제외 10자, 2단어, UTF-8 31바이트, 한글 2바이트 방식 21바이트입니다. 두 줄로 쓴 '첫 줄'과 '둘째 줄'은 공백 포함 7자, 공백 제외 5자입니다.</p><h2>주의사항</h2><ul><li>채용 사이트나 제출 시스템마다 줄바꿈을 1자나 2자로 세거나 바이트 계산을 다르게 할 수 있습니다. 제출처의 기준이 따로 있다면 그 기준이 우선이며, 이 결과는 참고용입니다.</li><li>이모지 중 여러 문자가 합쳐진 것(피부색, 가족 이모지 등)은 화면에는 하나로 보여도 2자 이상으로 셀 수 있습니다.</li><li>한도에 딱 맞추기보다 몇 자 여유를 두고 제출 화면에서 한 번 더 확인하는 것이 안전합니다.</li></ul>",
+    "faq": [
+      {
+        "q": "자기소개서 글자 수는 공백 포함인가요, 제외인가요?",
+        "a": "회사와 채용 사이트마다 다릅니다. 공고나 입력 화면에 적힌 기준을 확인하고, 이 도구에서 같은 기준을 골라 남은 글자 수를 보세요. 기준이 적혀 있지 않다면 공백 포함으로 맞춰 두는 편이 더 엄격해 안전합니다."
+      },
+      {
+        "q": "줄바꿈(엔터)도 글자 수에 들어가나요?",
+        "a": "이 도구의 공백 포함 글자 수에는 줄바꿈을 넣지 않습니다. 일부 사이트는 줄바꿈을 1자 또는 2자로 세므로, 문단을 많이 나눴다면 제출 화면의 글자 수와 차이가 날 수 있습니다."
+      },
+      {
+        "q": "바이트 수가 두 가지로 나오는 이유는 무엇인가요?",
+        "a": "한글 1자를 UTF-8에서는 3바이트, 예전 완성형(EUC-KR) 방식에서는 2바이트로 세기 때문입니다. 제출처가 'bytes'로 제한하면 어느 방식인지 확인하고 해당 값을 보세요."
+      },
+      {
+        "q": "입력한 글이 어딘가에 저장되나요?",
+        "a": "아니요. 글자 수는 이 브라우저 안에서만 계산하며 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력한 내용도 사라집니다."
+      }
+    ]
+  }
+}

@@ -13,3 +13,15 @@
 -   G4 독립 채점 통과 (8)
 - 공개: /tools/korean-age-calculator/
 - 모드 normal, 연속 실패 0회
+
+## 2026-11-30 15:28 KST · Claude 사이클
+
+- [Claude 예약 작업] new: korean-character-counter · 글자 수 세기 · 자기소개서·과제 분량 확인용 '글자수 세기' 검색 수요가 연중 꾸준하고, 공백 기준별 제한 대비 남은 글자와 두 가지 바이트 방식을 한 화면에 보여 주는 도구는 드물다.
+-   G6 발행량 통과
+-   G1 정적 통과
+-   G5 정책 통과
+-   G3 검색·접근성 통과 (100)
+-   G2 동작 통과 (100)
+-   G4 독립 채점 통과 (7.25)
+- 공개: /tools/korean-character-counter/
+- 모드 normal, 연속 실패 0회

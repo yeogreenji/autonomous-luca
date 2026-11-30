@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자 수 세기 (공백 포함·제외, 바이트) | 생활 계산기 연구소</title>
+<meta name="description" content="자기소개서·과제·게시글을 붙여 넣으면 공백 포함·제외 글자 수, 단어 수, UTF-8과 한글 2바이트 방식 바이트를 바로 세고, 제한 글자 수 대비 남은 글자도 알려 주는 참고용 도구입니다.">
+<link rel="canonical" href="https://yeogreenji.github.io/autonomous-luca/tools/korean-character-counter/">
+<meta property="og:title" content="글자 수 세기 (공백 포함·제외, 바이트)">
+<meta property="og:description" content="자기소개서·과제·게시글을 붙여 넣으면 공백 포함·제외 글자 수, 단어 수, UTF-8과 한글 2바이트 방식 바이트를 바로 세고, 제한 글자 수 대비 남은 글자도 알려 주는 참고용 도구입니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeogreenji.github.io/autonomous-luca/tools/korean-character-counter/">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "글자 수 세기 (공백 포함·제외, 바이트)", "description": "자기소개서·과제·게시글을 붙여 넣으면 공백 포함·제외 글자 수, 단어 수, UTF-8과 한글 2바이트 방식 바이트를 바로 세고, 제한 글자 수 대비 남은 글자도 알려 주는 참고용 도구입니다.", "url": "https://yeogreenji.github.io/autonomous-luca/tools/korean-character-counter/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "자기소개서 글자 수는 공백 포함인가요, 제외인가요?", "acceptedAnswer": {"@type": "Answer", "text": "회사와 채용 사이트마다 다릅니다. 공고나 입력 화면에 적힌 기준을 확인하고, 이 도구에서 같은 기준을 골라 남은 글자 수를 보세요. 기준이 적혀 있지 않다면 공백 포함으로 맞춰 두는 편이 더 엄격해 안전합니다."}}, {"@type": "Question", "name": "줄바꿈(엔터)도 글자 수에 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구의 공백 포함 글자 수에는 줄바꿈을 넣지 않습니다. 일부 사이트는 줄바꿈을 1자 또는 2자로 세므로, 문단을 많이 나눴다면 제출 화면의 글자 수와 차이가 날 수 있습니다."}}, {"@type": "Question", "name": "바이트 수가 두 가지로 나오는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "한글 1자를 UTF-8에서는 3바이트, 예전 완성형(EUC-KR) 방식에서는 2바이트로 세기 때문입니다. 제출처가 'bytes'로 제한하면 어느 방식인지 확인하고 해당 값을 보세요."}}, {"@type": "Question", "name": "입력한 글이 어딘가에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 글자 수는 이 브라우저 안에서만 계산하며 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력한 내용도 사라집니다."}}]}]</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#5f5b53;--line:#dcd8cf;--accent:#1f5fbf;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#15161a;--ink:#ecebe7;--muted:#a7a39a;--line:#34363d;--accent:#7fa8ff;--card:#1d1f24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px;border-bottom:1px solid var(--line)}
+header.site a{color:var(--ink);text-decoration:none;font-weight:700}
+h1{font-size:1.6rem;line-height:1.3;margin:24px 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+#tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:24px}
+#tool input,#tool select,#tool textarea{width:100%;max-width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#tool button{font:inherit;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;margin-top:8px}
+#tool label{display:block;font-weight:600;margin:12px 0 4px}
+.explainer h2{font-size:1.2rem;margin-top:28px}
+.faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
+.ad-slot{margin:24px 0;min-height:0;text-align:center}
+.ad-slot:empty{display:none}
+.notice{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:32px}
+footer{font-size:.85rem;color:var(--muted);padding:24px 0}
+footer a{color:var(--muted)}
+.cc-field{display:flex;flex-direction:column;gap:4px;min-width:0;margin-bottom:12px}.cc-field textarea,.cc-field input,.cc-field select{width:100%;box-sizing:border-box;min-width:0;font:inherit}.cc-field textarea{resize:vertical;min-height:180px;line-height:1.6}.cc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:480px){.cc-row{grid-template-columns:1fr}}#btn-calc{width:100%}.cc-result{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:4px 14px}.cc-result p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.cc-result p:last-child{border-bottom:0}.cc-result span{color:var(--muted)}.cc-main strong{font-size:1.3em;color:var(--accent)}.cc-over{color:var(--accent);text-decoration:underline}.cc-hint{color:var(--muted);font-size:.9em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a href="../../">생활 계산기 연구소</a></header>
+<main>
+<h1>글자 수 세기</h1>
+<p class="lead">자기소개서·과제·게시글을 붙여 넣으면 공백 포함·제외 글자 수, 단어 수, UTF-8과 한글 2바이트 방식 바이트를 바로 세고, 제한 글자 수 대비 남은 글자도 알려 주는 참고용 도구입니다.</p>
+<section id="tool">
+<div class="cc-field"><label for="in-text">글 입력</label><textarea id="in-text" rows="9" placeholder="여기에 자기소개서, 과제, 게시글 등을 붙여 넣으세요"></textarea></div><div class="cc-row"><div class="cc-field"><label for="in-limit">제한 글자 수 (선택)</label><input id="in-limit" type="number" min="1" step="1" inputmode="numeric" placeholder="예: 500"></div><div class="cc-field"><label for="in-basis">제한 기준</label><select id="in-basis"><option value="with">공백 포함</option><option value="without">공백 제외</option></select></div></div><button id="btn-calc" type="button">글자 수 세기</button><div class="cc-result" aria-live="polite"><p class="cc-main"><span>공백 포함</span><strong id="out-chars">0자</strong></p><p class="cc-main"><span>공백 제외</span><strong id="out-nospace">0자</strong></p><p><span>제한 대비</span><strong id="out-remain">제한 없음</strong></p><p><span>단어 수 (띄어쓰기 기준)</span><strong id="out-words">0단어</strong></p><p><span>UTF-8 바이트 (한글 3바이트)</span><strong id="out-utf8">0바이트</strong></p><p><span>한글 2바이트 방식 (줄바꿈 2바이트)</span><strong id="out-bytes2">0바이트</strong></p></div><p class="cc-hint">입력한 글은 이 브라우저 안에서만 세며, 어디로도 전송하거나 저장하지 않습니다.</p>
+</section>
+<div class="ad-slot" data-slot="mid"></div>
+<article class="explainer">
+<h2>사용법</h2><p>세고 싶은 글을 입력 칸에 붙여 넣으면 글자 수가 바로 바뀝니다. 자기소개서처럼 분량 제한이 있다면 제한 글자 수와 기준(공백 포함 또는 공백 제외)을 고르세요. 남은 글자 수나 초과한 글자 수를 함께 보여 줍니다.</p><h2>계산 방식</h2><ul><li>공백 포함: 띄어쓰기와 탭은 세고, 줄바꿈(엔터)은 세지 않습니다.</li><li>공백 제외: 띄어쓰기, 탭, 줄바꿈, 전각 공백을 모두 빼고 셉니다.</li><li>단어 수: 공백으로 나뉜 덩어리 수입니다. '반갑습니다.'처럼 문장부호가 붙어도 한 단어로 셉니다.</li><li>UTF-8 바이트: 웹과 대부분의 시스템이 쓰는 방식으로 한글 1자는 3바이트, 영문·숫자·공백은 1바이트, 이모지는 보통 4바이트입니다.</li><li>한글 2바이트 방식: 예전 문자 메시지나 일부 입력 시스템처럼 영문·숫자·공백은 1바이트, 한글과 그 밖의 문자는 2바이트, 줄바꿈은 2바이트로 셉니다.</li></ul><p>예를 들어 '안녕하세요 반갑습니다'는 공백 포함 11자, 공백 제외 10자, 2단어, UTF-8 31바이트, 한글 2바이트 방식 21바이트입니다. 두 줄로 쓴 '첫 줄'과 '둘째 줄'은 공백 포함 7자, 공백 제외 5자입니다.</p><h2>주의사항</h2><ul><li>채용 사이트나 제출 시스템마다 줄바꿈을 1자나 2자로 세거나 바이트 계산을 다르게 할 수 있습니다. 제출처의 기준이 따로 있다면 그 기준이 우선이며, 이 결과는 참고용입니다.</li><li>이모지 중 여러 문자가 합쳐진 것(피부색, 가족 이모지 등)은 화면에는 하나로 보여도 2자 이상으로 셀 수 있습니다.</li><li>한도에 딱 맞추기보다 몇 자 여유를 두고 제출 화면에서 한 번 더 확인하는 것이 안전합니다.</li></ul>
+</article>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<dl>
+<dt>자기소개서 글자 수는 공백 포함인가요, 제외인가요?</dt><dd>회사와 채용 사이트마다 다릅니다. 공고나 입력 화면에 적힌 기준을 확인하고, 이 도구에서 같은 기준을 골라 남은 글자 수를 보세요. 기준이 적혀 있지 않다면 공백 포함으로 맞춰 두는 편이 더 엄격해 안전합니다.</dd>
+<dt>줄바꿈(엔터)도 글자 수에 들어가나요?</dt><dd>이 도구의 공백 포함 글자 수에는 줄바꿈을 넣지 않습니다. 일부 사이트는 줄바꿈을 1자 또는 2자로 세므로, 문단을 많이 나눴다면 제출 화면의 글자 수와 차이가 날 수 있습니다.</dd>
+<dt>바이트 수가 두 가지로 나오는 이유는 무엇인가요?</dt><dd>한글 1자를 UTF-8에서는 3바이트, 예전 완성형(EUC-KR) 방식에서는 2바이트로 세기 때문입니다. 제출처가 &#x27;bytes&#x27;로 제한하면 어느 방식인지 확인하고 해당 값을 보세요.</dd>
+<dt>입력한 글이 어딘가에 저장되나요?</dt><dd>아니요. 글자 수는 이 브라우저 안에서만 계산하며 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력한 내용도 사라집니다.</dd>
+</dl>
+</section>
+<div class="ad-slot" data-slot="bottom"></div>
+<p class="notice">이 도구와 설명은 AI가 작성하고 자동 테스트를 통과한 뒤 공개되었습니다. 계산 결과는 참고용이며, 중요한 결정 전에는 공식 기준을 확인하세요. 입력한 값은 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+</main>
+<footer>
+<a href="../../">전체 도구</a> · <a href="../../about.html">소개</a> · <a href="../../privacy.html">개인정보처리방침</a> · 마지막 업데이트 2026-11-30
+</footer>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var WS=/[ \t\n 　]/;
+  function fmt(n){return n.toLocaleString('ko-KR');}
+  function count(t){
+    t=t.replace(/\r\n?/g,'\n');
+    var cps=Array.from(t), chars=0, nos=0, kr=0, words=0, inWord=false;
+    for(var i=0;i<cps.length;i++){
+      var c=cps[i], code=c.codePointAt(0), ws=WS.test(c);
+      if(c!=='\n') chars++;
+      if(!ws){nos++; if(!inWord){words++; inWord=true;}} else inWord=false;
+      kr += (c==='\n') ? 2 : (code<128 ? 1 : 2);
+    }
+    var u8=0;
+    for(var j=0;j<cps.length;j++){var k=cps[j].codePointAt(0); u8 += k<0x80?1:k<0x800?2:k<0x10000?3:4;}
+    return {chars:chars,nos:nos,words:words,u8:u8,kr:kr};
+  }
+  function calc(){
+    var r=count($('in-text').value||'');
+    $('out-chars').textContent=fmt(r.chars)+'자';
+    $('out-nospace').textContent=fmt(r.nos)+'자';
+    $('out-words').textContent=fmt(r.words)+'단어';
+    $('out-utf8').textContent=fmt(r.u8)+'바이트';
+    $('out-bytes2').textContent=fmt(r.kr)+'바이트';
+    var lv=($('in-limit').value||'').trim(), out=$('out-remain');
+    out.classList.remove('cc-over');
+    if(lv===''){out.textContent='제한 없음';return;}
+    var n=Number(lv);
+    if(!isFinite(n)||n<1||Math.floor(n)!==n){out.textContent='제한 글자 수는 1 이상의 정수로 입력하세요';return;}
+    var basis=$('in-basis').value==='without'?r.nos:r.chars;
+    var label=$('in-basis').value==='without'?'공백 제외 ':'공백 포함 ';
+    if(basis<=n){out.textContent=label+fmt(n-basis)+'자 남음';}
+    else{out.textContent=label+fmt(basis-n)+'자 초과';out.classList.add('cc-over');}
+  }
+  $('btn-calc').addEventListener('click',calc);
+  $('in-text').addEventListener('input',calc);
+  $('in-limit').addEventListener('input',calc);
+  $('in-basis').addEventListener('change',calc);
+  calc();
+})();
+</script>
+
+</body>
+</html>
