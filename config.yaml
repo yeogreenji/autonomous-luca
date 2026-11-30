@@ -23,7 +23,7 @@ quota:
   max_retries: 4
 
 publishing:
-  max_new_tools_per_week: 2
+  max_new_tools_per_week: 4
   max_fix_attempts: 2
   kill_switch_consecutive_failures: 3
 

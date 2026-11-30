@@ -50,12 +50,36 @@ def _analytics(cfg: dict) -> str:
     return f"<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon=\"{t}\"></script>"
 
 
+def _related(tools: list[dict]) -> str:
+    if not tools:
+        return ""
+    items = "".join(
+        f'<li><a href="../{html.escape(t["slug"], quote=True)}/">{html.escape(t["title"])}</a></li>' for t in tools[:6]
+    )
+    return f'<section class="related"><h2>다른 생활 도구</h2><ul>{items}</ul></section>'
+
+
+def rerender_all(mem: dict) -> int:
+    """공개된 모든 도구 페이지를 다시 렌더링해 서로 링크한다(내부 링크, 광고 설정 반영)."""
+    live = [t for t in mem["tools"] if t.get("status") == "live"]
+    n = 0
+    for t in live:
+        src = load_source(t["slug"])
+        out = config.TOOLS / t["slug"] / "index.html"
+        if not src or not out.exists():
+            continue
+        others = [o for o in live if o["slug"] != t["slug"]]
+        out.write_text(render(src["spec"], src["impl"], related=others), encoding="utf-8")
+        n += 1
+    return n
+
+
 def _fill(template: str, values: dict[str, str]) -> str:
     # 한 번에 치환해서, 모델이 쓴 내용 안의 {{...}}가 다시 치환되지 않게 한다.
     return re.sub(r"\{\{(\w+)\}\}", lambda m: values.get(m.group(1), ""), template)
 
 
-def render(spec: dict, impl: dict, robots: str = "index,follow") -> str:
+def render(spec: dict, impl: dict, robots: str = "index,follow", related: list[dict] | None = None) -> str:
     cfg = config.load()
     base = cfg["site"]["base_url"].rstrip("/")
     canonical = f"{base}/tools/{spec['slug']}/"
@@ -103,6 +127,7 @@ def render(spec: dict, impl: dict, robots: str = "index,follow") -> str:
         "ad_bottom": ad_bottom,
         "analytics": _analytics(cfg),
         "updated": now_kst().strftime("%Y-%m-%d"),
+        "related_html": _related(related or []),
     }
     template = (config.TEMPLATES / "base.html").read_text(encoding="utf-8")
     return _fill(template, values)
@@ -129,6 +154,7 @@ def publish(spec: dict, impl: dict, page_html: str) -> str:
 
 
 def rebuild_index(mem: dict) -> None:
+    rerender_all(mem)
     cfg = config.load()
     base = cfg["site"]["base_url"].rstrip("/")
     live = [t for t in mem["tools"] if t.get("status") == "live"]
