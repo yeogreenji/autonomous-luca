@@ -1,0 +1,227 @@
+{
+  "spec": {
+    "slug": "2027-holiday-leave-planner",
+    "title": "2027 연차 붙여 쉬기 계산기",
+    "target_query": "2027 연차 붙여쓰기",
+    "summary": "2027년에 연차를 쓰려는 날짜를 넣으면 앞뒤 주말·공휴일·대체공휴일까지 이어지는 연속 휴무 기간과 실제로 필요한 연차 일수를 계산합니다.",
+    "inputs": [
+      {
+        "id": "in-start",
+        "label": "연차 시작일",
+        "type": "date",
+        "options": [],
+        "example": "2027-09-13"
+      },
+      {
+        "id": "in-end",
+        "label": "연차 마지막 날(비우면 하루)",
+        "type": "date",
+        "options": [],
+        "example": "2027-09-17"
+      }
+    ],
+    "action_id": "btn-calc",
+    "outputs": [
+      {
+        "id": "out-leave",
+        "label": "필요한 연차"
+      },
+      {
+        "id": "out-total",
+        "label": "연속 휴무"
+      },
+      {
+        "id": "out-range",
+        "label": "휴무 기간"
+      },
+      {
+        "id": "out-breakdown",
+        "label": "구성"
+      },
+      {
+        "id": "out-eff",
+        "label": "연차 1일당 쉬는 날"
+      },
+      {
+        "id": "out-holidays",
+        "label": "포함된 공휴일"
+      }
+    ],
+    "formula": "공휴일 목록은 우주항공청 2027년 월력요항(한국천문연구원 달력자료) 기준 24일: 1/1, 2/6~2/8 설날, 2/9 대체, 3/1, 5/1 노동절, 5/3 대체, 5/5, 5/13, 6/6, 7/17, 7/19 대체, 8/15, 8/16 대체, 9/14~9/16 추석, 10/3, 10/4 대체, 10/9, 10/11 대체, 12/25, 12/27 대체(+2028-01-01 신정). 쉬는 날 = 토·일 또는 공휴일. 종료일이 비면 시작일과 같다. 입력 기간에서 시작해 바로 앞날이 쉬는 날이면 계속 앞으로, 바로 뒷날이 쉬는 날이면 계속 뒤로 넓힌다. 넓힌 기간의 날짜 수가 연속 휴무. 그중 토·일은 주말, 토·일이 아닌 공휴일은 평일 공휴일, 나머지 평일은 연차로 센다. 연차 1일당 쉬는 날 = 연속 휴무 ÷ 연차, 소수 첫째 자리 반올림(사사오입), 끝자리 0은 생략. 연차가 0이면 '연차 없이 쉼'. 입력은 2027-01-01~2027-12-31, 최대 61일. 시작일 없음·형식 오류·종료일이 더 빠름·2027년 밖·61일 초과는 out-leave에 안내 문구.",
+    "test_cases": [
+      {
+        "name": "추석 연차 2일",
+        "inputs": {
+          "in-start": "2027-09-13",
+          "in-end": "2027-09-17"
+        },
+        "expect": {
+          "out-leave": "2일",
+          "out-total": "9일",
+          "out-range": "2027년 9월 11일(토) ~ 2027년 9월 19일(일)",
+          "out-breakdown": "연차 2일 + 주말 4일 + 평일 공휴일 3일",
+          "out-eff": "4.5일",
+          "out-holidays": "추석 연휴, 추석"
+        }
+      },
+      {
+        "name": "설 연휴 뒤 연차 3일",
+        "inputs": {
+          "in-start": "2027-02-10",
+          "in-end": "2027-02-12"
+        },
+        "expect": {
+          "out-leave": "3일",
+          "out-total": "9일",
+          "out-range": "2027년 2월 6일(토) ~ 2027년 2월 14일(일)",
+          "out-breakdown": "연차 3일 + 주말 4일 + 평일 공휴일 2일",
+          "out-eff": "3일",
+          "out-holidays": "설날 연휴, 설날, 대체공휴일(설날)"
+        }
+      },
+      {
+        "name": "5월 초 연차 1일",
+        "inputs": {
+          "in-start": "2027-05-04",
+          "in-end": "2027-05-04"
+        },
+        "expect": {
+          "out-leave": "1일",
+          "out-total": "5일",
+          "out-range": "2027년 5월 1일(토) ~ 2027년 5월 5일(수)",
+          "out-breakdown": "연차 1일 + 주말 2일 + 평일 공휴일 2일",
+          "out-eff": "5일",
+          "out-holidays": "노동절, 대체공휴일(노동절), 어린이날"
+        }
+      },
+      {
+        "name": "10월 개천절~한글날 사이 4일",
+        "inputs": {
+          "in-start": "2027-10-05",
+          "in-end": "2027-10-08"
+        },
+        "expect": {
+          "out-leave": "4일",
+          "out-total": "10일",
+          "out-range": "2027년 10월 2일(토) ~ 2027년 10월 11일(월)",
+          "out-breakdown": "연차 4일 + 주말 4일 + 평일 공휴일 2일",
+          "out-eff": "2.5일",
+          "out-holidays": "개천절, 대체공휴일(개천절), 한글날, 대체공휴일(한글날)"
+        }
+      },
+      {
+        "name": "연말 연차가 다음 해로 이어짐",
+        "inputs": {
+          "in-start": "2027-12-28",
+          "in-end": "2027-12-31"
+        },
+        "expect": {
+          "out-leave": "4일",
+          "out-total": "9일",
+          "out-range": "2027년 12월 25일(토) ~ 2028년 1월 2일(일)",
+          "out-breakdown": "연차 4일 + 주말 4일 + 평일 공휴일 1일",
+          "out-eff": "2.3일",
+          "out-holidays": "기독탄신일, 대체공휴일(기독탄신일), 신정"
+        }
+      },
+      {
+        "name": "종료일 비움·공휴일만(연차 0일)",
+        "inputs": {
+          "in-start": "2027-01-01"
+        },
+        "expect": {
+          "out-leave": "0일",
+          "out-total": "3일",
+          "out-range": "2027년 1월 1일(금) ~ 2027년 1월 3일(일)",
+          "out-breakdown": "연차 0일 + 주말 2일 + 평일 공휴일 1일",
+          "out-eff": "연차 없이 쉼",
+          "out-holidays": "신정"
+        }
+      },
+      {
+        "name": "제헌절 뒤 연차 4일",
+        "inputs": {
+          "in-start": "2027-07-20",
+          "in-end": "2027-07-23"
+        },
+        "expect": {
+          "out-leave": "4일",
+          "out-total": "9일",
+          "out-range": "2027년 7월 17일(토) ~ 2027년 7월 25일(일)",
+          "out-breakdown": "연차 4일 + 주말 4일 + 평일 공휴일 1일",
+          "out-eff": "2.3일",
+          "out-holidays": "제헌절, 대체공휴일(제헌절)"
+        }
+      },
+      {
+        "name": "공휴일 없는 주",
+        "inputs": {
+          "in-start": "2027-06-07",
+          "in-end": "2027-06-11"
+        },
+        "expect": {
+          "out-leave": "5일",
+          "out-total": "9일",
+          "out-range": "2027년 6월 5일(토) ~ 2027년 6월 13일(일)",
+          "out-breakdown": "연차 5일 + 주말 4일 + 평일 공휴일 0일",
+          "out-eff": "1.8일",
+          "out-holidays": "현충일"
+        }
+      },
+      {
+        "name": "시작일 빈 값",
+        "inputs": {},
+        "expect": {
+          "out-leave": "시작일을 입력"
+        }
+      },
+      {
+        "name": "종료일이 더 빠름",
+        "inputs": {
+          "in-start": "2027-09-17",
+          "in-end": "2027-09-13"
+        },
+        "expect": {
+          "out-leave": "종료일이 시작일보다 빠릅니다"
+        }
+      },
+      {
+        "name": "2027년 밖 날짜",
+        "inputs": {
+          "in-start": "2026-12-30",
+          "in-end": "2026-12-31"
+        },
+        "expect": {
+          "out-leave": "2027년 날짜만"
+        }
+      }
+    ]
+  },
+  "impl": {
+    "title": "2027 연차 붙여 쉬기 계산기",
+    "description": "2027년 연차 쓸 날짜를 넣으면 앞뒤 주말·공휴일·대체공휴일까지 이어지는 연속 휴무 일수와 실제 필요한 연차, 연차 1일당 쉬는 날을 바로 계산합니다. 추석 9일·10월 10일 연휴 조합도 확인하세요.",
+    "h1": "2027 연차 붙여 쉬기 계산기",
+    "tool_html": "<div class=\"lv-grid\"><div class=\"lv-field\"><label for=\"in-start\">연차 시작일</label><input id=\"in-start\" type=\"date\" min=\"2027-01-01\" max=\"2027-12-31\"></div><div class=\"lv-field\"><label for=\"in-end\">연차 마지막 날 (하루만 쓰면 비워 두기)</label><input id=\"in-end\" type=\"date\" min=\"2027-01-01\" max=\"2027-12-31\"></div></div><button id=\"btn-calc\" type=\"button\">연속 휴무 계산하기</button><p class=\"lv-ex-title\">자주 찾는 조합 바로 넣기</p><div class=\"lv-ex\"><button type=\"button\" data-s=\"2027-02-10\" data-e=\"2027-02-12\">설 뒤 3일</button><button type=\"button\" data-s=\"2027-05-04\" data-e=\"2027-05-04\">5월 4일 하루</button><button type=\"button\" data-s=\"2027-09-13\" data-e=\"2027-09-17\">추석 2일</button><button type=\"button\" data-s=\"2027-10-05\" data-e=\"2027-10-08\">10월 4일</button><button type=\"button\" data-s=\"2027-12-28\" data-e=\"2027-12-31\">연말 4일</button></div><div class=\"lv-result\" aria-live=\"polite\"><p class=\"lv-main\"><span>연속 휴무</span><strong id=\"out-total\">-</strong></p><p><span>필요한 연차</span><strong id=\"out-leave\">-</strong></p><p><span>휴무 기간</span><strong id=\"out-range\">-</strong></p><p><span>구성</span><strong id=\"out-breakdown\">-</strong></p><p><span>연차 1일당 쉬는 날</span><strong id=\"out-eff\">-</strong></p><p><span>포함된 공휴일</span><strong id=\"out-holidays\">-</strong></p></div><p class=\"lv-hint\">주 5일(월~금) 근무, 관공서 공휴일을 모두 쉬는 경우를 기준으로 합니다. 입력값은 브라우저 안에서만 계산됩니다.</p>",
+    "tool_css": ".lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:480px){.lv-grid{grid-template-columns:1fr}}.lv-field{display:flex;flex-direction:column;gap:4px;min-width:0}.lv-field input{width:100%;box-sizing:border-box;min-width:0}#btn-calc{margin-top:12px;width:100%}.lv-ex-title{margin:14px 0 6px;color:var(--muted);font-size:.9em}.lv-ex{display:flex;flex-wrap:wrap;gap:6px}.lv-ex button{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:6px 12px;font-size:.9em}.lv-result{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:4px 14px}.lv-result p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.lv-result p:last-child{border-bottom:0}.lv-result span{color:var(--muted)}.lv-result strong{text-align:right;overflow-wrap:anywhere;min-width:0}.lv-main strong{font-size:1.4em;color:var(--accent)}.lv-hint{color:var(--muted);font-size:.9em}",
+    "tool_js": "(function(){\n  function $(id){return document.getElementById(id);}\n  var H={'2027-01-01':'신정','2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴','2027-02-09':'대체공휴일(설날)','2027-03-01':'3·1절','2027-05-01':'노동절','2027-05-03':'대체공휴일(노동절)','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-07-17':'제헌절','2027-07-19':'대체공휴일(제헌절)','2027-08-15':'광복절','2027-08-16':'대체공휴일(광복절)','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일(개천절)','2027-10-09':'한글날','2027-10-11':'대체공휴일(한글날)','2027-12-25':'기독탄신일','2027-12-27':'대체공휴일(기독탄신일)','2028-01-01':'신정'};\n  var DAY=86400000, W='일월화수목금토';\n  function pad(n){return (n<10?'0':'')+n;}\n  function key(t){var d=new Date(t);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}\n  function parse(v){\n    var m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(v||'');\n    if(!m) return null;\n    var y=+m[1],mo=+m[2],d=+m[3],t=Date.UTC(y,mo-1,d),c=new Date(t);\n    if(c.getUTCFullYear()!==y||c.getUTCMonth()!==mo-1||c.getUTCDate()!==d) return null;\n    return t;\n  }\n  function wd(t){return new Date(t).getUTCDay();}\n  function weekend(t){var w=wd(t);return w===0||w===6;}\n  function off(t){return weekend(t)||H.hasOwnProperty(key(t));}\n  function label(t){var d=new Date(t);return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일('+W[d.getUTCDay()]+')';}\n  function fmt(n){return n.toLocaleString('ko-KR');}\n  var OUT=['out-leave','out-total','out-range','out-breakdown','out-eff','out-holidays'];\n  function clear(msg){OUT.forEach(function(id){$(id).textContent='-';});$('out-leave').textContent=msg;}\n  var MIN=Date.UTC(2027,0,1), MAX=Date.UTC(2027,11,31);\n  function calc(){\n    var sv=$('in-start').value, ev=$('in-end').value;\n    if(!sv){clear('연차 시작일을 입력하세요');return;}\n    var s=parse(sv);\n    if(s===null){clear('시작일 형식이 올바르지 않습니다');return;}\n    var e=ev?parse(ev):s;\n    if(e===null){clear('종료일 형식이 올바르지 않습니다');return;}\n    if(s<MIN||s>MAX||e<MIN||e>MAX){clear('2027년 날짜만 계산할 수 있습니다');return;}\n    if(e<s){clear('종료일이 시작일보다 빠릅니다');return;}\n    if(e-s>60*DAY){clear('기간은 61일 이내로 입력하세요');return;}\n    var a=s,b=e;\n    while(off(a-DAY)) a-=DAY;\n    while(off(b+DAY)) b+=DAY;\n    var total=0,leave=0,wk=0,hol=0,names=[];\n    for(var t=a;t<=b;t+=DAY){\n      total++;\n      var k=key(t);\n      if(H.hasOwnProperty(k)&&names.indexOf(H[k])<0) names.push(H[k]);\n      if(weekend(t)) wk++; else if(H.hasOwnProperty(k)) hol++; else leave++;\n    }\n    $('out-leave').textContent=fmt(leave)+'일';\n    $('out-total').textContent=fmt(total)+'일';\n    $('out-range').textContent=label(a)+' ~ '+label(b);\n    $('out-breakdown').textContent='연차 '+fmt(leave)+'일 + 주말 '+fmt(wk)+'일 + 평일 공휴일 '+fmt(hol)+'일';\n    $('out-eff').textContent=leave?fmt(Math.round(total*10/leave)/10)+'일':'연차 없이 쉼';\n    $('out-holidays').textContent=names.length?names.join(', '):'없음';\n  }\n  $('btn-calc').addEventListener('click',calc);\n  $('in-start').addEventListener('change',calc);\n  $('in-end').addEventListener('change',calc);\n  var ex=document.querySelectorAll('[data-s]');\n  for(var i=0;i<ex.length;i++){ex[i].addEventListener('click',function(){$('in-start').value=this.getAttribute('data-s');$('in-end').value=this.getAttribute('data-e');calc();});}\n})();\n",
+    "explainer_html": "<h2>사용법</h2><p>2027년에 연차를 쓰려는 첫날과 마지막 날을 고르고 계산하기를 누르면, 그 앞뒤로 붙는 주말과 공휴일까지 합쳐 실제로 며칠을 이어서 쉬는지 보여 줍니다. 하루만 쓸 거라면 마지막 날은 비워 두세요. 기간 안에 주말이나 공휴일이 끼어 있으면 그날은 연차에서 빠지므로, 필요한 연차 일수는 입력한 날짜 수보다 적을 수 있습니다.</p><h2>2027년에 효율 좋은 조합</h2><ul><li>추석: 9월 13일(월)과 17일(금) 이틀을 쓰면 9월 11일(토)부터 19일(일)까지 9일을 쉽니다. 연차 1일당 4.5일입니다.</li><li>5월 초: 5월 4일(화) 하루만 쓰면 노동절·대체공휴일·어린이날과 이어져 5월 1일(토)부터 5일(수)까지 5일입니다.</li><li>설: 2월 10일(수)부터 12일(금)까지 3일을 쓰면 2월 6일(토)부터 14일(일)까지 9일입니다.</li><li>10월: 개천절과 한글날 대체공휴일 사이 5일(화)~8일(금) 4일을 쓰면 10월 2일(토)부터 11일(월)까지 10일입니다.</li></ul><h2>계산 방식</h2><p>토요일, 일요일, 그리고 2027년 관공서 공휴일 24일(대체공휴일 포함)을 쉬는 날로 봅니다. 공휴일은 우주항공청이 2026년 6월 발표한 2027년 월력요항과 한국천문연구원 달력 자료를 기준으로 넣었습니다. 입력한 기간에서 시작해 바로 앞날과 뒷날이 쉬는 날이면 계속 넓혀 연속 휴무를 정하고, 그 안의 평일 중 공휴일이 아닌 날만 연차로 셉니다. 연차 1일당 쉬는 날은 소수 둘째 자리에서 반올림해 첫째 자리까지 보여 줍니다.</p><h2>주의사항</h2><p>결과는 참고용입니다. 민간 회사는 취업규칙이나 근로계약에 따라 공휴일·대체공휴일 적용, 교대 근무, 반차 처리 방식이 다를 수 있으니 실제 연차 신청 전에 회사 기준을 확인하세요. 정부가 임시공휴일을 새로 지정하면 이 계산에는 아직 반영되지 않았을 수 있습니다. 2028년 공휴일은 1월 1일 신정만 넣었습니다.</p>",
+    "faq": [
+      {
+        "q": "2027년 공휴일은 모두 며칠인가요?",
+        "a": "관공서 공휴일은 대체공휴일 7일을 포함해 24일입니다. 그중 4일(2월 7일, 6월 6일, 8월 15일, 10월 3일)이 일요일과 겹쳐, 일요일을 포함한 쉬는 날은 72일입니다. 토요일까지 쉬는 주 5일 기준으로는 119일입니다."
+      },
+      {
+        "q": "연차를 주말이나 공휴일에 걸쳐 입력하면 어떻게 되나요?",
+        "a": "주말과 공휴일은 연차에서 자동으로 빠집니다. 예를 들어 9월 13일부터 17일까지 입력해도 14~16일은 추석 연휴라서 필요한 연차는 2일로 나옵니다."
+      },
+      {
+        "q": "노동절(5월 1일)도 쉬는 날로 계산하나요?",
+        "a": "네. 2027년 월력요항에 노동절이 공휴일로, 토요일과 겹쳐 5월 3일이 대체공휴일로 실려 있어 둘 다 쉬는 날로 셉니다. 회사마다 적용이 다를 수 있으니 확인하세요."
+      },
+      {
+        "q": "반차나 시간 단위 연차도 계산되나요?",
+        "a": "아니요. 하루 단위 연차만 계산합니다. 반차는 회사마다 처리 방식이 달라 넣지 않았습니다."
+      }
+    ]
+  }
+}
