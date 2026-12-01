@@ -9,7 +9,7 @@
    - `nothing`: `python -m agent.manual note "할 일 없음(주간 한도 도달, 개선 대상 없음)"` → 커밋·푸시 → 끝.
    - `new`: 아래 3~7.
    - `improve`: `improvable` 중 `quality`가 가장 낮은 도구의 `state/tools/<slug>.json`을 읽고, 입력·출력 id와 계산 규칙은 그대로 둔 채 `impl`만 개선(예시 계산 추가, FAQ 보강, 문구, 모바일 배치)한다. `kind`는 `"improve"`. 5~7을 따른다.
-3. 기획: `agent/prompts/plan.md` 기준으로 후보 3개를 생각하고 하나를 고른다. 기존 도구·`rejected_ideas`와 겹치지 않을 것, `banned_keywords` 주제 금지, 브라우저 안에서 완결될 것, 결과를 숫자·문자열로 정확히 테스트할 수 있을 것.
+3. 기획: `agent/prompts/plan.md` 기준으로 후보 5개를 생각한다. **각 후보의 목표 검색어를 WebSearch로 실제 검색해** (a) 사람들이 그 말로 찾는지(관련 검색 결과·질문 글이 있는지), (b) 상위 결과에 빈틈이 있는지(광고 범벅, 모바일 불편, 기능 부족, 오래된 기준)를 확인하고, 근거를 `why`에 한 문장으로 적는다. 수요 근거가 없는 후보는 버린다. 지금이 어느 시기인지 보고 `config.yaml`의 `seasonal` 중 앞으로 2~6주 안에 검색이 몰릴 주제를 우선한다(검색 노출까지 시간이 걸리므로 미리 만든다). 그다음 하나를 고른다. 기존 도구·`rejected_ideas`와 겹치지 않을 것, `banned_keywords` 주제 금지, 브라우저 안에서 완결될 것, 결과를 숫자·문자열로 정확히 테스트할 수 있을 것.
 4. 명세: `agent/prompts/spec.md` 스키마로 spec을 쓴다. 테스트 케이스는 `min_test_cases`+2개 이상, 경계값 포함. **각 기대값은 python으로 직접 계산해 확인한다**(머릿속 계산 금지). 확인 못 한 케이스는 뺀다.
 5. 구현: `agent/prompts/build.md`의 필수 조건과 스키마대로 impl을 쓴다. 페이지 틀·광고 슬롯·AI 고지는 템플릿이 넣으므로 쓰지 않는다.
 6. 독립 채점: Agent 도구로 **새 서브에이전트**를 띄워, 렌더링된 페이지 텍스트(`python -c "from agent.site import render; import json; w=json.load(open('work.json')); print(render(w['spec'], w['impl']))"`의 결과)와 `agent/prompts/review.md` 기준만 주고 채점 JSON을 받는다. 서브에이전트에게 이 작업을 누가 만들었는지 알리지 않는다. 받은 JSON을 그대로 `review`에 넣는다. 점수를 고치지 않는다.

@@ -67,6 +67,7 @@ def context() -> dict:
         "rejected_ideas": mem.get("rejected_ideas", [])[-20:],
         "journal_tail": state.journal_tail(2000),
         "evergreen": cfg["topics"]["evergreen"],
+        "seasonal": cfg["topics"].get("seasonal", []),
         "banned_keywords": cfg["topics"]["banned_keywords"],
         "min_test_cases": cfg["gates"]["min_test_cases"],
         "signals": signals,
