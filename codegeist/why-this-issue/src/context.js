@@ -2,8 +2,8 @@
 
 // Pure logic: turns Jira + Confluence data into a "why does this issue exist" context card.
 
-const DECISION_EN = /\b(decided|decision|we will|we'll|agreed|going with|chose|chosen|approved|rejected|signed off|in order to|so that|because)\b/i;
-const DECISION_KO = /(결정|합의|하기로|채택|승인|반려|위해서|때문에|목적)/;
+const DECISION_EN = /\b(decided|decision|we will|we'll|agreed|going with|chose|chosen|approved|rejected|signed off)\b/i;
+const DECISION_KO = /(결정|합의|하기로|채택|승인|반려)/;
 const REVERSAL_EN = /\b(revert(ed)?|reversed|no longer|scrap(ped)?|cancel(l?ed)?|changed our mind|superseded|deprecated|on hold|not doing|won't do)\b/i;
 const REVERSAL_KO = /(번복|취소|철회|보류|더 이상|안 하기로|하지 않기로|폐기)/;
 const ISSUE_KEY = /^[A-Z][A-Z0-9_]{0,19}-\d{1,9}$/;
@@ -37,14 +37,17 @@ function storageToText(html) {
     const t = stripTags(m[1]);
     if (t) decisions.push(t);
   }
-  const text = stripTags(s.replace(/<\/(p|li|h[1-6]|tr|div)>/g, '\n').replace(/<br\s*\/?>/g, '\n'), true);
+  const body = s
+    .replace(/<ac:adf-node type="decision-list"[\s\S]*?<\/ac:adf-node>\s*<\/ac:adf-node>/g, '')
+    .replace(/<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>/g, '');
+  const text = stripTags(body.replace(/<\/(p|li|tr|div)>/g, '\n').replace(/<br\s*\/?>/g, '\n'), true);
   return { decisions, text };
 }
 
 function stripTags(s, keepLines) {
   const out = String(s)
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    .replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
   if (keepLines) return out.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
   return out.replace(/\s+/g, ' ').trim();
 }
@@ -71,6 +74,7 @@ function isReversal(t) {
 function findStatements(text, meta) {
   const found = [];
   for (const s of sentences(text)) {
+    if (/https?:\/\//.test(s)) continue; // a bare link is a pointer, not a decision
     const reversal = isReversal(s);
     if (reversal || isDecision(s)) found.push({ text: snippet(s), kind: reversal ? 'reversal' : 'decision', ...meta });
   }
@@ -130,7 +134,7 @@ function buildContextCard({ issue, comments = [], pages = [] }) {
   }
   for (const r of related) {
     if (/blocked by|depends on/i.test(r.relation) && r.statusCategory !== 'done') {
-      warnings.push({ type: 'blocked', message: `${r.key} (${r.relation}) is still ${r.status}.`, key: r.key });
+      warnings.push({ type: 'blocked', message: `Waiting on ${r.key} "${r.summary}", which is still ${r.status}.`, key: r.key });
     }
     if (r.resolution && /won.?t|duplicate|cancel/i.test(r.resolution) && /blocked by|depends on|implements|relates/i.test(r.relation)) {
       warnings.push({ type: 'linked-dropped', message: `${r.key} was closed as "${r.resolution}". This issue may no longer be needed.`, key: r.key });

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import ForgeReconciler, { Box, Heading, Inline, Link, Lozenge, SectionMessage, Spinner, Stack, Strong, Text } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
-const day = (d) => (d ? String(d).slice(0, 10) : '');
+const day = (d) => { const t = Date.parse(d); return Number.isNaN(t) ? '' : new Date(t).toISOString().slice(0, 10); };
 
 function Statement({ s }) {
   const where = s.source === 'page' ? s.page : s.source;
