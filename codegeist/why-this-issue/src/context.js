@@ -29,7 +29,7 @@ function adfToText(node) {
 
 // Confluence storage format -> { decisions: explicit decision items, text: plain text }.
 function storageToText(html) {
-  const s = String(html || '');
+  const s = String(html || '').replace(/<ac:adf-attribute[^>]*>[\s\S]*?<\/ac:adf-attribute>/g, '');
   const decisions = [];
   const re = /<ac:adf-node type="decision-item"[^>]*>([\s\S]*?)<\/ac:adf-node>/g;
   let m;

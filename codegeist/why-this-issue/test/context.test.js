@@ -93,6 +93,11 @@ test('storageToText strips markup and keeps lines', () => {
   assert.deepStrictEqual(r, { decisions: [], text: 'Spec\nRows & columns' });
 });
 
+test('decision items ignore adf attributes (real Confluence storage)', () => {
+  const s = '<ac:adf-node type="decision-list"><ac:adf-attribute key="local-id">d1</ac:adf-attribute><ac:adf-node type="decision-item"><ac:adf-attribute key="local-id">d2</ac:adf-attribute><ac:adf-attribute key="state">DECIDED</ac:adf-attribute><ac:adf-content>iOS first.</ac:adf-content></ac:adf-node></ac:adf-node>';
+  assert.deepStrictEqual(storageToText(s).decisions, ['iOS first.']);
+});
+
 test('confluencePageIds reads both URL styles and ignores others', () => {
   assert.deepStrictEqual(confluencePageIds([
     'https://acme.atlassian.net/wiki/spaces/ENG/pages/12345/Export+spec',
