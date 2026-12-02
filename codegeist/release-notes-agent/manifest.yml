@@ -38,7 +38,7 @@ modules:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/0ab2703a-5c03-4f5b-9e37-b1c472d42a99
 permissions:
   scopes:
     - read:jira-work
