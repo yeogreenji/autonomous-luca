@@ -1,0 +1,44 @@
+name: forge-deploy (Codegeist)
+on:
+  push:
+    branches: [claude/project-thread-qtymx6]
+    paths: ['codegeist/**', '.github/workflows/forge-deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+      FORGE_DISABLE_ANALYTICS: '1'
+    defaults:
+      run:
+        working-directory: codegeist/release-notes-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm install -g @forge/cli@16
+      - run: npm install
+      - run: npm test
+      - name: Check secrets
+        run: |
+          if [ -z "$FORGE_API_TOKEN" ]; then echo "FORGE secrets not set yet; skipping deploy"; echo "SKIP=1" >> $GITHUB_ENV; fi
+      - name: Set app id
+        if: env.SKIP != '1'
+        run: |
+          if [ -z "${{ vars.FORGE_APP_ID }}" ]; then echo "vars.FORGE_APP_ID not set (create the app in developer.atlassian.com console)"; exit 1; fi
+          sed -i "s#ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000#${{ vars.FORGE_APP_ID }}#" manifest.yml
+      - name: Lint
+        if: env.SKIP != '1'
+        run: forge lint
+      - name: Deploy
+        if: env.SKIP != '1'
+        run: forge deploy -e development --non-interactive
+      - name: Install or upgrade on site
+        if: env.SKIP != '1' && vars.FORGE_SITE != ''
+        run: |
+          forge install -e development -p Jira -s "${{ vars.FORGE_SITE }}" --non-interactive --confirm-scopes \
+            || forge install -e development -p Jira -s "${{ vars.FORGE_SITE }}" --upgrade --non-interactive --confirm-scopes
