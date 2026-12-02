@@ -26,11 +26,17 @@ jobs:
       - name: Check secrets
         run: |
           if [ -z "$FORGE_API_TOKEN" ]; then echo "FORGE secrets not set yet; skipping deploy"; echo "SKIP=1" >> $GITHUB_ENV; fi
-      - name: Set app id
+      - name: Set or register app id
         if: env.SKIP != '1'
         run: |
-          if [ -z "${{ vars.FORGE_APP_ID }}" ]; then echo "vars.FORGE_APP_ID not set (create the app in developer.atlassian.com console)"; exit 1; fi
-          sed -i "s#ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000#${{ vars.FORGE_APP_ID }}#" manifest.yml
+          if [ -n "${{ vars.FORGE_APP_ID }}" ]; then
+            sed -i "s#ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000#${{ vars.FORGE_APP_ID }}#" manifest.yml
+          elif grep -q '00000000-0000-0000-0000-000000000000' manifest.yml; then
+            # The account owner accepts the Atlassian Developer Terms by setting repo variable FORGE_ACCEPT_TERMS=yes.
+            if [ "${{ vars.FORGE_ACCEPT_TERMS }}" != "yes" ]; then echo "Set vars.FORGE_ACCEPT_TERMS=yes (owner accepts Atlassian Developer Terms) or vars.FORGE_APP_ID"; exit 1; fi
+            forge register "Release Notes Writer" --accept-terms --non-interactive
+          fi
+          echo "APP ID:"; grep 'id: ari' manifest.yml
       - name: Lint
         if: env.SKIP != '1'
         run: forge lint
