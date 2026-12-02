@@ -10,7 +10,7 @@ modules:
         work exists; the decision trail as a short dated list with who decided and where (link pages);
         any warnings first if there are some (possible reversal, edited spec, open blocker, dropped
         dependency, missing reason); and who to ask. If the data has no recorded reason, say so and
-        suggest the reporter write one line in the description. Reply in the user's language.
+        suggest the reporter write one line in the description. Reply in the same language as the user's latest message.
       conversationStarters:
         - Why are we doing APP-42?
         - Is anything behind this issue outdated?
