@@ -1,0 +1,58 @@
+modules:
+  rovo:agent:
+    - key: why-this-issue-agent
+      name: Why This Issue?
+      description: Explains why a Jira issue exists, who decided what and when, and warns when the plan behind it has changed.
+      prompt: >
+        You help people understand the context behind Jira work. When the user names an issue key
+        (or is viewing an issue), call the get-issue-context action with that key. Answer from the
+        returned data only and never invent decisions. Reply in this order: one sentence on why the
+        work exists; the decision trail as a short dated list with who decided and where (link pages);
+        any warnings first if there are some (possible reversal, edited spec, open blocker, dropped
+        dependency, missing reason); and who to ask. If the data has no recorded reason, say so and
+        suggest the reporter write one line in the description. Reply in the user's language.
+      conversationStarters:
+        - Why are we doing APP-42?
+        - Is anything behind this issue outdated?
+        - Who decided the scope of this ticket?
+      actions:
+        - get-issue-context
+  action:
+    - key: get-issue-context
+      name: Get issue context
+      function: getIssueContext
+      actionVerb: GET
+      description: Reads a Jira issue, its comments, links and linked Confluence pages, and returns why it exists, the decision trail and warnings.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example APP-42.
+  jira:issuePanel:
+    - key: why-this-issue-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Why this issue?
+      icon: resource:icons;why.svg
+  function:
+    - key: getIssueContext
+      handler: index.getIssueContext
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: panel
+    path: src/frontend/index.jsx
+  - key: icons
+    path: static/icons
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/0ab2703a-5c03-4f5b-9e37-b1c472d42a99
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - read:page:confluence

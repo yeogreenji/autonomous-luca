@@ -15,7 +15,7 @@ jobs:
       FORGE_DISABLE_ANALYTICS: '1'
     defaults:
       run:
-        working-directory: codegeist/release-notes-agent
+        working-directory: codegeist/why-this-issue
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,7 +46,15 @@ jobs:
         if: env.SKIP != '1'
         run: forge deploy -e development --non-interactive
       - name: Install or upgrade on site
-        if: env.SKIP != '1' && vars.FORGE_SITE != ''
+        if: env.SKIP != '1'
         run: |
-          forge install -e development -p Jira -s "${{ vars.FORGE_SITE }}" --non-interactive --confirm-scopes \
-            || forge install -e development -p Jira -s "${{ vars.FORGE_SITE }}" --upgrade --non-interactive --confirm-scopes
+          if [ -n "${{ vars.FORGE_SITE }}" ]; then TARGET="-s ${{ vars.FORGE_SITE }}"; else
+            forge site provision --non-interactive || true
+            TARGET="--demo-site"
+          fi
+          for P in Jira Confluence; do
+            forge install -e development -p $P $TARGET --non-interactive --confirm-scopes \
+              || forge install -e development -p $P $TARGET --upgrade --non-interactive --confirm-scopes \
+              || echo "install on $P skipped"
+          done
+          forge install list || true

@@ -1,0 +1,15 @@
+{
+  "name": "why-this-issue",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "main": "src/index.js",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/bridge": "^7.0.0",
+    "@forge/react": "^12.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.2.0"
+  }
+}
