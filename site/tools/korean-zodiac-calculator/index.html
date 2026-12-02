@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>띠 계산기 (설날 기준·2027 정미년) | 생활 계산기 연구소</title>
+<meta name="description" content="생년월일을 넣으면 설날(음력 1월 1일) 기준 띠와 양력 연도 기준 띠를 함께 보여 줍니다. 1~2월생 띠 헷갈림, 2027년 정미년 양띠와 띠별 연 나이까지 확인하세요.">
+<link rel="canonical" href="https://yeogreenji.github.io/autonomous-luca/tools/korean-zodiac-calculator/">
+<meta property="og:title" content="띠 계산기 (설날 기준·2027 정미년)">
+<meta property="og:description" content="생년월일을 넣으면 설날(음력 1월 1일) 기준 띠와 양력 연도 기준 띠를 함께 보여 줍니다. 1~2월생 띠 헷갈림, 2027년 정미년 양띠와 띠별 연 나이까지 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeogreenji.github.io/autonomous-luca/tools/korean-zodiac-calculator/">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "띠 계산기 (설날 기준·2027 정미년)", "description": "생년월일을 넣으면 설날(음력 1월 1일) 기준 띠와 양력 연도 기준 띠를 함께 보여 줍니다. 1~2월생 띠 헷갈림, 2027년 정미년 양띠와 띠별 연 나이까지 확인하세요.", "url": "https://yeogreenji.github.io/autonomous-luca/tools/korean-zodiac-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1월이나 2월 초에 태어났으면 띠가 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "태어난 해의 설날(음력 1월 1일)보다 먼저 태어났다면 설날 기준으로는 전년도 띠입니다. 예를 들어 1990년 1월 15일생은 1990년 설날(1월 27일) 전이라 말띠가 아니라 뱀띠입니다."}}, {"@type": "Question", "name": "2027년은 무슨 띠인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2027년은 정미년, 양띠입니다. 설날 기준으로는 2027년 2월 7일부터 2028년 설날 전날까지 태어난 사람이 양띠입니다."}}, {"@type": "Question", "name": "입춘 기준 띠와 결과가 다를 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 사주에서는 입춘을 경계로 보는데, 입춘은 보통 설날보다 이르거나 늦어 1~2월생은 결과가 달라질 수 있습니다. 이 도구는 설날 기준과 양력 연도 기준만 계산합니다."}}, {"@type": "Question", "name": "음력 생일로도 계산할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력은 양력 날짜만 받습니다. 음력 생일을 알고 있다면 음력 출생연도의 띠가 곧 설날 기준 띠이므로, 그 해를 기준으로 보면 됩니다."}}]}]</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#5f5b53;--line:#dcd8cf;--accent:#1f5fbf;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#15161a;--ink:#ecebe7;--muted:#a7a39a;--line:#34363d;--accent:#7fa8ff;--card:#1d1f24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px;border-bottom:1px solid var(--line)}
+header.site a{color:var(--ink);text-decoration:none;font-weight:700}
+h1{font-size:1.6rem;line-height:1.3;margin:24px 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+#tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:24px}
+#tool input,#tool select,#tool textarea{width:100%;max-width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#tool button{font:inherit;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;margin-top:8px}
+#tool label{display:block;font-weight:600;margin:12px 0 4px}
+.explainer h2{font-size:1.2rem;margin-top:28px}
+.related ul{padding-left:18px}.related a{color:var(--accent)}
+.faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
+.ad-slot{margin:24px 0;min-height:0;text-align:center}
+.ad-slot:empty{display:none}
+.notice{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:32px}
+footer{font-size:.85rem;color:var(--muted);padding:24px 0}
+footer a{color:var(--muted)}
+.zd-field{display:flex;flex-direction:column;gap:4px;min-width:0}.zd-field input{width:100%;box-sizing:border-box;min-width:0}#btn-calc{margin-top:12px;width:100%}.zd-ex-title{margin:14px 0 6px;color:var(--muted);font-size:.9em}.zd-ex{display:flex;flex-wrap:wrap;gap:6px}.zd-ex button{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:6px 12px;font-size:.9em}.zd-result{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:4px 14px}.zd-result p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.zd-result p:last-child{border-bottom:0}.zd-result span{color:var(--muted)}.zd-result strong{text-align:right;overflow-wrap:anywhere;min-width:0}.zd-main strong{font-size:1.4em;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a href="../../">생활 계산기 연구소</a></header>
+<main>
+<h1>띠 계산기 · 설날 기준으로 내 띠 확인</h1>
+<p class="lead">생년월일을 넣으면 설날(음력 1월 1일) 기준 띠와 양력 연도 기준 띠를 함께 보여 줍니다. 1~2월생 띠 헷갈림, 2027년 정미년 양띠와 띠별 연 나이까지 확인하세요.</p>
+<section id="tool">
+<div class="zd-field"><label for="in-birth">생년월일 (양력)</label><input id="in-birth" type="date" min="1920-01-01" max="2027-12-31"></div><button id="btn-calc" type="button">띠 확인하기</button><p class="zd-ex-title">헷갈리는 예시 바로 넣기</p><div class="zd-ex"><button type="button" data-v="1990-01-15">1990년 1월 15일생</button><button type="button" data-v="1996-02-05">1996년 2월 5일생</button><button type="button" data-v="2027-02-06">2027년 2월 6일생</button></div><div class="zd-result" aria-live="polite"><p class="zd-main"><span>설날 기준 띠 (흔히 쓰는 기준)</span><strong id="out-lunar">-</strong></p><p><span>양력 연도 기준 띠</span><strong id="out-solar">-</strong></p><p><span>두 기준 비교</span><strong id="out-diff">-</strong></p><p><span>태어난 해 설날 (양력)</span><strong id="out-seol">-</strong></p><p><span>2027년 연 나이</span><strong id="out-age">-</strong></p></div>
+</section>
+<div class="ad-slot" data-slot="mid"></div>
+<article class="explainer">
+<h2>사용법</h2><p>양력 생년월일을 넣고 버튼을 누르면 설날 기준 띠와 양력 연도 기준 띠를 함께 보여 줍니다. 1~2월생은 두 기준의 띠가 갈릴 수 있으니 결과의 비교 칸을 확인하세요.</p><h2>계산 방식</h2><p>띠는 60갑자의 지지(자·축·인·묘·진·사·오·미·신·유·술·해)를 동물로 부르는 것입니다. 2027년은 정미년, 양띠입니다. 흔히 쓰는 기준은 음력 1월 1일(설날)이 지나야 새해 띠가 시작된다는 것으로, 태어난 해 설날보다 하루라도 먼저 태어났다면 전년도 띠가 됩니다. 예를 들어 2027년 설날은 양력 2월 7일이라 2027년 2월 6일생은 양띠가 아니라 병오년 말띠입니다. 설날 날짜는 1920~2027년 한국 음력(한국천문연구원 음양력 자료 기반)을 표로 넣어 계산합니다.</p><h2>2027년(정미년) 띠별 연 나이</h2><ul><li>양띠: 1967년생 61세, 1979년생 49세, 1991년생 37세, 2003년생 25세</li><li>말띠: 1966년생 62세, 1978년생 50세, 1990년생 38세, 2002년생 26세</li><li>뱀띠: 1965년생 63세, 1977년생 51세, 1989년생 39세, 2001년생 27세</li><li>용띠: 1964년생 64세, 1976년생 52세, 1988년생 40세, 2000년생 28세</li></ul><p>연 나이는 2027에서 양력 출생연도를 빼고 1을 더한 값이며, 위 표의 출생연도는 설날 이후 출생을 기준으로 한 것입니다.</p><h2>주의사항</h2><ul><li>사주·명리에서는 설날이 아니라 입춘(보통 양력 2월 3~5일 무렵)을 해의 경계로 보기도 합니다. 이 도구는 입춘 기준을 계산하지 않습니다.</li><li>음력 생일만 알고 있다면 먼저 양력 날짜로 바꿔 넣어야 합니다.</li><li>결과는 생활 참고용이며 공식 문서의 기준이 아닙니다.</li></ul>
+</article>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<dl>
+<dt>1월이나 2월 초에 태어났으면 띠가 어떻게 되나요?</dt><dd>태어난 해의 설날(음력 1월 1일)보다 먼저 태어났다면 설날 기준으로는 전년도 띠입니다. 예를 들어 1990년 1월 15일생은 1990년 설날(1월 27일) 전이라 말띠가 아니라 뱀띠입니다.</dd>
+<dt>2027년은 무슨 띠인가요?</dt><dd>2027년은 정미년, 양띠입니다. 설날 기준으로는 2027년 2월 7일부터 2028년 설날 전날까지 태어난 사람이 양띠입니다.</dd>
+<dt>입춘 기준 띠와 결과가 다를 수 있나요?</dt><dd>네. 사주에서는 입춘을 경계로 보는데, 입춘은 보통 설날보다 이르거나 늦어 1~2월생은 결과가 달라질 수 있습니다. 이 도구는 설날 기준과 양력 연도 기준만 계산합니다.</dd>
+<dt>음력 생일로도 계산할 수 있나요?</dt><dd>입력은 양력 날짜만 받습니다. 음력 생일을 알고 있다면 음력 출생연도의 띠가 곧 설날 기준 띠이므로, 그 해를 기준으로 보면 됩니다.</dd>
+</dl>
+</section>
+<div class="ad-slot" data-slot="bottom"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script></div>
+<section class="related"><h2>다른 생활 도구</h2><ul><li><a href="../korean-age-calculator/">만 나이 계산기 (생일·연 나이·D-day)</a></li><li><a href="../korean-character-counter/">글자 수 세기 (공백 포함·제외, 바이트)</a></li><li><a href="../2027-holiday-leave-planner/">2027 연차 붙여 쉬기 계산기</a></li></ul></section>
+<p class="notice">이 도구와 설명은 AI가 작성하고 자동 테스트를 통과한 뒤 공개되었습니다. 계산 결과는 참고용이며, 중요한 결정 전에는 공식 기준을 확인하세요. 입력한 값은 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+</main>
+<footer>
+<a href="../../">전체 도구</a> · <a href="../../about.html">소개</a> · <a href="../../privacy.html">개인정보처리방침</a> · 마지막 업데이트 2026-12-02
+</footer>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var SEOL='022002080128021602050124021302020123021001300217020601260214020401240211013102190208012702150205012602130202012202100129021702060127021402040124021201310219020801280215020501250213020201220209013002170206012702150203012302110131021802070128021602050125021302020220020901290218020601270215020401230210013102190208012802160205012402120201012202090129021802070126021402030123021001310219020801280216020501250212020101220210012902170207';
+  var ST='갑을병정무기경신임계', BR='자축인묘진사오미신유술해';
+  var AN=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+  var OUT=['out-solar','out-lunar','out-diff','out-seol','out-age'];
+  function gz(y){var i=((y-4)%10+10)%10,j=((y-4)%12+12)%12;return ST.charAt(i)+BR.charAt(j)+'년 '+AN[j]+'띠';}
+  function show(vals){for(var k=0;k<OUT.length;k++){$(OUT[k]).textContent=vals[k];}}
+  function calc(){
+    var v=($('in-birth').value||'').trim();
+    if(!v){show(['생년월일을 입력해 주세요.','-','-','-','-']);return;}
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if(!m){show(['날짜 형식이 올바르지 않습니다. 예: 1990-01-15','-','-','-','-']);return;}
+    var y=+m[1],mo=+m[2],d=+m[3],dt=new Date(Date.UTC(y,mo-1,d));
+    if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d){show(['존재하지 않는 날짜입니다.','-','-','-','-']);return;}
+    if(y<1920||y>2027){show(['1920년 1월 1일부터 2027년 12월 31일 사이의 날짜만 계산합니다.','-','-','-','-']);return;}
+    var s=SEOL.substr((y-1920)*4,4),sm=+s.substr(0,2),sd=+s.substr(2,2);
+    var before=(mo<sm)||(mo===sm&&d<sd);
+    var ly=before?y-1:y;
+    show([gz(y),gz(ly),
+      before?'다릅니다 · 설날 전에 태어나 설날 기준으로는 전년도 띠입니다':'같습니다 · 설날 이후 출생이라 두 기준의 띠가 같습니다',
+      y+'년 '+sm+'월 '+sd+'일 (음력 1월 1일)',
+      (2027-y+1).toLocaleString('ko-KR')+'세']);
+  }
+  $('btn-calc').addEventListener('click',calc);
+  $('in-birth').addEventListener('change',calc);
+  $('in-birth').addEventListener('input',calc);
+  var ex=document.querySelectorAll('.zd-ex button');
+  for(var i=0;i<ex.length;i++){ex[i].addEventListener('click',function(){$('in-birth').value=this.getAttribute('data-v');calc();});}
+})();
+</script>
+
+</body>
+</html>
