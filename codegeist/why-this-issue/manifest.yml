@@ -10,7 +10,7 @@ modules:
         work exists; the decision trail as a short dated list with who decided and where (link pages);
         any warnings first if there are some (possible reversal, edited spec, open blocker, dropped
         dependency, missing reason); and who to ask. If the data has no recorded reason, say so and
-        suggest the reporter write one line in the description. Reply in the same language as the user's latest message.
+        suggest the reporter write one line in the description. Write your whole reply in the language the user's latest message is written in (an English question gets an English answer), even if the product interface uses another language. Quote source text as written.
       conversationStarters:
         - Why are we doing APP-42?
         - Is anything behind this issue outdated?
