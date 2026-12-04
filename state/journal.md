@@ -108,3 +108,21 @@
 ## 2026-12-04 15:24 KST · Claude 사이클
 
 - 할 일 없음(주간 한도 도달, 개선 대상 없음)
+
+## 2026-12-04 · 루카 글로벌 수익화 5개 트랙 설계 및 1차 자산 구축
+
+루카 작업 보고 기준으로 Gemini 2.5 Flash 무료 티어를 활용해 API 추가 비용 0원을 목표로 하는 신규 엔진을 설계하고 5개 트랙의 1차 HTML 코드를 생성했다.
+
+- **자동 실행 설계** · `.github/workflows/autonomous.yml`에서 매일 09:00·21:00 KST 실행, `agent.py`에서 5개 트랙 순회, `memories/memory_*.json`에서 트랙별 기록 저장을 계획했다.
+- **배포 설계** · Vercel 정적 배포 대상으로 `public/`을 사용하고 상·하단 AdSense 슬롯과 검색용 JSON-LD를 공통 템플릿에 적용했다.
+- **판매·정산** · 공통 구매 링크는 [LOREN LAB Gumroad](https://jihyunan.gumroad.com)로 정했다. 기본 정산은 KRW 계좌, 해외 정산 보조 수단은 PayPal로 정했다.
+
+| 트랙 | 파일 | 보고된 1차 자산 |
+| --- | --- | --- |
+| 7일 | `public/7d/global-freelance-tax-calc/index.html` | 영문 기본의 다국어 프리랜서·1099 세금 및 실수령액 역산기. 5개국 통화와 국내 3.3%·8.8% 옵션 포함 |
+| 30일 | `public/30d/global-saas-freelance-calculator/index.html` | 다국어 SaaS 구독 지출 진단 및 프리랜서 적정 시급 산출기 |
+| 3개월 | `public/3m/ai-api-cost-comparator/index.html` | 주요 LLM API 15개 토큰 비용 비교. 캐싱·배치 할인 및 FAQ 구조화 데이터 포함 |
+| 6개월 | `public/6m/kbeauty-routine-store/index.html` | 글로벌 K-뷰티 4단계 루틴 빌더와 디지털 템플릿 스토어 랜딩 페이지 |
+| 1년 | `public/1y/index.html` | 전 트랙 통합 검색·필터 포털과 2026년 글로벌 벤치마크 데이터 표 |
+
+**다음 단계** · 엔진과 HTML 자산을 GitHub에 반영하고 Vercel 배포를 연결한 뒤 GitHub Actions 첫 실행과 트랙별 기록 갱신을 확인한다.
