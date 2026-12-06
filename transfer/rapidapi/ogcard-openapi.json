@@ -1,0 +1,29 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "OGCard - Open Graph Image Generator",
+    "version": "1.0.0",
+    "description": "Generate 1200x630 Open Graph / social share images (PNG) from a URL. Pass a title, subtitle, brand, tag, theme or custom colors and an optional logo, and get a ready-to-use og:image for blogs, docs, SaaS pages and link previews on X, LinkedIn, Slack and Facebook. Paid plans remove the watermark."
+  },
+  "servers": [{ "url": "https://rtekfsmupinxncwigmnf.supabase.co/functions/v1/og" }],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Generate OG image",
+        "operationId": "generateOgImage",
+        "parameters": [
+          { "name": "title", "in": "query", "required": true, "schema": { "type": "string", "maxLength": 120, "example": "How we cut our build time in half" }, "description": "Main headline (max 120 chars)" },
+          { "name": "subtitle", "in": "query", "schema": { "type": "string", "maxLength": 160, "example": "A practical guide to caching in CI" }, "description": "Second line (max 160 chars)" },
+          { "name": "brand", "in": "query", "schema": { "type": "string", "maxLength": 40, "example": "acme.dev" }, "description": "Site or brand name shown at the bottom" },
+          { "name": "tag", "in": "query", "schema": { "type": "string", "maxLength": 30, "example": "Engineering" }, "description": "Small label above the title" },
+          { "name": "theme", "in": "query", "schema": { "type": "string", "enum": ["light", "dark", "forest", "ocean", "sand", "mono"], "default": "light" } },
+          { "name": "accent", "in": "query", "schema": { "type": "string", "pattern": "^[0-9a-fA-F]{6}$", "example": "e4572e" }, "description": "Accent color, 6-digit hex without #" },
+          { "name": "bg", "in": "query", "schema": { "type": "string", "pattern": "^[0-9a-fA-F]{6}$" }, "description": "Background color, 6-digit hex without #" },
+          { "name": "fg", "in": "query", "schema": { "type": "string", "pattern": "^[0-9a-fA-F]{6}$" }, "description": "Text color, 6-digit hex without #" },
+          { "name": "logo", "in": "query", "schema": { "type": "string", "format": "uri" }, "description": "Public https URL of a PNG or JPEG logo (max 400 KB)" }
+        ],
+        "responses": { "200": { "description": "PNG image 1200x630", "content": { "image/png": { "schema": { "type": "string", "format": "binary" } } } } }
+      }
+    }
+  }
+}
