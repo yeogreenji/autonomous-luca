@@ -139,3 +139,53 @@
 ## 2026-12-06 15:24 KST · Claude 사이클
 
 - 할 일 없음(주간 한도 도달, 개선 대상 없음)
+
+## 2026-12-06 · Project Autonomous Luca 5개 글로벌 트랙 및 웹 자산 구축 기록
+
+### 아키텍처와 실행 상태
+
+12월 6일 루카 작업 보고 기준이다. 무료 티어로 API 추가 비용 0원을 목표로 설계했다. 엔진과 워크플로우의 저장소 반영, 배포, 첫 실행은 다음 단계다.
+
+- **엔진** · `agent.py`가 Hacker News 공개 JSON API에서 글로벌 트렌드를 수집하고, `gemini-2.5-flash`로 한 실행에서 `7d → 30d → 3m → 6m → 1y`를 순차 처리한다. 분당 요청 제한을 고려해 `time.sleep(12)`와 지수 백오프 재시도를 적용한다.
+- **자산 관리** · 트랙마다 신규 유틸리티를 생성하고 기존 자산의 SEO·수익화 구성을 감사한다. 배포 자산 카드는 `public/index.html`과 `public/1y/index.html`에 동기화하는 구조다.
+- **스케줄러** · `.github/workflows/autonomous.yml`에 09:00 KST(`0 0 * * *` UTC), 21:00 KST(`0 12 * * *` UTC), 수동 실행(`workflow_dispatch`)을 구성한다. 실행 후 `public/`, `memory.json`, `memories/memory_*.json`, 신규 엔진의 루트 `journal.md`를 자동 커밋·푸시하는 설계다. 현재 저장소의 운영 일지는 `state/journal.md`다.
+- **기억과 판단** · 통합 상태는 `memory.json`에, 트랙별 기록은 `memories/memory_7d.json`, `memory_30d.json`, `memory_3m.json`, `memory_6m.json`, `memory_1y.json`에 저장한다. 루카의 JSON 응답 필드는 `thought`, `action_type`, `target_slug`, `code_payload`, `next_step_plan`이다.
+
+### 공식 수익·정산 파이프라인
+
+- 공통 템플릿은 반응형 AdSense 슬롯 `ad-slot-top`·`ad-slot-bottom`과 페이지 유형별 JSON-LD(`WebApplication`, `FAQPage`, `CollectionPage`)를 광고 및 검색 노출에 활용한다.
+- 전 트랙의 구매 CTA는 [LOREN LAB Gumroad](https://jihyunan.gumroad.com)로 연결하도록 설계했다. 주 정산은 우리은행 KRW 계좌, 보조 글로벌 결제·정산은 PayPal로 정했다. 광고 수익과 실제 정산은 별도 확인 대상이다.
+
+### 5개 기간별 글로벌 로드맵
+
+| 트랙 | 디렉터리 | 목표 |
+| --- | --- | --- |
+| 7일 | `public/7d/` | 고단가 CPC를 목표로 금융·세무 계산기 3종을 스프린트 배포하고 내부 링크로 연결 |
+| 30일 | `public/30d/` | 4주간 프리랜서·N잡러·구독 사용자·크리에이터용 고체류 유틸리티 6종으로 확장 |
+| 3개월 | `public/3m/` | 12주간 금융·세무·AI 클러스터 8종 구축, SEO/GEO 전수 감사, 제휴 및 디지털 상품 구매 경로 결합 |
+| 6개월 | `public/6m/` | 26주간 무료 도구에서 유료 템플릿으로 연결하고, 무료 라이트 상품으로 잠재 고객을 확보하며, $39 올인원 번들과 니치 데이터 대시보드 판매 경로 운영 |
+| 1년 | `public/1y/` | 52주간 통합 포털과 pSEO 롱테일 페이지 100개 이상 확장, AI 검색용 GEO/AEO 벤치마크 데이터 허브 구축, 3중 수익 구조 정착 |
+
+### 코드 생성 완료로 보고된 웹 자산 11종
+
+| 번호 | 자산 | 보고 경로 | 기능 |
+| --- | --- | --- | --- |
+| 1 | 루트 진입점 | `public/index.html` | 기본 도메인 접속 시 1년 트랙 글로벌 허브로 연결 |
+| 2 | 1년 통합 포털 | `public/1y/index.html` | EN/ES/JA/KO 전환, 실시간 검색, Finance & Tax·AI & SaaS ROI·Freelance & Creator·K-Culture & Global 필터, 2026 글로벌 원천징수·수익 벤치마크 표 |
+| 3 | 7일 · 글로벌 프리랜서 세금 | `public/7d/global-freelance-tax-calc/index.html` | 영문·USD 기본, EN/ES/JA/KO와 5개국 통화 지원, 프리랜서·1099 세금 및 역산 |
+| 4 | 7일 · 국내 프리랜서 세금 | `public/7d/freelancer-tax-33/index.html` | 3.3% 및 기타소득 8.8% 옵션으로 실수령·희망 수령액 역산 |
+| 5 | 7일 · 글로벌 복리·배당 | `public/7d/global-compound-dividend-calc/index.html` | 다국어·다중 통화 복리 및 배당 재투자(DRIP) 시뮬레이션 |
+| 6 | 30일 · 국내 프리랜서 실수령 | `public/30d/freelancer-net-income/index.html` | 3.3% 실수령액과 세전 청구액 역산 |
+| 7 | 30일 · 구독 지출·시급 | `public/30d/global-saas-freelance-calculator/index.html` | EN/ES/JA/KO·다중 통화, SaaS 구독 누수와 10년 기회비용, 프리랜서 적정 시급 |
+| 8 | 3개월 · LLM API 비용 | `public/3m/ai-api-cost-comparator/index.html` | OpenAI·Anthropic·Google Gemini·xAI Grok·DeepSeek 등 주요 LLM 15개 토큰·캐싱·배치 비용 비교, 배치 50% 할인 시나리오, GEO FAQ 스키마 |
+| 9 | 3개월 · 글로벌 주식 세금 | `public/3m/global-investor-tax-optimizer/index.html` | 양도·배당 시뮬레이션. 보고된 입력 가정은 미국 장기·단기 구분, 한국 해외주식 기본공제 250만원·손익통산 및 22%, 일본 특정계좌 20.315%·신NISA 비과세다. |
+| 10 | 6개월 · K-뷰티 스토어 | `public/6m/kbeauty-routine-store/index.html` | 피부 타입·고민별 4단계 루틴 빌더와 LOREN LAB Gumroad 유료 템플릿 랜딩 페이지 |
+| 11 | 초기 복리·배당 프로토타입 | `compound-snowball-calculator/index.html` | 첫 번째 루카 사이클 테스트용 복리·배당 스노우볼 시뮬레이터 |
+
+세율, API 가격·할인 및 벤치마크 수치는 보고된 구현 범위다. 게시 전 해당 국가·서비스의 적용 조건과 기준 시점을 확인한다.
+
+### 다음 실행 단계
+
+1. `agent.py`, `.github/workflows/autonomous.yml`, `memories/` 및 웹 자산 파일을 GitHub에 반영한다.
+2. Vercel 정적 배포의 Output Directory를 `public`으로 설정하고 GitHub Secrets의 `GEMINI_API_KEY` 설정 여부를 확인한다.
+3. GitHub Actions에서 `Run workflow`로 첫 사이클을 실행하고 실행 로그, 자산 카드 동기화, 상태 파일 갱신 및 자동 커밋을 확인한다.
