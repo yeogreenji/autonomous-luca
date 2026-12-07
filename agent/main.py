@@ -92,7 +92,7 @@ def cycle_new(llm, mem: dict, lines: list[str]) -> bool:
 
 def cycle_improve(llm, mem: dict, lines: list[str]) -> bool | None:
     """개선할 가치가 있는 도구가 없으면 None(아무 것도 안 함)."""
-    cutoff = state.now_kst() - timedelta(days=14)
+    cutoff = state.now_kst() - timedelta(days=5)
     cands = []
     for t in mem["tools"]:
         if t.get("status") != "live" or (t.get("quality") or 0) >= 8.5:
@@ -102,7 +102,7 @@ def cycle_improve(llm, mem: dict, lines: list[str]) -> bool | None:
             continue
         cands.append(t)
     if not cands:
-        lines.append("개선 대상 없음(모두 14일 이내 작업 또는 8.5점 이상). 쿼터 아끼고 종료")
+        lines.append("개선 대상 없음(모두 5일 이내 작업 또는 8.5점 이상). 쿼터 아끼고 종료")
         return None
     t = min(cands, key=lambda x: x.get("quality") or 0)
     src = site.load_source(t["slug"])

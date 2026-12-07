@@ -45,7 +45,7 @@ def context() -> dict:
     mem = state.load_memory()
     n_week = state.new_tools_this_week(mem)
     cap = cfg["publishing"]["max_new_tools_per_week"]
-    cutoff = state.now_kst() - timedelta(days=14)
+    cutoff = state.now_kst() - timedelta(days=5)
     improvable = []
     for t in mem["tools"]:
         if t.get("status") != "live" or (t.get("quality") or 0) >= 8.5:
