@@ -189,3 +189,15 @@
 1. `agent.py`, `.github/workflows/autonomous.yml`, `memories/` 및 웹 자산 파일을 GitHub에 반영한다.
 2. Vercel 정적 배포의 Output Directory를 `public`으로 설정하고 GitHub Secrets의 `GEMINI_API_KEY` 설정 여부를 확인한다.
 3. GitHub Actions에서 `Run workflow`로 첫 사이클을 실행하고 실행 로그, 자산 카드 동기화, 상태 파일 갱신 및 자동 커밋을 확인한다.
+
+## 2026-12-07 15:27 KST · Claude 사이클
+
+- [Claude 예약 작업] new: weekly-holiday-pay-calculator-2027 · 2027 주휴수당 계산기 · 2027년 최저시급 10,700원 확정 후 '2027 주휴수당 계산' 검색 결과가 계산법 블로그 글(토스뱅크·dnublog·bluesharehub 등) 위주라, 시급·주 시간만 넣으면 주휴수당·주급·월급과 최저임금 미달 여부를 한 번에 보여 주는 2027 기준 계산 페이지가 부족하고 1월 적용 직전 수요가 몰림.
+-   G6 발행량 통과
+-   G1 정적 통과
+-   G5 정책 통과
+-   G3 검색·접근성 통과 (100)
+-   G2 동작 통과 (100)
+-   G4 독립 채점 통과 (7.5)
+- 공개: /tools/weekly-holiday-pay-calculator-2027/
+- 모드 normal, 연속 실패 0회

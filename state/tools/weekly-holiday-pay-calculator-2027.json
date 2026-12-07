@@ -1,0 +1,212 @@
+{
+  "spec": {
+    "slug": "weekly-holiday-pay-calculator-2027",
+    "title": "2027 주휴수당 계산기",
+    "target_query": "2027 주휴수당 계산기",
+    "summary": "시급과 1주 소정근로시간을 넣으면 2027년 기준 주휴수당, 주급, 월 환산 급여와 최저임금(10,700원) 충족 여부를 계산합니다.",
+    "inputs": [
+      {
+        "id": "in-wage",
+        "label": "시급 (원)",
+        "type": "number",
+        "options": [],
+        "example": "10700"
+      },
+      {
+        "id": "in-hours",
+        "label": "1주 소정근로시간 (시간)",
+        "type": "number",
+        "options": [],
+        "example": "20"
+      }
+    ],
+    "action_id": "btn-calc",
+    "outputs": [
+      {
+        "id": "out-pay",
+        "label": "1주 주휴수당"
+      },
+      {
+        "id": "out-hours",
+        "label": "주휴시간"
+      },
+      {
+        "id": "out-weekly",
+        "label": "주급 합계(근로+주휴)"
+      },
+      {
+        "id": "out-monthly",
+        "label": "월 환산 급여"
+      },
+      {
+        "id": "out-check",
+        "label": "2027 최저임금 비교"
+      }
+    ],
+    "formula": "h=1주 소정근로시간(0 초과 40 이하), w=시급(0 초과). h>=15이면 주휴시간=h/40*8, 아니면 0. 주휴수당=w*주휴시간(원 단위 반올림). 주급=w*h+주휴수당(원 단위 반올림). 월 환산 시간=(h+주휴시간)*365/7/12를 정수로 반올림(주 40시간이면 209시간). 월 환산 급여=w*월 환산 시간(원 단위 반올림). 최저임금 비교: w>=10700이면 '최저임금 이상', 아니면 '10700-w원 부족'. 빈 값·0 이하·40 초과는 안내 문구.",
+    "test_cases": [
+      {
+        "name": "최저시급 주 40시간",
+        "inputs": {
+          "in-wage": "10700",
+          "in-hours": "40"
+        },
+        "expect": {
+          "out-pay": "85,600원",
+          "out-hours": "8시간",
+          "out-weekly": "513,600원",
+          "out-monthly": "2,236,300원",
+          "out-check": "최저임금 이상"
+        }
+      },
+      {
+        "name": "최저시급 주 20시간",
+        "inputs": {
+          "in-wage": "10700",
+          "in-hours": "20"
+        },
+        "expect": {
+          "out-pay": "42,800원",
+          "out-hours": "4시간",
+          "out-weekly": "256,800원",
+          "out-monthly": "1,112,800원"
+        }
+      },
+      {
+        "name": "경계 주 15시간",
+        "inputs": {
+          "in-wage": "10700",
+          "in-hours": "15"
+        },
+        "expect": {
+          "out-pay": "32,100원",
+          "out-hours": "3시간",
+          "out-monthly": "834,600원"
+        }
+      },
+      {
+        "name": "경계 주 14.5시간",
+        "inputs": {
+          "in-wage": "10700",
+          "in-hours": "14.5"
+        },
+        "expect": {
+          "out-pay": "0원",
+          "out-weekly": "155,150원",
+          "out-monthly": "674,100원"
+        }
+      },
+      {
+        "name": "소수 시간 22.5",
+        "inputs": {
+          "in-wage": "10700",
+          "in-hours": "22.5"
+        },
+        "expect": {
+          "out-pay": "48,150원",
+          "out-hours": "4.5시간",
+          "out-weekly": "288,900원",
+          "out-monthly": "1,251,900원"
+        }
+      },
+      {
+        "name": "2026 시급 미달",
+        "inputs": {
+          "in-wage": "10320",
+          "in-hours": "40"
+        },
+        "expect": {
+          "out-pay": "82,560원",
+          "out-monthly": "2,156,880원",
+          "out-check": "380원 부족"
+        }
+      },
+      {
+        "name": "최저임금 초과 시급",
+        "inputs": {
+          "in-wage": "12000",
+          "in-hours": "25"
+        },
+        "expect": {
+          "out-pay": "60,000원",
+          "out-weekly": "360,000원",
+          "out-monthly": "1,560,000원",
+          "out-check": "최저임금 이상"
+        }
+      },
+      {
+        "name": "큰 시급 짧은 근무",
+        "inputs": {
+          "in-wage": "50000",
+          "in-hours": "1"
+        },
+        "expect": {
+          "out-pay": "0원",
+          "out-weekly": "50,000원",
+          "out-monthly": "200,000원"
+        }
+      },
+      {
+        "name": "40시간 초과",
+        "inputs": {
+          "in-wage": "10700",
+          "in-hours": "45"
+        },
+        "expect": {
+          "out-pay": "40시간 이하"
+        }
+      },
+      {
+        "name": "시간 0",
+        "inputs": {
+          "in-wage": "10700",
+          "in-hours": "0"
+        },
+        "expect": {
+          "out-pay": "근로시간을"
+        }
+      },
+      {
+        "name": "시급 빈 값",
+        "inputs": {
+          "in-wage": "",
+          "in-hours": "20"
+        },
+        "expect": {
+          "out-pay": "시급을"
+        }
+      }
+    ]
+  },
+  "impl": {
+    "title": "2027 주휴수당 계산기 (시급 10,700원)",
+    "description": "2027년 최저시급 10,700원 기준 주휴수당 계산기. 시급과 주 근무시간만 넣으면 주휴수당, 주급, 월 환산 급여와 최저임금 미달 여부를 바로 보여 줍니다. 15시간 기준과 계산식도 정리했습니다.",
+    "h1": "2027 주휴수당 계산기 · 주급·월급 환산",
+    "tool_html": "<div class=\"hp-grid\"><div class=\"hp-field\"><label for=\"in-wage\">시급 (원)</label><input id=\"in-wage\" type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"10\" placeholder=\"10700\" value=\"10700\"></div><div class=\"hp-field\"><label for=\"in-hours\">1주 소정근로시간 (시간)</label><input id=\"in-hours\" type=\"number\" inputmode=\"decimal\" min=\"0\" max=\"40\" step=\"0.5\" placeholder=\"예: 20\"></div></div><button id=\"btn-calc\" type=\"button\">주휴수당 계산하기</button><p class=\"hp-ex-title\">자주 묻는 근무 형태 바로 넣기 (시급 10,700원)</p><div class=\"hp-ex\"><button type=\"button\" data-w=\"10700\" data-h=\"40\">주 5일×8시간 (40시간)</button><button type=\"button\" data-w=\"10700\" data-h=\"20\">주 5일×4시간 (20시간)</button><button type=\"button\" data-w=\"10700\" data-h=\"15\">주 3일×5시간 (15시간)</button><button type=\"button\" data-w=\"10700\" data-h=\"14\">주 2일×7시간 (14시간)</button></div><div class=\"hp-result\" aria-live=\"polite\"><p class=\"hp-main\"><span>1주 주휴수당</span><strong id=\"out-pay\">-</strong></p><p><span>주휴시간</span><strong id=\"out-hours\">-</strong></p><p><span>주급 합계 (근로+주휴)</span><strong id=\"out-weekly\">-</strong></p><p><span>월 환산 급여 (세전)</span><strong id=\"out-monthly\">-</strong></p><p><span>2027 최저임금 10,700원과 비교</span><strong id=\"out-check\">-</strong></p></div><p class=\"hp-note\">입력값을 바꾸면 바로 다시 계산됩니다. 세금·4대보험 공제 전 금액입니다.</p>",
+    "tool_css": ".hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.hp-grid{grid-template-columns:1fr}}.hp-field{display:flex;flex-direction:column;gap:4px;min-width:0}.hp-field input{width:100%;box-sizing:border-box;min-width:0;font-size:1.05em;padding:8px}#btn-calc{margin-top:12px;width:100%}.hp-ex-title{margin:14px 0 6px;color:var(--muted);font-size:.9em}.hp-ex{display:flex;flex-wrap:wrap;gap:6px}.hp-ex button{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:.88em}.hp-result{margin-top:16px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}.hp-result p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:10px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}.hp-result p:last-child{border-bottom:0}.hp-result span{color:var(--muted)}.hp-result strong{text-align:right;overflow-wrap:anywhere;min-width:0}.hp-main strong{font-size:1.45em;color:var(--accent)}.hp-note{color:var(--muted);font-size:.85em;margin-top:8px}",
+    "tool_js": "(function(){\n  function $(id){return document.getElementById(id);}\n  var MIN=10700, IDS=['out-pay','out-hours','out-weekly','out-monthly','out-check'];\n  function won(x){return Math.round(x+1e-7).toLocaleString('ko-KR')+'원';}\n  function hrs(x){var v=Math.round(x*100)/100;return v.toLocaleString('ko-KR',{maximumFractionDigits:2})+'시간';}\n  function show(a){for(var i=0;i<IDS.length;i++){$(IDS[i]).textContent=a[i];}}\n  function calc(){\n    var ws=($('in-wage').value||'').trim(), hs=($('in-hours').value||'').trim();\n    var w=Number(ws), h=Number(hs);\n    if(ws===''||!isFinite(w)||w<=0){show(['시급을 0보다 큰 숫자로 입력해 주세요.','-','-','-','-']);return;}\n    if(hs===''||!isFinite(h)||h<=0){show(['근로시간을 0보다 큰 숫자로 입력해 주세요.','-','-','-','-']);return;}\n    if(h>40){show(['1주 소정근로시간은 40시간 이하로 입력해 주세요. 40시간을 넘는 시간은 연장근로라 주휴수당 계산에 넣지 않습니다.','-','-','-','-']);return;}\n    var hh=h>=15?h/40*8:0;\n    var pay=w*hh, weekly=w*h+w*hh;\n    var mh=Math.round((h+hh)*365/7/12+1e-9), monthly=w*mh;\n    var payTxt=won(pay)+(h<15?' (주 15시간 미만이라 주휴수당 없음)':'');\n    var chk=w>=MIN?'최저임금 이상':'최저임금보다 '+Math.round(MIN-w).toLocaleString('ko-KR')+'원 부족';\n    show([payTxt,hrs(hh),won(weekly),won(monthly)+' (월 '+mh.toLocaleString('ko-KR')+'시간 기준)',chk]);\n  }\n  $('btn-calc').addEventListener('click',calc);\n  $('in-wage').addEventListener('input',calc);\n  $('in-hours').addEventListener('input',calc);\n  var ex=document.querySelectorAll('.hp-ex button');\n  for(var i=0;i<ex.length;i++){ex[i].addEventListener('click',function(){$('in-wage').value=this.getAttribute('data-w');$('in-hours').value=this.getAttribute('data-h');calc();});}\n})();",
+    "explainer_html": "<h2>사용법</h2><p>시급과 1주 소정근로시간(계약서에 정한 한 주 근무시간)을 넣으면 2027년 기준 주휴수당, 주휴수당을 포함한 주급, 한 달로 환산한 급여를 바로 보여 줍니다. 시급 칸에는 2027년 최저시급 10,700원이 미리 들어 있습니다. 하루 근무시간이 날마다 다르면 한 주 근무시간을 모두 더해 넣으면 됩니다.</p><h2>계산 방식</h2><ul><li>주휴시간 = 1주 소정근로시간 ÷ 40 × 8 (최대 8시간). 주 20시간이면 4시간, 주 22.5시간이면 4.5시간입니다.</li><li>주휴수당 = 시급 × 주휴시간. 1주 소정근로시간이 15시간 미만이면 0원입니다.</li><li>주급 = 시급 × 근로시간 + 주휴수당.</li><li>월 환산 시간 = (근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12를 반올림합니다. 주 40시간이면 209시간이라 2027년 최저 월급은 2,236,300원이 됩니다.</li><li>금액은 원 단위에서 반올림합니다.</li></ul><h2>주휴수당을 받는 조건</h2><p>근로기준법에 따라 1주 소정근로일을 모두 출근하고, 1주 소정근로시간이 15시간 이상이면 유급 주휴일이 생깁니다. 근무시간이 주마다 다르면 4주 평균으로 15시간 이상인지 봅니다. 상시 근로자 5명 미만 사업장에도 적용됩니다. 지각·조퇴는 결근이 아니지만, 결근한 주에는 주휴수당이 생기지 않습니다.</p><h2>주의사항</h2><ul><li>40시간을 넘는 연장근로, 야간·휴일 가산수당, 세금과 4대보험 공제는 계산하지 않습니다.</li><li>퇴사하는 주, 주마다 시간이 크게 다른 경우 등은 고용노동부 상담(국번 없이 1350)으로 확인하세요.</li><li>결과는 참고용이며, 실제 지급액은 근로계약과 회사 기준에 따라 달라질 수 있습니다.</li></ul>",
+    "faq": [
+      {
+        "q": "2027년 최저시급과 주휴수당 포함 월급은 얼마인가요?",
+        "a": "2027년 최저시급은 10,700원입니다. 주 40시간 근무하면 주휴시간을 포함해 월 209시간으로 보고, 월 환산 급여는 10,700원 × 209시간 = 2,236,300원(세전)입니다."
+      },
+      {
+        "q": "주 15시간이 딱 맞으면 주휴수당을 받나요?",
+        "a": "받습니다. 기준은 '15시간 이상'이라 주 15시간이면 주휴시간 3시간, 최저시급 기준 32,100원이 생깁니다. 14.5시간처럼 15시간에 못 미치면 0원입니다."
+      },
+      {
+        "q": "하루라도 결근하면 어떻게 되나요?",
+        "a": "그 주에 정해진 근무일을 모두 출근하지 않았다면 그 주 주휴수당은 생기지 않습니다. 다음 주에 개근하면 다시 받을 수 있습니다. 지각·조퇴는 결근으로 보지 않습니다."
+      },
+      {
+        "q": "주 40시간이 넘게 일하면 주휴수당이 더 늘어나나요?",
+        "a": "아닙니다. 주휴시간은 최대 8시간이고 40시간을 넘는 시간은 연장근로수당(5인 이상 사업장은 50% 가산)으로 따로 계산합니다. 그래서 이 계산기는 40시간까지만 입력받습니다."
+      },
+      {
+        "q": "월 환산 급여가 실제 통장 입금액과 다른 이유는 무엇인가요?",
+        "a": "이 계산기는 세전 금액입니다. 실제 입금액은 소득세와 4대보험(또는 3.3% 원천징수) 공제, 실제 근무일 수, 가산수당에 따라 달라집니다."
+      }
+    ]
+  }
+}
