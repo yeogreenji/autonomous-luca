@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: ["site/**"]
   workflow_run:
-    workflows: [luca-cycle, luca-health]
+    workflows: [luca-cycle, luca-health, contest-radar]
     types: [completed]
   workflow_dispatch:
 
