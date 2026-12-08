@@ -121,7 +121,7 @@ const camera = new THREE.PerspectiveCamera(58, 1, 0.05, 60);
 const CAM_POS = new THREE.Vector3(0, 1.78, 3.7);
 camera.position.copy(CAM_POS);
 const LOOK_UP = new THREE.Vector3(0, 1.15, -4);
-const LOOK_DOWN = new THREE.Vector3(0, 0.75, 2.0);
+const LOOK_DOWN = new THREE.Vector3(0, 0.9, 1.9); const CAM_LEAN = new THREE.Vector3(0, 1.62, 3.25);
 const LOOK_FEET = new THREE.Vector3(0, 0, 2.75);
 let lookTarget = LOOK_UP.clone(); const lookCur = LOOK_UP.clone();
 
@@ -212,6 +212,22 @@ function drawWallClock(min) { const c = wallClockTex.image, g = c.getContext('2d
 const wallClock = new THREE.Mesh(new THREE.CircleGeometry(0.28, 32), new THREE.MeshStandardMaterial({ map: wallClockTex, transparent: true, roughness: 0.6 })); wallClock.position.set(-4.16, 2.0, -6.6); wallClock.rotation.y = Math.PI / 2; scene.add(wallClock); drawWallClock(0);
 const watcherTex = canvasTex(128, 320, (g, w, h) => { const halo = g.createRadialGradient(w / 2, 150, 10, w / 2, 150, 90); halo.addColorStop(0, 'rgba(120,140,170,.35)'); halo.addColorStop(1, 'rgba(120,140,170,0)'); g.fillStyle = halo; g.fillRect(0, 0, w, h); g.fillStyle = '#9aa0a8'; g.beginPath(); g.ellipse(w / 2, 46, 21, 27, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#05060a'; g.beginPath(); g.ellipse(w / 2, 36, 24, 22, 0, Math.PI, Math.PI * 2); g.fill(); g.fillStyle = '#05060a'; g.beginPath(); g.moveTo(w / 2 - 22, 78); g.quadraticCurveTo(w / 2 - 50, 120, w / 2 - 40, 300); g.lineTo(w / 2 + 40, 300); g.quadraticCurveTo(w / 2 + 50, 120, w / 2 + 22, 78); g.fill(); g.fillRect(w / 2 - 30, 290, 60, 30); });
 const watcher = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 1.75), new THREE.MeshBasicMaterial({ map: watcherTex, transparent: true, fog: false, depthWrite: false })); watcher.position.set(1.4, 0.95, -12.7); watcher.visible = false; scene.add(watcher);
+// pale hands that rest on the counter while something without a shadow waits there
+const handMat = new THREE.MeshStandardMaterial({ color: '#7d8883', roughness: 0.9 }); const nailMat = new THREE.MeshStandardMaterial({ color: '#2a1f22', roughness: 0.5 });
+function makeHand(side) { const g = new THREE.Group(); const palm = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.022, 0.1), handMat); g.add(palm);
+  for (let i = 0; i < 4; i++) { const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.008, 0.085 + (i === 1 || i === 2 ? 0.02 : 0), 3, 6), handMat); f.rotation.x = Math.PI / 2; f.position.set(-0.03 + i * 0.02, -0.004, 0.1); g.add(f); const n = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.006, 0.016), nailMat); n.position.set(-0.03 + i * 0.02, 0.004, 0.155 + (i === 1 || i === 2 ? 0.01 : 0)); g.add(n); }
+  const th = new THREE.Mesh(new THREE.CapsuleGeometry(0.009, 0.05, 3, 6), handMat); th.rotation.set(Math.PI / 2, 0, side * 0.7); th.position.set(side * 0.05, 0, 0.03); g.add(th);
+  const wrist = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.3, 4, 8), handMat); wrist.rotation.x = Math.PI / 2; wrist.position.set(0, 0.01, -0.2); g.add(wrist);
+  g.visible = false; counter.add(g); return g; }
+let hands = [], handT = 0;
+function showHands(on) { hands.forEach((h, i) => { h.visible = on; h.position.set(i ? 0.2 : -0.22, 1.058, 1.62); h.rotation.y = i ? -0.12 : 0.12; }); handT = 0; }
+// someone walking past outside, and things that fall off shelves on their own
+const passer = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 1.6), new THREE.MeshBasicMaterial({ map: watcherTex, transparent: true, fog: false, depthWrite: false, opacity: 0.85 })); passer.position.set(-6, 0.9, -12.75); passer.visible = false; scene.add(passer);
+let passerV = 0, ambientT = 18, falling = null;
+function ambientEvent() {
+  if (Math.random() < 0.5) { passer.visible = true; passerV = (Math.random() < 0.5 ? 1 : -1) * (0.9 + Math.random() * 0.5); passer.position.x = passerV > 0 ? -5 : 5; return; }
+  const it = ITEMS[(Math.random() * ITEMS.length) | 0]; const m = makeItem(it); m.userData.click = null; m.position.set(-1.55, 1.42, -3.6 + Math.random() * 2.2); scene.add(m);
+  falling = { m, v: 0, vx: 0.6 + Math.random() * 0.4, life: 14 }; }
 
 // shelves (left)
 const shelfMat = mat('#f4f6fa', { roughness: 0.5 });
@@ -268,6 +284,7 @@ const fridgeLight = new THREE.PointLight('#bfe6ff', 0.0, 4); fridgeLight.positio
 
 // counter
 const counter = new THREE.Group(); scene.add(counter);
+hands = [makeHand(-1), makeHand(1)];
 const cBody = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.0, 0.75), mat('#1d3fd8', { roughness: 0.5 })); cBody.position.set(0, 0.5, 2.0); cBody.castShadow = true; cBody.receiveShadow = true; counter.add(cBody);
 const cTop = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.05, 0.85), mat('#f4f6fa', { roughness: 0.3 })); cTop.position.set(0, 1.02, 2.0); cTop.receiveShadow = true; counter.add(cTop);
 const cStripe = new THREE.Mesh(new THREE.BoxGeometry(3.42, 0.12, 0.01), mat('#ffd60a')); cStripe.position.set(0, 0.85, 1.62); counter.add(cStripe);
@@ -430,11 +447,11 @@ function buildQueue() {
   if (replay && !G.endless) G.queue.forEach((q) => { if (q.type === 'c' && !q.arg.ghost && !q.arg.salt && !q.arg.usual && G.night > 0 && Math.random() < 0.15) q.arg.ghost = true; });
   G.queue.sort((a, b) => a.at - b.at);
 }
-function startNight(n) {
+function startNight(n) { showHands(false);
   G.night = n; G.t = 0; G.strikes = 0; G.nightMoney = 0; G.look = false; G.rule0 = false; G.gap = 0; G.kept = 0; G.ev = { freezer: null, lights: null, phone: null };
   if (G.cust) G.cust.remove(); G.cust = null; setLights(true); freezerDoor.target = 0; ui.phoneBox.classList.add('hidden');
   buildQueue(); setStrikes(); setMoney(); ui.night.textContent = G.endless ? `ENDLESS ${G.endlessK + 1}` : `NIGHT ${n + 1}`; const prev = n && !G.endless ? NIGHTS[n - 1].rules : [];
-  renderRules(rulesFor(n).filter((r) => !prev.includes(r))); ui.note.classList.remove('collapsed'); ui.hud.classList.remove('hidden'); ui.screen.classList.add('hidden');
+  renderRules(rulesFor(n).filter((r) => !prev.includes(r))); ui.note.classList.remove('collapsed'); G.noteAt = 16; ui.hud.classList.remove('hidden'); ui.screen.classList.add('hidden');
   drawRegister('0', 'READY'); setMissing(G.endless ? 4 : n); setWatcher(G.endless ? 3 : n); drawWallClock(0); G.perfect = true; lookTarget.copy(LOOK_UP); camera.position.copy(CAM_POS); endLight.intensity = 0; G.mode = 'play'; sfx.chime();
   say('MANAGER’S NOTE', n === 0 ? 'Rules are on the right. Press Tab to hide or show them.' : 'New rules are highlighted. Read them.', 4);
 }
@@ -523,13 +540,13 @@ function placeItems(c) {
 }
 function arrive(c) {
   c.state = 'counter'; c.timer = 0;
-  if (c.t.ghost) { c.arrived = G.t; c.down = 0; say('CUSTOMER?', '…', 6); return; }
+  if (c.t.ghost) { c.arrived = G.t; c.down = 0; showHands(true); say('CUSTOMER?', '…', 6); return; }
   if (c.t.usual) { say('REGULAR', 'Hey. The usual, please.'); return; }
   placeItems(c);
   const late = G.night >= 3 && Math.random() < 0.5;
   say('CUSTOMER', c.t.salt ? SALT_LINES[(Math.random() * SALT_LINES.length) | 0] : late ? LATE_LINES[(Math.random() * LATE_LINES.length) | 0] : LINES[(Math.random() * LINES.length) | 0]);
 }
-function leave(c, line) { if (line) say(c.t.ghost ? '' : 'CUSTOMER', line, 2.5); c.state = 'leave'; c.items.forEach((i) => counter.remove(i)); c.items = []; drawRegister('0', 'READY'); }
+function leave(c, line) { if (c.t.ghost) showHands(false); if (line) say(c.t.ghost ? '' : 'CUSTOMER', line, 2.5); c.state = 'leave'; c.items.forEach((i) => counter.remove(i)); c.items = []; drawRegister('0', 'READY'); }
 function scanItem(m) {
   const c = G.cust; if (!c || c.state !== 'counter' || G.look || m.userData.scanned) return;
   m.userData.scanned = true; c.scanned++; c.total += m.userData.item.price; sfx.beep(); m.position.x += 0.9; m.position.z += 0.18; m.rotation.y += 1.2;
@@ -600,7 +617,7 @@ function phoneChoice(c) {
 }
 
 // ---------------------------------------------------------------- ending (night 5)
-function triggerRule0() { G.rule0 = true; renderRules(); ui.note.classList.remove('collapsed'); sfx.sting(); toast('The note changed.', 'bad'); say('THE NOTE', 'There is a new line at the top. It is in your handwriting.', 6); }
+function triggerRule0() { G.rule0 = true; renderRules(); ui.note.classList.remove('collapsed'); G.noteAt = G.t + 12; sfx.sting(); toast('The note changed.', 'bad'); say('THE NOTE', 'There is a new line at the top. It is in your handwriting.', 6); }
 function endingLook() {
   G.mode = 'ending'; G.look = true; lookTarget.copy(LOOK_FEET); camera.position.set(0, 2.05, 3.95); sun.intensity = 0.25; hemi.intensity = 0.12; endLight.intensity = 9; panelMat.emissiveIntensity = 0.3; ui.flash.style.opacity = 0; ui.hud.classList.add('hidden'); sfx.sting();
   setTimeout(() => { card(`<div class="kicker">05:59</div><h2>The floor behind the counter is lit.</h2>
@@ -620,7 +637,7 @@ function finale(which) {
 }
 
 // ---------------------------------------------------------------- update loop
-const SPEED = Number(new URLSearchParams(location.search).get('speed') || 1);
+let SPEED = Number(new URLSearchParams(location.search).get('speed') || 1);
 const clock = new THREE.Clock(); let mouseX = 0, mouseY = 0, idleT = 0;
 function update(dt) {
   // door animation
@@ -630,14 +647,14 @@ function update(dt) {
   // camera
   const tgt = lookTarget.clone(); if (G.mode === 'play' || G.mode === 'title' || G.mode === 'card') { const sw = SAVE.settings.sway; tgt.x += mouseX * (G.look ? 0.15 : 0.6) * sw; tgt.y += -mouseY * (G.look ? 0.1 : 0.35) * sw; }
   if (G.mode === 'title' || G.mode === 'card') { idleT += dt; tgt.x += Math.sin(idleT * 0.2) * 0.6; }
-  lookCur.lerp(tgt, Math.min(1, dt * 5)); camera.lookAt(lookCur);
+  lookCur.lerp(tgt, Math.min(1, dt * 5)); if (G.mode === 'play') camera.position.lerp(G.look ? CAM_LEAN : CAM_POS, Math.min(1, dt * 4)); camera.lookAt(lookCur);
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) ui.toast.className = ''; }
   if (dialogT > 0) { dialogT -= dt; if (dialogT <= 0) ui.dialog.classList.add('hidden'); }
   // flicker
   if (G.mode === 'play' && !G.ev.lights && Math.random() < 0.004) { panelMat.emissiveIntensity = 0.4; setTimeout(() => { if (!G.ev.lights) panelMat.emissiveIntensity = 1.6; }, 60 + Math.random() * 90); }
   if (G.mode !== 'play') { if (G.cust && G.mode === 'ending') {} return; }
 
-  G.t += dt; const m = minutes(); if (m !== G.lastMin) { G.lastMin = m; ui.clock.textContent = clockStr(m); drawWallClock(m); }
+  G.t += dt; if (G.noteAt && G.t > G.noteAt) { G.noteAt = 0; ui.note.classList.add('collapsed'); } const m = minutes(); if (m !== G.lastMin) { G.lastMin = m; ui.clock.textContent = clockStr(m); drawWallClock(m); }
   if (watchBase && !G.ev.lights && Math.random() < 0.002) watcher.visible = !watcher.visible || Math.random() < 0.7;
   // scheduled
   for (const q of G.queue) {
@@ -649,6 +666,10 @@ function update(dt) {
   }
   if (G.gap > 0) G.gap -= dt;
   // freezer
+  if (hands[0].visible) { handT += dt; if (G.look) hands.forEach((h) => { h.position.z = Math.min(1.98, h.position.z + dt * 0.08); }); hands[1].children[1].rotation.z = Math.sin(handT * 9) * 0.15 * (G.look ? 1 : 0); }
+  if (passer.visible) { passer.position.x += passerV * dt; passer.position.y = 0.9 + Math.abs(Math.sin(passer.position.x * 4)) * 0.03; if (Math.abs(passer.position.x) > 5.2) passer.visible = false; }
+  if (falling) { const f = falling; f.life -= dt; if (f.m.position.y > 0.07) { f.v -= 9.8 * dt; f.m.position.y = Math.max(0.07, f.m.position.y + f.v * dt); f.m.position.x += f.vx * dt; f.m.rotation.z += dt * 6; if (f.m.position.y <= 0.07) { sfx.thud(); } } if (f.life <= 0) { scene.remove(f.m); falling = null; } }
+  ambientT -= dt; if (ambientT <= 0) { ambientT = 22 + Math.random() * 20; if (!G.ev.lights && !(G.cust && G.cust.t.ghost)) ambientEvent(); }
   if (G.ev.freezer) { G.ev.freezer.t += dt; if (G.ev.freezer.t > 10 && hasRule(4)) { G.ev.freezer = null; strike('Rule 4: the freezer stayed open.'); freezerDoor.target = 0; sfx.thud(); } }
   // lights
   const L = G.ev.lights; if (L) { L.t += dt;
@@ -699,10 +720,10 @@ canvas.addEventListener('pointerdown', (e) => { ndc.set((e.clientX / innerWidth)
   const hit = ray.intersectObjects(scene.children, true).find((h) => h.object.userData.click); if (hit) click(hit.object.userData.click, hit.object); });
 document.querySelectorAll('#actions button').forEach((b) => b.addEventListener('click', () => act(b.dataset.act)));
 document.querySelectorAll('#phoneBox button').forEach((b) => b.addEventListener('click', () => phoneChoice(b.dataset.act)));
-$('#noteToggle').addEventListener('click', () => ui.note.classList.toggle('collapsed'));
+$('#noteToggle').addEventListener('click', () => { G.noteAt = 0; ui.note.classList.toggle('collapsed'); });
 addEventListener('keydown', (e) => {
   if (e.repeat) return; const k = e.key.toLowerCase();
-  if (k === 'tab') { e.preventDefault(); ui.note.classList.toggle('collapsed'); return; }
+  if (k === 'tab') { e.preventDefault(); G.noteAt = 0; ui.note.classList.toggle('collapsed'); return; }
   if (k === ' ') { e.preventDefault(); act('look'); return; }
   if (k === 's' && !ui.sell.disabled) act('sell'); if (k === 'r' && !ui.refuse.disabled) act('refuse'); if (k === 'a') act('alarm');
   if (k === 'n' && !ui.ask.classList.contains('hidden')) act('ask');
@@ -714,5 +735,5 @@ title(); applySettings();
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.4 ? 68 : 58; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 drawRegister('0', 'CLOSED');
-window.__game = { G, act, click, startNight, intro, title, endlessStart, SAVE };
+window.__game = { G, act, click, startNight, intro, title, endlessStart, SAVE, setSpeed: (v) => { SPEED = v; } };
 renderer.setAnimationLoop(() => { const dt = Math.min(0.05, clock.getDelta()) * SPEED; update(dt); renderer.render(scene, camera); });
