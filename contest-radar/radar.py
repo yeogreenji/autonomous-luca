@@ -35,6 +35,9 @@ WEVITY_CATS = {1: "기획/아이디어", 2: "광고/마케팅", 3: "논문/리�
                16: "해외", 17: "기타", 20: "웹/모바일/IT"}
 
 
+LAST_ERR: dict = {}
+
+
 def get(url: str, tries: int = 3) -> str:
     for i in range(tries):
         try:
@@ -43,6 +46,7 @@ def get(url: str, tries: int = 3) -> str:
             return raw.decode("utf-8", errors="ignore")
         except Exception as e:  # noqa: BLE001
             if i == tries - 1:
+                LAST_ERR[url] = str(e)[:80]
                 print("fetch fail", url, e, file=sys.stderr)
                 return ""
             time.sleep(3 * (i + 1))
@@ -259,11 +263,13 @@ def devpost() -> list[dict]:
         if it["prize_usd"] <= 0:
             it.update({"flags": ["상금없음"], "reasons": ["현금 상금 없음"]})
             continue
-        rules = text_of(get(it["url"].rstrip("/") + "/rules"))
+        ru = it["url"].rstrip("/") + "/rules"
+        rules = text_of(get(ru, tries=1))
         time.sleep(DELAY)
         it["rules_len"] = len(rules)
         if not rules:
-            it.update({"flags": ["요강확인불가"], "reasons": ["규정 페이지를 읽지 못함"]})
+            it.update({"flags": ["자격확인"], "reasons": ["규정 페이지가 자동 읽기를 허용하지 않아 참가 가능 국가를 직접 확인해야 함 (" + LAST_ERR.get(ru, "빈 응답") + ")"],
+                       "ai_welcome": "Machine Learning/AI" in it["themes"]})
             continue
         flags, reasons = [], []
         m = re.search(DP_EXCLUDE, rules, flags=re.I | re.S)
@@ -293,7 +299,7 @@ def score_dp(it: dict) -> float:
     it["est_entries"] = round(est)
     it["chance"] = round(chance, 3)
     s = chance * 60 + min(it.get("prize_usd", 0) / 20000, 1.0) * 25 + (15 if it.get("ai_welcome") else 0)
-    return round(s - 100 * len([f for f in it.get("flags", []) if f in ("자격제한", "AI금지", "상금없음")]) - 40 * ("요강확인불가" in it.get("flags", [])), 1)
+    return round(s - 100 * len([f for f in it.get("flags", []) if f in ("자격제한", "AI금지", "상금없음")]) - 25 * ("자격확인" in it.get("flags", [])), 1)
 
 
 # ---------------------------------------------------------------- main
