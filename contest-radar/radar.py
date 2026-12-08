@@ -1,0 +1,325 @@
+"""공모전 레이더: 국내(위비티)·해외(Devpost) 공모전을 매일 모아 '도전할 만한 대회'를 고른다.
+
+판정 항목
+- 자격: 학생·청소년·지역 주민만 받는 대회인지 (일반인 참가 가능 여부)
+- AI 사용: 생성형 AI 사용을 금지하는 조항이 있는지 (근거 문장을 함께 남김)
+- 출연: 얼굴·본인 출연이 필요한지
+- 기대 점수: 상 개수 ÷ 예상 경쟁(조회수·등록자 수)으로 본 '당첨 기회'와 상금 규모
+
+표준 라이브러리만 쓴다. 사이트에 부담을 주지 않도록 요청 사이에 쉬고, 하루 상세 조회 수를 제한한다.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+DATA = ROOT / "data"
+KST = timezone(timedelta(hours=9))
+UA = {"User-Agent": "Mozilla/5.0 (compatible; contest-radar/1.0; +https://github.com/yeogreenji/autonomous-luca)"}
+DELAY = 1.2
+MAX_WEVITY_DETAIL = int(sys.argv[1]) if len(sys.argv) > 1 else 160
+
+# 위비티 공모전 분야 (gub=1)
+WEVITY_CATS = {1: "기획/아이디어", 2: "광고/마케팅", 3: "논문/리포트", 4: "영상/UCC/사진", 5: "디자인/캐릭터/웹툰",
+               6: "웹/모바일/IT", 7: "게임/소프트웨어", 8: "과학/공학", 9: "문학/글/시나리오", 10: "건축/건설/인테리어",
+               11: "네이밍/슬로건", 12: "예체능/미술/음악", 13: "대외활동/서포터즈", 14: "봉사활동", 15: "취업/창업",
+               16: "해외", 17: "기타", 20: "웹/모바일/IT"}
+
+
+def get(url: str, tries: int = 3) -> str:
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            raw = urllib.request.urlopen(req, timeout=30).read()
+            return raw.decode("utf-8", errors="ignore")
+        except Exception as e:  # noqa: BLE001
+            if i == tries - 1:
+                print("fetch fail", url, e, file=sys.stderr)
+                return ""
+            time.sleep(3 * (i + 1))
+    return ""
+
+
+def text_of(fragment: str) -> str:
+    s = re.sub(r"<(br|/div|/p|/li|/tr)[^>]*>", "\n", fragment, flags=re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s).replace("\xa0", " ")
+    s = re.sub(r"[ \t]+", " ", s)
+    return re.sub(r"\n\s*\n+", "\n", s).strip()
+
+
+# ---------------------------------------------------------------- rules (Korean)
+RESTRICT_TARGET = [
+    (r"초[·ㆍ.]?\s*중[·ㆍ.]?\s*고|초등학생|중학생|고등학생|청소년", "청소년 대상"),
+    (r"대학(교)?\s*\(?원?\)?\s*생|대학생|대학원생|재학생|휴학생", "대학생 대상"),
+    (r"재직자|임직원|소속\s*직원|공무원만", "특정 소속 대상"),
+]
+OPEN_TARGET = r"제한\s*없음|누구나|일반인|전\s*국민|국민\s*누구나|대한민국\s*국민"
+REGION = r"([가-힣]{2,6}(시|도|군|구))\s*(에\s*)?(거주|소재|주소|도민|시민|구민|군민)"
+AI_BAN = [
+    r"(생성형\s*)?(AI|인공지능)[^\n.。]{0,25}(사용|활용|이용|생성|제작)[^\n.。]{0,25}(불가|금지|제한|불허|실격|제외|인정\s*하지|수상\s*취소|안\s*됨|안됩니다|할\s*수\s*없)",
+    r"(AI|인공지능)[^\n.。]{0,15}(작품|결과물|창작물)[^\n.。]{0,20}(불가|금지|제외|접수\s*불가|심사\s*제외)",
+    r"(AI|인공지능)\s*(미사용|사용\s*금지|활용\s*금지)",
+    r"(직접|순수)\s*(창작|제작)한\s*(작품|것)만",
+]
+AI_ALLOW = r"(AI|인공지능)[^\n.。]{0,20}(활용|사용|이용)[^\n.。]{0,15}(가능|허용|권장|환영|해야|하여|한\s*작품)|생성형\s*AI\s*(를|을)?\s*활용한|AI\s*(영상|창작|활용)\s*공모"
+FACE = r"(본인|응모자)[^\n.。]{0,10}(출연|얼굴|목소리|육성)|얼굴이\s*(나오|드러나)|직접\s*출연"
+FEE = r"(참가비|응모비|출품비|심사비)[^\n.。]{0,12}(\d[\d,]*\s*원|있음|납부)"
+PRIZE_N = r"(\d{1,3})\s*(명|팀|편|작품|점)"
+
+
+def won(s: str) -> int:
+    """'200만원', '1천만원이하', '3,000만원' → 원 단위 정수(모르면 0)."""
+    s = s.replace(",", "").replace(" ", "")
+    m = re.search(r"(\d+)\s*억", s)
+    total = int(m.group(1)) * 100_000_000 if m else 0
+    m = re.search(r"(\d+)\s*천\s*만", s)
+    if m:
+        total += int(m.group(1)) * 10_000_000
+    else:
+        m = re.search(r"(\d+)\s*만", s)
+        if m:
+            total += int(m.group(1)) * 10_000
+    if not total:
+        m = re.search(r"(\d{4,})\s*원", s)
+        if m:
+            total = int(m.group(1))
+    return total
+
+
+def snippet(text: str, m: re.Match, pad: int = 40) -> str:
+    a, b = max(0, m.start() - pad), min(len(text), m.end() + pad)
+    return text[a:b].replace("\n", " ").strip()
+
+
+def prize_count(text: str) -> int:
+    """시상 내역 부분에서 '(n명/팀/편)' 숫자를 더해 수상 작품 수를 어림한다."""
+    i = -1
+    for key in ("시상", "상금", "포상", "수상"):
+        i = text.find(key)
+        if i >= 0:
+            break
+    if i < 0:
+        return 0
+    part = text[i:i + 700]
+    nums = [int(x[0]) for x in re.findall(PRIZE_N, part) if 0 < int(x[0]) < 300]
+    awards = len(re.findall(r"(대상|최우수|우수상|장려상|입선|가작|특별상|인기상)", part))
+    return max(sum(nums), awards)
+
+
+def judge_kr(target: str, body: str) -> dict:
+    flags, reasons = [], []
+    whole = target + "\n" + body
+    if not re.search(OPEN_TARGET, target):
+        for pat, label in RESTRICT_TARGET:
+            m = re.search(pat, target)
+            if m:
+                flags.append("자격제한")
+                reasons.append(f"{label}: 응모대상 '{target.strip()[:40]}'")
+                break
+    m = re.search(REGION, target) or re.search(r"(거주|소재)[^\n]{0,10}(자|기업)만", target)
+    if m:
+        flags.append("지역제한")
+        reasons.append(f"지역 제한: '{snippet(target, m, 15)}'")
+    ban = None
+    for pat in AI_BAN:
+        m = re.search(pat, whole, flags=re.I)
+        if m and not re.search(r"(표절|도용|저작권|타인)", snippet(whole, m, 10)):
+            ban = m
+            break
+    if ban:
+        flags.append("AI금지")
+        reasons.append(f"AI 금지 조항: '…{snippet(whole, ban)}…'")
+    allow = re.search(AI_ALLOW, whole, flags=re.I)
+    m = re.search(FACE, whole)
+    if m:
+        flags.append("출연필요")
+        reasons.append(f"출연 필요: '…{snippet(whole, m, 20)}…'")
+    m = re.search(FEE, whole)
+    if m and not re.search(r"(없음|무료|0원)", snippet(whole, m, 8)):
+        flags.append("참가비")
+        reasons.append(f"참가비: '…{snippet(whole, m, 15)}…'")
+    return {"flags": flags, "reasons": reasons, "ai_welcome": bool(allow) and not ban}
+
+
+# ---------------------------------------------------------------- wevity
+def wevity_list(cidx: int, pages: int = 2) -> list[dict]:
+    out = []
+    for gp in range(1, pages + 1):
+        url = f"https://www.wevity.com/?c=find&s=1&gub=1&cidx={cidx}&gp={gp}"
+        s = get(url)
+        time.sleep(DELAY)
+        for li in re.findall(r"<li\s*(?:class='bg')?\s*><!--class=\"bg\" -->(.*?)</li>", s, flags=re.S):
+            m = re.search(r'href="\?([^"]*ix=(\d+)[^"]*)">(.*?)</a>', li, flags=re.S)
+            if not m:
+                continue
+            title = text_of(re.sub(r"<span.*?</span>", "", m.group(3)))
+            dday = text_of((re.search(r'<div class="day">(.*?)</div>', li, flags=re.S) or [None, ""])[1])
+            views = int(re.sub(r"\D", "", (re.search(r'<div class="read">(.*?)</div>', li, flags=re.S) or [None, "0"])[1]) or 0)
+            organ = text_of((re.search(r'<div class="organ">(.*?)</div>', li, flags=re.S) or [None, ""])[1])
+            if "마감" in dday and "임박" not in dday:
+                continue
+            out.append({"id": "wv" + m.group(2), "ix": m.group(2), "title": title, "organ": organ, "dday": dday.split()[0] if dday else "",
+                        "views": views, "cat": WEVITY_CATS.get(cidx, str(cidx)),
+                        "url": f"https://www.wevity.com/?c=find&s=1&gub=1&cidx={cidx}&gbn=view&ix={m.group(2)}"})
+        if len(out) == 0:
+            break
+    return out
+
+
+def field(s: str, name: str) -> str:
+    m = re.search(r'<span class="tit">\s*' + re.escape(name) + r'\s*</span>(.*?)</li>', s, flags=re.S)
+    return text_of(m.group(1)) if m else ""
+
+
+def wevity_detail(item: dict) -> dict:
+    s = get(item["url"])
+    time.sleep(DELAY)
+    if not s:
+        return item
+    body = ""
+    m = re.search(r'id="viewContents(?:Idea)?">(.*?)(<a name="interview"|<div class="event-notice)', s, flags=re.S)
+    if m:
+        body = text_of(m.group(1))[:6000]
+    item.update({
+        "target": field(s, "응모대상"), "field": field(s, "분야"), "period": re.sub(r"\s*D-\d+.*", "", field(s, "접수기간")),
+        "total_prize": field(s, "총 상금"), "first_prize": field(s, "1등 상금"),
+        "homepage": (re.search(r'<span class="tit">홈페이지</span>.*?href="([^"]+)"', s, flags=re.S) or [None, ""])[1],
+        "body_len": len(body),
+    })
+    item.update(judge_kr(item["target"], body))
+    item["n_prizes"] = prize_count(body)
+    if len(body) < 150:
+        item.setdefault("flags", []).append("요강이미지")
+        item.setdefault("reasons", []).append("상세 요강이 이미지뿐이라 글로 판정할 수 없음(주최 홈페이지 확인 필요)")
+    item["prize_won"] = won(item["first_prize"]) or won(item["total_prize"])
+    return item
+
+
+def score_kr(it: dict) -> float:
+    """조회수는 경쟁의 대리 지표. 조회 1,000회당 응모 약 10건으로 어림(추정)."""
+    n = max(it.get("n_prizes", 0), 1)
+    est_entries = max(it.get("views", 0) / 100.0, 20.0)
+    chance = min(n / est_entries, 1.0)
+    money = it.get("prize_won", 0)
+    it["est_entries"] = round(est_entries)
+    it["chance"] = round(chance, 3)
+    s = chance * 60 + min(money / 5_000_000, 1.0) * 25 + (15 if it.get("ai_welcome") else 0)
+    return round(s - 100 * len([f for f in it.get("flags", []) if f in ("자격제한", "AI금지", "지역제한", "참가비")]) - 30 * ("출연필요" in it.get("flags", [])) - 20 * ("요강이미지" in it.get("flags", [])), 1)
+
+
+# ---------------------------------------------------------------- devpost
+DP_EXCLUDE = r"(not open to|excluding|except|void in|cannot participate)[^.]{0,400}?Korea"
+DP_STUDENT = r"(must be (a |an )?(currently )?(enrolled|registered) (student|in)|students? only|open (only )?to (university |college |high school )?students|student hackathon)"
+
+
+def devpost() -> list[dict]:
+    out = []
+    for page in range(1, 9):
+        q = "status[]=open&challenge_type[]=online&open_to[]=public&order_by=prize-amount&page=" + str(page)
+        try:
+            d = json.loads(get("https://devpost.com/api/hackathons?" + q) or "{}")
+        except json.JSONDecodeError:
+            break
+        time.sleep(DELAY)
+        hs = d.get("hackathons", [])
+        if not hs:
+            break
+        for h in hs:
+            prize = int(re.sub(r"\D", "", h.get("prize_amount", "")) or 0)
+            cash = (h.get("prizes_counts") or {}).get("cash", 0)
+            out.append({"id": "dp" + str(h["id"]), "title": h["title"], "organ": h.get("organization_name") or "", "url": h["url"],
+                         "dday": h.get("time_left_to_submission", ""), "period": h.get("submission_period_dates", ""),
+                         "prize_usd": prize, "n_prizes": cash, "registrations": h.get("registrations_count", 0),
+                         "themes": [t["name"] for t in h.get("themes", [])], "cat": "해외 해커톤"})
+    for it in out:
+        if it["prize_usd"] <= 0:
+            it.update({"flags": ["상금없음"], "reasons": ["현금 상금 없음"]})
+            continue
+        rules = text_of(get(it["url"].rstrip("/") + "/rules"))
+        time.sleep(DELAY)
+        flags, reasons = [], []
+        m = re.search(DP_EXCLUDE, rules, flags=re.I | re.S)
+        if m:
+            flags.append("자격제한")
+            reasons.append("한국 거주자 제외: '…" + snippet(rules, m, 0)[:160] + "…'")
+        elif re.search(r"residents of", rules, flags=re.I) and "Korea" not in rules and re.search(r"(United States|Canada|European Union)", rules[:20000]):
+            mm = re.search(r"residents of[^.]{0,200}", rules, flags=re.I)
+            flags.append("자격제한")
+            reasons.append("참가 가능 국가에 한국 없음: '" + (mm.group(0)[:160] if mm else "") + "…'")
+        m = re.search(DP_STUDENT, rules, flags=re.I)
+        if m:
+            flags.append("자격제한")
+            reasons.append("학생 전용: '…" + snippet(rules, m, 20) + "…'")
+        m = re.search(r"(AI|generative)[^.]{0,40}(not (be )?(allowed|permitted)|prohibited|forbidden)", rules, flags=re.I)
+        if m:
+            flags.append("AI금지")
+            reasons.append("AI 금지: '…" + snippet(rules, m, 20) + "…'")
+        it.update({"flags": flags, "reasons": reasons, "ai_welcome": bool(re.search(r"Machine Learning/AI", " ".join(it["themes"])))})
+    return out
+
+
+def score_dp(it: dict) -> float:
+    """제출 수는 보통 등록자의 약 10%(추정). 상 개수 ÷ 예상 제출 수 = 기회."""
+    est = max(it.get("registrations", 0) * 0.10, 10)
+    chance = min(max(it.get("n_prizes", 0), 0) / est, 1.0)
+    it["est_entries"] = round(est)
+    it["chance"] = round(chance, 3)
+    s = chance * 60 + min(it.get("prize_usd", 0) / 20000, 1.0) * 25 + (15 if it.get("ai_welcome") else 0)
+    return round(s - 100 * len([f for f in it.get("flags", []) if f in ("자격제한", "AI금지", "상금없음")]), 1)
+
+
+# ---------------------------------------------------------------- main
+def main() -> None:
+    t0 = time.time()
+    DATA.mkdir(exist_ok=True)
+    prev = {}
+    p = DATA / "latest.json"
+    if p.exists():
+        prev = {x["id"]: x for x in json.loads(p.read_text())["items"]}
+    seen, kr = set(), []
+    for cidx in (1, 3, 6, 9, 11, 20, 2, 8, 15, 17, 7):
+        for it in wevity_list(cidx):
+            if it["id"] in seen:
+                continue
+            seen.add(it["id"])
+            kr.append(it)
+    n_detail = 0
+    for it in kr:
+        old = prev.get(it["id"])
+        if old and old.get("target") is not None and "reasons" in old:
+            for k in ("target", "field", "period", "total_prize", "first_prize", "homepage", "flags", "reasons", "ai_welcome", "n_prizes", "prize_won", "body_len"):
+                if k in old:
+                    it[k] = old[k]
+        elif n_detail < MAX_WEVITY_DETAIL:
+            wevity_detail(it)
+            n_detail += 1
+        it["source"] = "위비티"
+        it["score"] = score_kr(it) if "flags" in it else -999
+    dp = devpost()
+    for it in dp:
+        it["source"] = "Devpost"
+        it["score"] = score_dp(it)
+    items = sorted(kr + dp, key=lambda x: -x["score"])
+    now = datetime.now(KST)
+    stats = {"collected": len(items), "kr": len(kr), "global": len(dp), "detail_fetched": n_detail,
+             "passed": sum(1 for x in items if x["score"] > 0), "ai_ban": sum(1 for x in items if "AI금지" in x.get("flags", [])),
+             "restricted": sum(1 for x in items if "자격제한" in x.get("flags", []) or "지역제한" in x.get("flags", [])),
+             "seconds": round(time.time() - t0)}
+    p.write_text(json.dumps({"updated": now.isoformat(timespec="minutes"), "stats": stats, "items": items}, ensure_ascii=False, indent=1))
+    hist = DATA / "history.jsonl"
+    with hist.open("a") as f:
+        f.write(json.dumps({"date": now.date().isoformat(), **stats}, ensure_ascii=False) + "\n")
+    print(json.dumps(stats, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
