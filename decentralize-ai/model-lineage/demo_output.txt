@@ -1,0 +1,14 @@
+built and signed 2 records over 56 MB of weights and 48,210 examples in 0.3s
+v3 record id: 6c4168c4ab0b6668ebfac1d5 ...  size: 1322 bytes
+record signature valid: True
+edited eval score -> record valid: False
+
+clean mirror: {'match': 3, 'differ': 0, 'missing': 0, 'extra': 0}
+tampered mirror: {'match': ['adapter-00000.safetensors'], 'differ': ['adapter-00001.safetensors'], 'missing': ['adapter-00002.safetensors'], 'extra': ['extra.bin']}
+
+membership proof for one example: 16 hashes (1200 bytes), valid=True
+same proof reused for an example NOT in the set: valid = False
+same example with keys in a different order hashes the same: True
+was example 40000 in v2's training set? False (added in v3)
+
+chain: billing-codes-8b-v3 -> parent bd714ab5aab46b73 == bd714ab5aab46b73 -> billing-codes-8b-v2

@@ -1,0 +1,24 @@
+pinned model hash: 9681474d7b45b8d8 ...
+impostor hash:     eeb11c14715751ae ... (differs, but the impostor CLAIMS the pinned hash)
+
+mean log-prob under pinned model (test prompts)  honest -1.770  impostor -2.186  other-model -4.083
+acceptance band: score >= -1.883
+
+receipt valid for the user: True
+tampered receipt signature valid: False
+A-honest    signature ok=True  audit passes=True
+B-impostor  signature ok=True  audit passes=False
+C-other     signature ok=True  audit passes=False
+
+simulated 2000 jobs across 5 nodes, audit rate 5%, 2.2s on CPU
+  honest-0    jobs  385  audited  18  caught   0  (0% of audits)
+  honest-1    jobs  382  audited  17  caught   0  (0% of audits)
+  honest-2    jobs  394  audited  18  caught   0  (0% of audits)
+  B-impostor  jobs  398  audited  23  caught  23  (100% of audits)
+  C-other     jobs  441  audited  10  caught  10  (100% of audits)
+hourly Merkle root of all receipts: 94d0f0acc5e1d193f49ec9f9 ...
+audit rate 1%: a node that always cheats is caught with 95% probability within 299 jobs
+audit rate 5%: a node that always cheats is caught with 95% probability within 59 jobs
+audit rate 10%: a node that always cheats is caught with 95% probability within 29 jobs
+
+verify 2000 signatures: 0.096 ms each
