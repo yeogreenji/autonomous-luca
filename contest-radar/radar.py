@@ -25,7 +25,7 @@ DATA = ROOT / "data"
 KST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; contest-radar/1.0; +https://github.com/yeogreenji/autonomous-luca)"}
 DELAY = 1.2
-RULES_VERSION = 5
+RULES_VERSION = 6
 MAX_WEVITY_DETAIL = int(sys.argv[1]) if len(sys.argv) > 1 else 160
 
 # 위비티 공모전 분야 (gub=1)
@@ -156,7 +156,7 @@ def judge_kr(target: str, body: str, title: str = "") -> dict:
             break
         if hit:
             break
-    title_hit = re.search(r"대학\(?원?\)?생|대학생|고교생|중고생|청소년\s*(참여|대상)", title) and not re.search(r"일반|국민|누구나", title)
+    title_hit = re.search(r"대학\(?원?\)?생|대학생|고교생|중고생|청소년", title) and not re.search(r"일반|국민|누구나", title)
     only = [label for pat, label in RESTRICT_TARGET if re.search(pat, target)]
     if hit:
         flags.append("자격제한")
@@ -339,18 +339,29 @@ CW_RESIDE = r"(only )?(open|restricted|limited) (only )?to[^.]{0,80}(residents?|
 CW_WORLD = r"(worldwide|international|all countries|any country|any nationality|from around the world|global(ly)?|regardless of (their )?(nationality|location))"
 CW_STUDENT = r"(open (only )?to[^.]{0,40}students|must be (a |an )?(currently )?enrolled|students? only|student competition|for students)"
 CW_AGE = r"aged? (between )?(\d{2}) ?(to|and|-|–) ?(\d{2})|under (the age of )?(\d{2})"
-CW_AI_BAN = r"((AI|artificial intelligence|generative)[^.]{0,60}(not (be )?(allowed|permitted|accepted|eligible)|prohibited|forbidden|banned|excluded|disqualif))|((no|without) (use of )?(AI|generative AI)[- ](generated|tools|images))"
+CW_AI_BAN = r"((\bAI\b|[Aa]rtificial [Ii]ntelligence|[Gg]enerative)[^.]{0,60}(not (be )?(allowed|permitted|accepted|eligible)|prohibited|forbidden|banned|excluded|disqualif))|(([Nn]o|[Ww]ithout) (use of )?(\bAI\b|generative AI)[- ](generated|tools|images))"
 CW_FEE = r"(entry|submission|registration|application) fee[^.]{0,40}(\$|€|£|¥|USD|EUR|GBP|\d)"
 CW_MONEY = r"(\$|€|£|¥|USD|EUR|GBP|CHF|JPY|INR|₹)\s?\d[\d,.]*|\d[\d,.]*\s?(Euro|euros|USD|dollars|EUR|GBP|pounds|CHF|yen|JPY)"
 
 
-def cw_list(cat: str = "free", pages: int = 25) -> list[dict]:
+CW_DIAG: dict = {}
+
+
+def cw_list(cats=("free", "open"), pages: int = 25) -> list[dict]:
     out, seen = [], set()
+    for cat in cats:
+        out += _cw_cat(cat, pages, seen)
+    return out
+
+
+def _cw_cat(cat: str, pages: int, seen: set) -> list[dict]:
+    out = []
     for n in range(1, pages + 1):
         u = "https://www.contestwatchers.com/category/" + cat + "/" + ("" if n == 1 else "page/" + str(n) + "/")
         h = get(u, tries=1)
         time.sleep(DELAY)
         arts = re.findall(r'<article id="article-(\d+)" class="([^"]+)"(.*?)</article>', h, flags=re.S)
+        CW_DIAG[cat + str(n)] = [len(h), len(arts), LAST_ERR.get(u, "")]
         if not arts:
             break
         for aid, cls, body in arts:
@@ -389,7 +400,7 @@ def cw_judge(it: dict, page: str) -> None:
         nums = [int(x) for x in m.groups() if x and x.isdigit()]
         if nums and max(nums) < 40:
             flags.append("자격확인"); reasons.append("나이 제한: '" + m.group(0) + "'")
-    m = re.search(CW_AI_BAN, txt, flags=re.I)
+    m = re.search(CW_AI_BAN, txt)
     if m:
         flags.append("AI금지"); reasons.append("AI 금지: '…" + snippet(txt, m, 20) + "…'")
     if "free" not in it["cats"] and (m := re.search(CW_FEE, txt, flags=re.I)):
@@ -403,7 +414,7 @@ def cw_judge(it: dict, page: str) -> None:
 
 
 def contestwatchers(prev: dict, max_detail: int = 120) -> list[dict]:
-    items, n = cw_list("free"), 0
+    items, n = cw_list(), 0
     for it in items:
         old = prev.get(it["id"])
         if old and old.get("rv") == RULES_VERSION and "flags" in old:
@@ -521,7 +532,7 @@ def main() -> None:
     stats = {"collected": len(items), "kr": len(kr), "global": len(dp) + len(cw) + len(us), "sources": {"wevity": len(kr), "devpost": len(dp), "contestwatchers": len(cw), "unstop": len(us)}, "detail_fetched": n_detail,
              "passed": sum(1 for x in items if x["score"] > 0), "ai_ban": sum(1 for x in items if "AI금지" in x.get("flags", [])),
              "restricted": sum(1 for x in items if "자격제한" in x.get("flags", []) or "지역제한" in x.get("flags", [])),
-             "seconds": round(time.time() - t0)}
+             "seconds": round(time.time() - t0), "cw_diag": CW_DIAG}
     bodies = {x["id"]: x.pop("body") for x in items if "body" in x}
     (DATA / "bodies.json").write_text(json.dumps(bodies, ensure_ascii=False))
     p.write_text(json.dumps({"updated": now.isoformat(timespec="minutes"), "stats": stats, "items": items}, ensure_ascii=False, indent=1))
