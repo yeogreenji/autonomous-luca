@@ -25,7 +25,7 @@ DATA = ROOT / "data"
 KST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; contest-radar/1.0; +https://github.com/yeogreenji/autonomous-luca)"}
 DELAY = 1.2
-RULES_VERSION = 4
+RULES_VERSION = 5
 MAX_WEVITY_DETAIL = int(sys.argv[1]) if len(sys.argv) > 1 else 160
 
 # 위비티 공모전 분야 (gub=1)
@@ -333,6 +333,148 @@ def score_dp(it: dict) -> float:
     return round(s - 100 * len([f for f in it.get("flags", []) if f in ("자격제한", "AI금지", "상금없음")]) - 25 * ("자격확인" in it.get("flags", [])), 1)
 
 
+# ---------------------------------------------------------------- contestwatchers (worldwide, all fields)
+CW_SKIP = {"expired", "finished", "residency", "scholarship", "workshop", "grant"}
+CW_RESIDE = r"(only )?(open|restricted|limited) (only )?to[^.]{0,80}(residents?|citizens?|nationals?|living|based|residing)[^.]{0,80}|(residents?|citizens?|nationals?) of [A-Z][^.]{0,80}only|residing in [A-Z][^.]{0,60}"
+CW_WORLD = r"(worldwide|international|all countries|any country|any nationality|from around the world|global(ly)?|regardless of (their )?(nationality|location))"
+CW_STUDENT = r"(open (only )?to[^.]{0,40}students|must be (a |an )?(currently )?enrolled|students? only|student competition|for students)"
+CW_AGE = r"aged? (between )?(\d{2}) ?(to|and|-|–) ?(\d{2})|under (the age of )?(\d{2})"
+CW_AI_BAN = r"((AI|artificial intelligence|generative)[^.]{0,60}(not (be )?(allowed|permitted|accepted|eligible)|prohibited|forbidden|banned|excluded|disqualif))|((no|without) (use of )?(AI|generative AI)[- ](generated|tools|images))"
+CW_FEE = r"(entry|submission|registration|application) fee[^.]{0,40}(\$|€|£|¥|USD|EUR|GBP|\d)"
+CW_MONEY = r"(\$|€|£|¥|USD|EUR|GBP|CHF|JPY|INR|₹)\s?\d[\d,.]*|\d[\d,.]*\s?(Euro|euros|USD|dollars|EUR|GBP|pounds|CHF|yen|JPY)"
+
+
+def cw_list(cat: str = "free", pages: int = 25) -> list[dict]:
+    out, seen = [], set()
+    for n in range(1, pages + 1):
+        u = "https://www.contestwatchers.com/category/" + cat + "/" + ("" if n == 1 else "page/" + str(n) + "/")
+        h = get(u, tries=1)
+        time.sleep(DELAY)
+        arts = re.findall(r'<article id="article-(\d+)" class="([^"]+)"(.*?)</article>', h, flags=re.S)
+        if not arts:
+            break
+        for aid, cls, body in arts:
+            cats = set(re.findall(r"category-([a-z0-9-]+)", cls))
+            if aid in seen or cats & CW_SKIP:
+                continue
+            seen.add(aid)
+            m = re.search(r'<a class="[^"]*cw_link_wrap" title="([^"]*)" href="([^"]+)"[^>]*>(.*?)</a>', body, flags=re.S)
+            if not m:
+                continue
+            title = text_of(re.sub(r"<p .*", "", m.group(3), flags=re.S))
+            st = re.search(r'cw-contest-status"><strong>(.*?)</strong>', body, flags=re.S)
+            out.append({"id": "cw" + aid, "title": title, "summary": html.unescape(m.group(1)), "url": m.group(2),
+                        "cats": sorted(cats), "dday": text_of(st.group(1)) if st else "", "cat": "해외 공모전"})
+    return out
+
+
+def cw_judge(it: dict, page: str) -> None:
+    i = page.find('<div class="article-content">')
+    j = page.find("</article>", i)
+    body = text_of(page[i:j]) if i > 0 else it["summary"]
+    dl = re.search(r"<dt>Deadline</dt><dd>.*?<strong>(.*?)</strong>", page, flags=re.S)
+    it["period"] = text_of(dl.group(1)) if dl else ""
+    it["body"] = body[:3000]
+    txt = it["summary"] + "\n" + body
+    flags, reasons = [], []
+    if "students-only" in it["cats"]:
+        flags.append("자격제한"); reasons.append("학생 전용(사이트 분류)")
+    elif (m := re.search(CW_STUDENT, txt, flags=re.I)) and "open" not in it["cats"]:
+        flags.append("자격제한"); reasons.append("학생 대상: '…" + snippet(txt, m, 30) + "…'")
+    m = re.search(CW_RESIDE, txt)
+    if m and "Korea" not in m.group(0) and not re.search(CW_WORLD, m.group(0), flags=re.I):
+        flags.append("자격제한"); reasons.append("거주·국적 제한: '…" + snippet(txt, m, 10)[:180] + "…'")
+    m = re.search(CW_AGE, txt, flags=re.I)
+    if m:
+        nums = [int(x) for x in m.groups() if x and x.isdigit()]
+        if nums and max(nums) < 40:
+            flags.append("자격확인"); reasons.append("나이 제한: '" + m.group(0) + "'")
+    m = re.search(CW_AI_BAN, txt, flags=re.I)
+    if m:
+        flags.append("AI금지"); reasons.append("AI 금지: '…" + snippet(txt, m, 20) + "…'")
+    if "free" not in it["cats"] and (m := re.search(CW_FEE, txt, flags=re.I)):
+        flags.append("참가비"); reasons.append("참가비: '…" + snippet(txt, m, 10) + "…'")
+    money = re.findall(CW_MONEY, txt)
+    it["n_prizes"] = min(max(len(re.findall(CW_MONEY, body)), 0), 50)
+    if not money and not re.search(r"cash|prize money|award of", txt, flags=re.I):
+        flags.append("상금없음"); reasons.append("현금 상금 표기 없음(전시·출판 위주)")
+    it["ai_welcome"] = bool(re.search(r"\b(AI|artificial intelligence)[- ](generated|film|art|tools?)\b", txt))
+    it.update({"flags": flags, "reasons": reasons})
+
+
+def contestwatchers(prev: dict, max_detail: int = 120) -> list[dict]:
+    items, n = cw_list("free"), 0
+    for it in items:
+        old = prev.get(it["id"])
+        if old and old.get("rv") == RULES_VERSION and "flags" in old:
+            for k in ("body", "period", "flags", "reasons", "n_prizes", "ai_welcome"):
+                if k in old:
+                    it[k] = old[k]
+            continue
+        if n >= max_detail:
+            continue
+        page = get(it["url"], tries=1)
+        time.sleep(DELAY)
+        n += 1
+        if page:
+            cw_judge(it, page)
+            it["rv"] = RULES_VERSION
+    return items
+
+
+def score_cw(it: dict) -> float:
+    """응모 수는 공개되지 않아 300편으로 가정(추정). 상 개수 ÷ 300 = 기회."""
+    if "flags" not in it:
+        return -999
+    est = 300
+    chance = min(max(it.get("n_prizes", 0), 1) / est, 1.0)
+    it["est_entries"] = est
+    it["chance"] = round(chance, 3)
+    s = chance * 60 + 10 + (15 if it.get("ai_welcome") else 0)
+    hard = [f for f in it["flags"] if f in ("자격제한", "AI금지", "상금없음", "참가비")]
+    return round(s - 100 * len(hard) - 25 * ("자격확인" in it["flags"]), 1)
+
+
+# ---------------------------------------------------------------- unstop (India-based, real registration counts)
+def unstop(pages: int = 6) -> list[dict]:
+    out = []
+    for n in range(1, pages + 1):
+        u = "https://unstop.com/api/public/opportunity/search-result?opportunity=competitions&per_page=30&oppstatus=open&page=" + str(n)
+        try:
+            d = json.loads(get(u, tries=1) or "{}").get("data", {})
+        except json.JSONDecodeError:
+            break
+        time.sleep(DELAY)
+        for x in d.get("data", []):
+            elig = [f["name"] for f in (x.get("filters") or []) if f.get("type") == "eligible"]
+            cash = sum(int(p.get("cash") or 0) for p in (x.get("prizes") or []) if isinstance(p, dict))
+            npz = len([p for p in (x.get("prizes") or []) if isinstance(p, dict) and (p.get("cash") or 0)])
+            flags, reasons = [], []
+            if elig and not set(elig) & {"All", "Everyone", "Experienced Professionals", "Fresher", "Others"}:
+                flags.append("자격제한"); reasons.append("대상: " + ", ".join(elig[:4]))
+            if x.get("isPaid") in (True, 1, "1", "True"):
+                flags.append("참가비"); reasons.append("유료 등록")
+            if not cash:
+                flags.append("상금없음"); reasons.append("현금 상금 없음")
+            if not flags:
+                flags.append("자격확인"); reasons.append("인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인")
+            out.append({"id": "us" + str(x["id"]), "title": x.get("title", ""), "organ": (x.get("organisation") or {}).get("name", ""),
+                        "url": x.get("seo_url", ""), "period": (x.get("end_date") or "")[:10], "cat": "해외 공모전",
+                        "registrations": int(x.get("registerCount") or 0), "n_prizes": npz, "prize_inr": cash,
+                        "flags": flags, "reasons": reasons})
+        if n >= int(d.get("last_page") or 1):
+            break
+    return out
+
+
+def score_us(it: dict) -> float:
+    est = max(it.get("registrations", 0) * 0.3, 10)
+    chance = min(max(it.get("n_prizes", 0), 0) / est, 1.0)
+    it["est_entries"], it["chance"] = round(est), round(chance, 3)
+    hard = [f for f in it["flags"] if f in ("자격제한", "AI금지", "상금없음", "참가비")]
+    return round(chance * 60 + min(it.get("prize_inr", 0) / 200000, 1.0) * 25 - 100 * len(hard) - 25 * ("자격확인" in it["flags"]), 1)
+
+
 # ---------------------------------------------------------------- main
 def main() -> None:
     t0 = time.time()
@@ -366,9 +508,17 @@ def main() -> None:
     for it in dp:
         it["source"] = "Devpost"
         it["score"] = score_dp(it)
-    items = sorted(kr + dp, key=lambda x: -x["score"])
+    cw = contestwatchers(prev)
+    for it in cw:
+        it["source"] = "ContestWatchers"
+        it["score"] = score_cw(it)
+    us = unstop()
+    for it in us:
+        it["source"] = "Unstop"
+        it["score"] = score_us(it)
+    items = sorted(kr + dp + cw + us, key=lambda x: -x["score"])
     now = datetime.now(KST)
-    stats = {"collected": len(items), "kr": len(kr), "global": len(dp), "detail_fetched": n_detail,
+    stats = {"collected": len(items), "kr": len(kr), "global": len(dp) + len(cw) + len(us), "sources": {"wevity": len(kr), "devpost": len(dp), "contestwatchers": len(cw), "unstop": len(us)}, "detail_fetched": n_detail,
              "passed": sum(1 for x in items if x["score"] > 0), "ai_ban": sum(1 for x in items if "AI금지" in x.get("flags", [])),
              "restricted": sum(1 for x in items if "자격제한" in x.get("flags", []) or "지역제한" in x.get("flags", [])),
              "seconds": round(time.time() - t0)}
