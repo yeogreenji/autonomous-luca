@@ -25,7 +25,7 @@ DATA = ROOT / "data"
 KST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; contest-radar/1.0; +https://github.com/yeogreenji/autonomous-luca)"}
 DELAY = 1.2
-RULES_VERSION = 2
+RULES_VERSION = 3
 MAX_WEVITY_DETAIL = int(sys.argv[1]) if len(sys.argv) > 1 else 160
 
 # 위비티 공모전 분야 (gub=1)
@@ -170,7 +170,7 @@ def judge_kr(target: str, body: str) -> dict:
 
 
 # ---------------------------------------------------------------- wevity
-def wevity_list(cidx: int, pages: int = 2) -> list[dict]:
+def wevity_list(cidx: int, pages: int = 3) -> list[dict]:
     out = []
     for gp in range(1, pages + 1):
         url = f"https://www.wevity.com/?c=find&s=1&gub=1&cidx={cidx}&gp={gp}"
@@ -185,6 +185,8 @@ def wevity_list(cidx: int, pages: int = 2) -> list[dict]:
             views = int(re.sub(r"\D", "", (re.search(r'<div class="read">(.*?)</div>', li, flags=re.S) or [None, "0"])[1]) or 0)
             organ = text_of((re.search(r'<div class="organ">(.*?)</div>', li, flags=re.S) or [None, ""])[1])
             if "마감" in dday and "임박" not in dday:
+                continue
+            if re.search(r"서포터즈|기자단|체험단|멘토\s*모집|모집$|봉사단|원정대|홍보대사|인턴", title):
                 continue
             out.append({"id": "wv" + m.group(2), "ix": m.group(2), "title": title, "organ": organ, "dday": dday.split()[0] if dday else "",
                         "views": views, "cat": WEVITY_CATS.get(cidx, str(cidx)),
@@ -212,7 +214,7 @@ def wevity_detail(item: dict) -> dict:
         "target": field(s, "응모대상"), "field": field(s, "분야"), "period": re.sub(r"\s*D-\d+.*", "", field(s, "접수기간")),
         "total_prize": field(s, "총 상금"), "first_prize": field(s, "1등 상금"),
         "homepage": (re.search(r'<span class="tit">홈페이지</span>.*?href="([^"]+)"', s, flags=re.S) or [None, ""])[1],
-        "body_len": len(body),
+        "body_len": len(body), "body": body[:3000],
     })
     item.update(judge_kr(item["target"], body))
     item["n_prizes"] = prize_count(body)
@@ -321,7 +323,7 @@ def main() -> None:
     for it in kr:
         old = prev.get(it["id"])
         if old and old.get("rv") == RULES_VERSION and "reasons" in old:
-            for k in ("target", "field", "period", "total_prize", "first_prize", "homepage", "flags", "reasons", "ai_welcome", "n_prizes", "prize_won", "body_len"):
+            for k in ("body", "target", "field", "period", "total_prize", "first_prize", "homepage", "flags", "reasons", "ai_welcome", "n_prizes", "prize_won", "body_len"):
                 if k in old:
                     it[k] = old[k]
         elif n_detail < MAX_WEVITY_DETAIL:
@@ -340,6 +342,8 @@ def main() -> None:
              "passed": sum(1 for x in items if x["score"] > 0), "ai_ban": sum(1 for x in items if "AI금지" in x.get("flags", [])),
              "restricted": sum(1 for x in items if "자격제한" in x.get("flags", []) or "지역제한" in x.get("flags", [])),
              "seconds": round(time.time() - t0)}
+    bodies = {x["id"]: x.pop("body") for x in items if "body" in x}
+    (DATA / "bodies.json").write_text(json.dumps(bodies, ensure_ascii=False))
     p.write_text(json.dumps({"updated": now.isoformat(timespec="minutes"), "stats": stats, "items": items}, ensure_ascii=False, indent=1))
     hist = DATA / "history.jsonl"
     with hist.open("a") as f:
