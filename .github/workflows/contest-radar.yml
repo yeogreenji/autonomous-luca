@@ -1,0 +1,21 @@
+name: contest-radar
+on:
+  push:
+    branches: [claude/project-thread-qtymx6]
+    paths: ['contest-radar/**', '.github/workflows/contest-radar.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python contest-radar/probe.py
+      - run: |
+          git config user.name "contest-radar"; git config user.email "actions@users.noreply.github.com"
+          git add contest-radar/samples
+          git commit -m "contest-radar: samples" || exit 0
+          git push
