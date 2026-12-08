@@ -61,7 +61,7 @@ const ui = {
 };
 
 // ---------------------------------------------------------------- audio (all synthesized)
-let AC = null, master = null, humGain = null;
+let AC = null, master = null, humGain = null, dreadGain = null, dreadLP = null, beatT = 0, breathT = 0, scratchT = 0;
 function audio() {
   if (AC) return AC;
   AC = new (window.AudioContext || window.webkitAudioContext)();
@@ -76,6 +76,10 @@ function audio() {
   for (let i = 0; i < n; i++) { last = last * 0.97 + (Math.random() * 2 - 1) * 0.03; rd[i] = (Math.random() * 2 - 1) * 0.5 + last * 4; }
   const rs = AC.createBufferSource(); rs.buffer = rb; rs.loop = true; const rf = AC.createBiquadFilter(); rf.type = 'bandpass'; rf.frequency.value = 1400; rf.Q.value = 0.5;
   const rg = AC.createGain(); rg.gain.value = 0.045; rs.connect(rf).connect(rg).connect(master); rs.start();
+  // dread bed: low detuned drone that swells when something is wrong
+  dreadGain = AC.createGain(); dreadGain.gain.value = 0; dreadLP = AC.createBiquadFilter(); dreadLP.type = 'lowpass'; dreadLP.frequency.value = 220; dreadLP.Q.value = 4; dreadLP.connect(dreadGain).connect(master);
+  [[55, 'sawtooth', 0.5], [55.7, 'sawtooth', 0.5], [82.4, 'triangle', 0.35], [174.6, 'sine', 0.12]].forEach(([f, ty, v]) => { const o = AC.createOscillator(); o.type = ty; o.frequency.value = f; const g = AC.createGain(); g.gain.value = v; o.connect(g).connect(dreadLP); o.start(); });
+  const lfo = AC.createOscillator(); lfo.frequency.value = 0.07; const lg = AC.createGain(); lg.gain.value = 90; lfo.connect(lg).connect(dreadLP.frequency); lfo.start();
   return AC;
 }
 function tone(freq, dur, { type = 'sine', vol = 0.3, at = 0, attack = 0.005, slide = 0 } = {}) {
@@ -105,6 +109,9 @@ const sfx = {
   good() { tone(660, 0.12, { vol: 0.12 }); tone(990, 0.25, { vol: 0.12, at: 0.1 }); },
   bad() { tone(160, 0.5, { type: 'sawtooth', vol: 0.15 }); tone(120, 0.6, { type: 'sawtooth', vol: 0.12, at: 0.08 }); },
   click() { tone(1200, 0.03, { type: 'square', vol: 0.05 }); noise(0.05, { vol: 0.1, f: 2500 }); },
+  heart(v = 0.5) { tone(52, 0.18, { vol: v, slide: -14 }); tone(48, 0.22, { vol: v * 0.8, at: 0.2, slide: -12 }); },
+  breath() { noise(1.6, { vol: 0.09, f: 650, q: 0.7, sweep: -250 }); noise(1.2, { vol: 0.06, f: 420, q: 0.7, at: 1.5, sweep: 200 }); },
+  scratch() { for (let i = 0; i < 3; i++) noise(0.05, { vol: 0.05, f: 4200 + Math.random() * 1500, q: 6, at: i * 0.09 }); },
   sting() { tone(110, 2.5, { type: 'sawtooth', vol: 0.12, attack: 0.6 }); tone(116.5, 2.5, { type: 'sawtooth', vol: 0.12, attack: 0.6 }); },
 };
 
@@ -669,6 +676,12 @@ function update(dt) {
   if (hands[0].visible) { handT += dt; if (G.look) hands.forEach((h) => { h.position.z = Math.min(1.98, h.position.z + dt * 0.08); }); hands[1].children[1].rotation.z = Math.sin(handT * 9) * 0.15 * (G.look ? 1 : 0); }
   if (passer.visible) { passer.position.x += passerV * dt; passer.position.y = 0.9 + Math.abs(Math.sin(passer.position.x * 4)) * 0.03; if (Math.abs(passer.position.x) > 5.2) passer.visible = false; }
   if (falling) { const f = falling; f.life -= dt; if (f.m.position.y > 0.07) { f.v -= 9.8 * dt; f.m.position.y = Math.max(0.07, f.m.position.y + f.v * dt); f.m.position.x += f.vx * dt; f.m.rotation.z += dt * 6; if (f.m.position.y <= 0.07) { sfx.thud(); } } if (f.life <= 0) { scene.remove(f.m); falling = null; } }
+  if (dreadGain) { const c = G.cust, ghost = c && c.t.ghost && c.state !== 'leave';
+    const lvl = G.rule0 ? 0.11 : ghost ? (c.state === 'counter' ? 0.13 : 0.07) : G.ev.lights ? 0.08 : G.ev.freezer ? 0.04 : 0.012;
+    dreadGain.gain.value += (lvl - dreadGain.gain.value) * Math.min(1, dt * 0.8);
+    if (ghost && c.state === 'counter') { breathT -= dt; if (breathT <= 0) { breathT = 3.4; sfx.breath(); }
+      if (G.look) { beatT -= dt; if (beatT <= 0) { beatT = Math.max(0.55, 0.95 - (c.down || 0) * 0.08); sfx.heart(0.45); } scratchT -= dt; if (scratchT <= 0) { scratchT = 1.3 + Math.random(); sfx.scratch(); } } }
+    else { breathT = 0.8; beatT = 0; } }
   ambientT -= dt; if (ambientT <= 0) { ambientT = 22 + Math.random() * 20; if (!G.ev.lights && !(G.cust && G.cust.t.ghost)) ambientEvent(); }
   if (G.ev.freezer) { G.ev.freezer.t += dt; if (G.ev.freezer.t > 10 && hasRule(4)) { G.ev.freezer = null; strike('Rule 4: the freezer stayed open.'); freezerDoor.target = 0; sfx.thud(); } }
   // lights
@@ -735,5 +748,5 @@ title(); applySettings();
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.4 ? 68 : 58; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 drawRegister('0', 'CLOSED');
-window.__game = { G, act, click, startNight, intro, title, endlessStart, SAVE, setSpeed: (v) => { SPEED = v; } };
+window.__game = { getAudio: () => ({ AC, master }), G, act, click, startNight, intro, title, endlessStart, SAVE, setSpeed: (v) => { SPEED = v; } };
 renderer.setAnimationLoop(() => { const dt = Math.min(0.05, clock.getDelta()) * SPEED; update(dt); renderer.render(scene, camera); });
