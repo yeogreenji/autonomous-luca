@@ -1,0 +1,259 @@
+{
+  "spec": {
+    "slug": "2027-workdays-calculator",
+    "title": "2027 근무일수 계산기 (영업일·공휴일 반영)",
+    "target_query": "2027 근무일수",
+    "summary": "2027년 안의 기간을 넣으면 주말과 공휴일·대체공휴일을 빼고 실제 근무일수(영업일), 근무시간, 월별 근무일수를 계산합니다.",
+    "inputs": [
+      {
+        "id": "in-start",
+        "label": "시작일",
+        "type": "date",
+        "options": [],
+        "example": "2027-01-01"
+      },
+      {
+        "id": "in-end",
+        "label": "끝 날짜(비우면 하루)",
+        "type": "date",
+        "options": [],
+        "example": "2027-12-31"
+      },
+      {
+        "id": "in-mode",
+        "label": "근무 형태",
+        "type": "select",
+        "options": [
+          "5day",
+          "6day",
+          "weekend-only"
+        ],
+        "example": "5day"
+      }
+    ],
+    "action_id": "btn-calc",
+    "outputs": [
+      {
+        "id": "out-workdays",
+        "label": "근무일수"
+      },
+      {
+        "id": "out-calendar",
+        "label": "전체 일수"
+      },
+      {
+        "id": "out-weekly",
+        "label": "주휴 요일(토·일 또는 일)"
+      },
+      {
+        "id": "out-hol",
+        "label": "평일에 걸린 공휴일"
+      },
+      {
+        "id": "out-hours",
+        "label": "하루 8시간 기준 근무시간"
+      },
+      {
+        "id": "out-holidays",
+        "label": "빠진 공휴일"
+      },
+      {
+        "id": "out-months",
+        "label": "월별 근무일수"
+      }
+    ],
+    "formula": "공휴일은 우주항공청 2027년 월력요항(한국천문연구원) 기준 24일: 1/1, 2/6~2/8 설날, 2/9 대체, 3/1, 5/1 노동절, 5/3 대체, 5/5, 5/13, 6/6, 7/17, 7/19 대체, 8/15, 8/16 대체, 9/14~9/16 추석, 10/3, 10/4 대체, 10/9, 10/11 대체, 12/25, 12/27 대체. 기간은 시작일과 끝 날짜를 모두 포함한다(끝 날짜가 비면 시작일 하루). 근무 형태 5day: 토·일이 쉬는 요일, 6day: 일요일만 쉬는 요일, weekend-only: 토·일만 쉬고 공휴일은 근무. 각 날짜를 쉬는 요일이면 주휴 요일로, 아니고 공휴일이면(weekend-only 제외) 평일 공휴일로, 나머지는 근무일로 센다. 근무시간 = 근무일수×8. 월별 근무일수는 기간에 들어간 달마다 근무일을 센다. 2027-01-01~2027-12-31 밖, 형식 오류, 시작일 없음, 끝 날짜가 더 빠르면 out-workdays에 안내 문구를 쓰고 나머지는 '-'.",
+    "test_cases": [
+      {
+        "name": "2027년 전체 주 5일",
+        "inputs": {
+          "in-start": "2027-01-01",
+          "in-mode": "5day",
+          "in-end": "2027-12-31"
+        },
+        "expect": {
+          "out-workdays": "246일",
+          "out-calendar": "365일",
+          "out-weekly": "104일",
+          "out-hol": "15일",
+          "out-hours": "1,968시간",
+          "out-months": "2월 18일, 3월 22일"
+        }
+      },
+      {
+        "name": "2027년 전체 주 6일(일요일만 휴무)",
+        "inputs": {
+          "in-start": "2027-01-01",
+          "in-mode": "6day",
+          "in-end": "2027-12-31"
+        },
+        "expect": {
+          "out-workdays": "293일",
+          "out-calendar": "365일",
+          "out-weekly": "52일",
+          "out-hol": "20일",
+          "out-hours": "2,344시간"
+        }
+      },
+      {
+        "name": "2027년 전체 공휴일 근무",
+        "inputs": {
+          "in-start": "2027-01-01",
+          "in-mode": "weekend-only",
+          "in-end": "2027-12-31"
+        },
+        "expect": {
+          "out-workdays": "261일",
+          "out-calendar": "365일",
+          "out-weekly": "104일",
+          "out-hol": "0일",
+          "out-hours": "2,088시간",
+          "out-holidays": "공휴일도 근무로 계산"
+        }
+      },
+      {
+        "name": "설 연휴가 있는 2월",
+        "inputs": {
+          "in-start": "2027-02-01",
+          "in-mode": "5day",
+          "in-end": "2027-02-28"
+        },
+        "expect": {
+          "out-workdays": "18일",
+          "out-calendar": "28일",
+          "out-weekly": "8일",
+          "out-hol": "2일",
+          "out-hours": "144시간",
+          "out-holidays": "2월 8일 설날 연휴, 2월 9일 대체공휴일(설날)",
+          "out-months": "2월 18일"
+        }
+      },
+      {
+        "name": "추석이 있는 9월",
+        "inputs": {
+          "in-start": "2027-09-01",
+          "in-mode": "5day",
+          "in-end": "2027-09-30"
+        },
+        "expect": {
+          "out-workdays": "19일",
+          "out-calendar": "30일",
+          "out-weekly": "8일",
+          "out-hol": "3일",
+          "out-hours": "152시간",
+          "out-holidays": "9월 14일 추석 연휴, 9월 15일 추석, 9월 16일 추석 연휴"
+        }
+      },
+      {
+        "name": "5월 노동절 대체공휴일",
+        "inputs": {
+          "in-start": "2027-05-01",
+          "in-mode": "5day",
+          "in-end": "2027-05-31"
+        },
+        "expect": {
+          "out-workdays": "18일",
+          "out-hol": "3일",
+          "out-holidays": "5월 3일 대체공휴일(노동절), 5월 5일 어린이날, 5월 13일 부처님오신날"
+        }
+      },
+      {
+        "name": "10월 주 6일",
+        "inputs": {
+          "in-start": "2027-10-01",
+          "in-mode": "6day",
+          "in-end": "2027-10-31"
+        },
+        "expect": {
+          "out-workdays": "23일",
+          "out-weekly": "5일",
+          "out-hol": "3일",
+          "out-holidays": "10월 4일 대체공휴일(개천절), 10월 9일 한글날, 10월 11일 대체공휴일(한글날)"
+        }
+      },
+      {
+        "name": "끝 날짜 비움·토요일 하루",
+        "inputs": {
+          "in-start": "2027-12-25",
+          "in-mode": "5day"
+        },
+        "expect": {
+          "out-workdays": "0일",
+          "out-calendar": "1일",
+          "out-weekly": "1일",
+          "out-hours": "0시간"
+        }
+      },
+      {
+        "name": "공휴일 없는 3~4월",
+        "inputs": {
+          "in-start": "2027-03-02",
+          "in-mode": "5day",
+          "in-end": "2027-04-30"
+        },
+        "expect": {
+          "out-workdays": "44일",
+          "out-calendar": "60일",
+          "out-holidays": "없음",
+          "out-months": "3월 22일, 4월 22일"
+        }
+      },
+      {
+        "name": "시작일 없음",
+        "inputs": {
+          "in-end": "2027-03-31"
+        },
+        "expect": {
+          "out-workdays": "시작일을 입력하세요"
+        }
+      },
+      {
+        "name": "끝 날짜가 더 빠름",
+        "inputs": {
+          "in-start": "2027-03-10",
+          "in-end": "2027-03-01"
+        },
+        "expect": {
+          "out-workdays": "끝 날짜가 시작일보다 빠릅니다"
+        }
+      },
+      {
+        "name": "2027년 밖 날짜",
+        "inputs": {
+          "in-start": "2026-12-31",
+          "in-end": "2027-01-05"
+        },
+        "expect": {
+          "out-workdays": "2027년 날짜만 계산합니다"
+        }
+      }
+    ]
+  },
+  "impl": {
+    "title": "2027 근무일수 계산기 · 영업일 계산",
+    "description": "2027년 기간을 넣으면 토·일과 공휴일·대체공휴일을 빼고 근무일수(영업일), 근무시간, 월별 근무일수를 바로 계산합니다. 2027년 주 5일 기준 근무일은 246일, 쉬는 날은 119일입니다.",
+    "h1": "2027 근무일수 계산기 (영업일·공휴일 반영)",
+    "tool_html": "<div class=\"wd-grid\"><div class=\"wd-field\"><label for=\"in-start\">시작일</label><input id=\"in-start\" type=\"date\" min=\"2027-01-01\" max=\"2027-12-31\"></div><div class=\"wd-field\"><label for=\"in-end\">끝 날짜 (하루만 셀 때는 비워 두기)</label><input id=\"in-end\" type=\"date\" min=\"2027-01-01\" max=\"2027-12-31\"></div><div class=\"wd-field wd-wide\"><label for=\"in-mode\">근무 형태</label><select id=\"in-mode\"><option value=\"5day\">주 5일 · 토·일·공휴일 쉼 (사무직·공무원)</option><option value=\"6day\">주 6일 · 일요일·공휴일 쉼</option><option value=\"weekend-only\">주 5일 · 공휴일도 출근 (토·일만 쉼)</option></select></div></div><button id=\"btn-calc\" type=\"button\">근무일수 계산하기</button><p class=\"wd-ex-title\">기간 바로 넣기 (근무 형태는 그대로 둡니다)</p><div class=\"wd-ex\"><button type=\"button\" data-s=\"2027-01-01\" data-e=\"2027-12-31\">2027년 전체</button><button type=\"button\" data-s=\"2027-01-01\" data-e=\"2027-06-30\">상반기</button><button type=\"button\" data-s=\"2027-07-01\" data-e=\"2027-12-31\">하반기</button><button type=\"button\" data-s=\"2027-02-01\" data-e=\"2027-02-28\">2월(설)</button><button type=\"button\" data-s=\"2027-09-01\" data-e=\"2027-09-30\">9월(추석)</button></div><div class=\"wd-result\" aria-live=\"polite\"><p class=\"wd-main\"><span>근무일수</span><strong id=\"out-workdays\">-</strong></p><p><span>전체 일수</span><strong id=\"out-calendar\">-</strong></p><p><span>쉬는 요일(토·일 또는 일)</span><strong id=\"out-weekly\">-</strong></p><p><span>평일에 걸린 공휴일</span><strong id=\"out-hol\">-</strong></p><p><span>하루 8시간 기준 근무시간</span><strong id=\"out-hours\">-</strong></p><p class=\"wd-col\"><span>빠진 공휴일</span><strong id=\"out-holidays\">-</strong></p><p class=\"wd-col\"><span>월별 근무일수</span><strong id=\"out-months\">-</strong></p></div><p class=\"wd-hint\">관공서 공휴일과 대체공휴일을 모두 쉬는 경우를 기본으로 합니다. 회사 창립기념일·개인 연차는 따로 빼 주세요. 입력값은 브라우저 안에서만 계산됩니다.</p>",
+    "tool_css": ".wd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wd-wide{grid-column:1/-1}@media (max-width:480px){.wd-grid{grid-template-columns:1fr}}.wd-field{display:flex;flex-direction:column;gap:4px;min-width:0}.wd-field input,.wd-field select{width:100%;box-sizing:border-box;min-width:0;max-width:100%}#btn-calc{margin-top:12px;width:100%}.wd-ex-title{margin:14px 0 6px;color:var(--muted);font-size:.9em}.wd-ex{display:flex;flex-wrap:wrap;gap:6px}.wd-ex button{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:.9em}.wd-result{margin-top:16px;border:1px solid var(--line);border-radius:8px;padding:4px 14px}.wd-result p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.wd-result p:last-child{border-bottom:0}.wd-result span{color:var(--muted)}.wd-result strong{text-align:right;word-break:keep-all;overflow-wrap:anywhere;min-width:0}.wd-main strong{font-size:1.6em;color:var(--accent)}.wd-col{flex-direction:column;align-items:flex-start!important}.wd-col strong{text-align:left;font-weight:500;line-height:1.6}.wd-hint{color:var(--muted);font-size:.85em;margin-top:10px}",
+    "tool_js": "(function(){\n  function $(id){return document.getElementById(id);}\n  var H={\"2027-01-01\": \"신정\", \"2027-02-06\": \"설날 연휴\", \"2027-02-07\": \"설날\", \"2027-02-08\": \"설날 연휴\", \"2027-02-09\": \"대체공휴일(설날)\", \"2027-03-01\": \"3·1절\", \"2027-05-01\": \"노동절\", \"2027-05-03\": \"대체공휴일(노동절)\", \"2027-05-05\": \"어린이날\", \"2027-05-13\": \"부처님오신날\", \"2027-06-06\": \"현충일\", \"2027-07-17\": \"제헌절\", \"2027-07-19\": \"대체공휴일(제헌절)\", \"2027-08-15\": \"광복절\", \"2027-08-16\": \"대체공휴일(광복절)\", \"2027-09-14\": \"추석 연휴\", \"2027-09-15\": \"추석\", \"2027-09-16\": \"추석 연휴\", \"2027-10-03\": \"개천절\", \"2027-10-04\": \"대체공휴일(개천절)\", \"2027-10-09\": \"한글날\", \"2027-10-11\": \"대체공휴일(한글날)\", \"2027-12-25\": \"기독탄신일\", \"2027-12-27\": \"대체공휴일(기독탄신일)\"};\n  var DAY=86400000;\n  var OUT=['out-workdays','out-calendar','out-weekly','out-hol','out-hours','out-holidays','out-months'];\n  function pad(n){return (n<10?'0':'')+n;}\n  function key(t){var d=new Date(t);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}\n  function parse(v){\n    var m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(v||'');\n    if(!m) return null;\n    var y=+m[1],mo=+m[2],d=+m[3],t=Date.UTC(y,mo-1,d),c=new Date(t);\n    if(c.getUTCFullYear()!==y||c.getUTCMonth()!==mo-1||c.getUTCDate()!==d) return null;\n    return t;\n  }\n  function fmt(n){return n.toLocaleString('ko-KR');}\n  function fail(msg){OUT.forEach(function(id){$(id).textContent='-';});$('out-workdays').textContent=msg;}\n  var MIN=Date.UTC(2027,0,1),MAX=Date.UTC(2027,11,31);\n  function calc(){\n    var sv=$('in-start').value,ev=$('in-end').value,mode=$('in-mode').value||'5day';\n    if(!sv){fail('시작일을 입력하세요');return;}\n    var s=parse(sv);if(s===null){fail('시작일 형식을 확인하세요');return;}\n    var e=ev?parse(ev):s;if(e===null){fail('끝 날짜 형식을 확인하세요');return;}\n    if(s<MIN||s>MAX||e<MIN||e>MAX){fail('2027년 날짜만 계산합니다 (2027-01-01~2027-12-31)');return;}\n    if(e<s){fail('끝 날짜가 시작일보다 빠릅니다');return;}\n    var restSat=(mode!=='6day'),useH=(mode!=='weekend-only');\n    var cal=0,weekly=0,hol=0,work=0,names=[],months={},order=[];\n    for(var t=s;t<=e;t+=DAY){\n      var d=new Date(t),w=d.getUTCDay(),m=d.getUTCMonth()+1,k=key(t);\n      if(!months.hasOwnProperty(m)){months[m]=0;order.push(m);}\n      cal++;\n      if(w===0||(w===6&&restSat)){weekly++;}\n      else if(useH&&H.hasOwnProperty(k)){hol++;names.push(m+'월 '+d.getUTCDate()+'일 '+H[k]);}\n      else{work++;months[m]++;}\n    }\n    $('out-workdays').textContent=fmt(work)+'일';\n    $('out-calendar').textContent=fmt(cal)+'일';\n    $('out-weekly').textContent=fmt(weekly)+'일';\n    $('out-hol').textContent=fmt(hol)+'일';\n    $('out-hours').textContent=fmt(work*8)+'시간';\n    $('out-holidays').textContent=useH?(names.length?names.join(', '):'없음'):'공휴일도 근무로 계산';\n    $('out-months').textContent=order.map(function(m){return m+'월 '+months[m]+'일';}).join(', ');\n  }\n  $('btn-calc').addEventListener('click',calc);\n  ['in-start','in-end','in-mode'].forEach(function(id){$(id).addEventListener('change',function(){if($('in-start').value)calc();});});\n  var ex=document.querySelectorAll('.wd-ex button');\n  for(var i=0;i<ex.length;i++){ex[i].addEventListener('click',function(){$('in-start').value=this.getAttribute('data-s');$('in-end').value=this.getAttribute('data-e');calc();});}\n})();",
+    "explainer_html": "<h2>사용법</h2><p>시작일과 끝 날짜를 고르고 근무 형태를 선택한 뒤 계산 버튼을 누르세요. 끝 날짜를 비우면 시작일 하루만 셉니다. 아래 기간 버튼은 날짜만 바꾸고, 고른 근무 형태는 그대로 둡니다.</p><h2>2027년 한눈에 보기</h2><ul><li>주 5일·공휴일 쉼: 365일 중 쉬는 날 119일(토·일 104일 + 평일 공휴일 15일), 근무일 246일, 하루 8시간이면 1,968시간입니다.</li><li>근무일이 가장 적은 달은 설 연휴가 낀 2월과 5월(각 18일)이고, 3·4·6·11·12월이 22일로 가장 많습니다.</li><li>2027년 공휴일 24일 가운데 9일은 토·일과 겹치고, 그중 7일이 대체공휴일로 평일에 다시 생깁니다. 그래서 평일에 쉬는 공휴일은 15일입니다.</li><li>주 6일(일요일만 휴무)이면 근무일 293일, 공휴일에도 출근하면 261일입니다.</li></ul><h2>계산 방식</h2><p>공휴일은 우주항공청이 발표한 2027년 월력요항(한국천문연구원 자료) 기준입니다. 노동절(5월 1일)과 그 대체공휴일(5월 3일)을 포함합니다. 기간 안의 날짜를 하루씩 보며 쉬는 요일이면 '쉬는 요일', 평일인 공휴일이면 '평일에 걸린 공휴일', 나머지를 근무일로 셉니다. 시작일과 끝 날짜는 둘 다 포함합니다.</p><h2>주의사항</h2><ul><li>회사 창립기념일, 개인 연차, 교대 근무표는 반영하지 않습니다. 해당 일수는 결과에서 직접 빼 주세요.</li><li>임시공휴일이 새로 지정되면 결과가 달라질 수 있습니다. 정부 발표를 함께 확인하세요.</li><li>근무시간은 근무일수에 8시간을 곱한 단순 합계입니다. 연장근로나 주휴시간은 들어가지 않습니다.</li><li>계산 결과는 일정 계획을 위한 참고용이며, 급여·계약 판단은 회사 규정과 고용노동부 안내를 따르세요.</li></ul>",
+    "faq": [
+      {
+        "q": "2027년 근무일수는 며칠인가요?",
+        "a": "토·일과 공휴일·대체공휴일을 모두 쉬는 주 5일 근무라면 2027년 근무일은 246일입니다. 쉬는 날은 119일(주말 104일, 평일 공휴일 15일)입니다."
+      },
+      {
+        "q": "영업일 계산과 같은 건가요?",
+        "a": "은행·관공서 기준 영업일은 토·일과 공휴일을 뺀 날이라 '주 5일 · 토·일·공휴일 쉼'으로 계산한 근무일수와 같습니다. 다만 은행 휴무일인 12월 31일 같은 기관별 휴무는 따로 빼야 합니다."
+      },
+      {
+        "q": "노동절도 쉬는 날로 계산되나요?",
+        "a": "2027년 월력요항에는 5월 1일 노동절과 5월 3일 대체공휴일이 들어 있어, 이 계산기는 둘 다 쉬는 날로 셉니다. 5월 1일은 토요일이라 주 5일 기준에서는 쉬는 요일로, 5월 3일은 평일 공휴일로 잡힙니다."
+      },
+      {
+        "q": "공휴일에 출근하는 회사는 어떻게 계산하나요?",
+        "a": "근무 형태에서 '공휴일도 출근 (토·일만 쉼)'을 고르세요. 2027년 전체로는 261일이 나옵니다. 공휴일 근무 수당 여부는 회사 규정과 근로계약을 확인하세요."
+      }
+    ]
+  }
+}
