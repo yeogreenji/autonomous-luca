@@ -1,0 +1,159 @@
+<p><strong>TL;DR:</strong> Most fine-tuned open models live in one place: a hosting account that can be deleted, renamed, rate-limited or quietly changed. When that happens, every app built on the model loses the ability to prove what it was running. This post proposes a <em>model lineage record</em>: a small, permanently stored manifest that ties a fine-tune to its base weights, its training data fingerprint, its license and its evaluation results, so anyone can rebuild or verify it years later without trusting the original host. A working reference implementation builds and signs one in under a second and proves training-set membership with a 1.2 KB proof.</p>
+<h2>A quiet failure mode</h2>
+<p>Picture a small team that fine-tunes an open 8B model for medical billing codes. It works well. They publish the weights on a popular model hub, ship an app on top of it, and move on.</p>
+<p>Eighteen months later:</p>
+<ul>
+<li>the hub account is gone because the founder left,</li>
+<li>the base model's license changed for newer versions,</li>
+<li>a customer asks which exact model produced a billing decision last spring,</li>
+<li>and nobody can answer with certainty.</li>
+</ul>
+<p>Nothing malicious happened. The model simply had no durable identity. It had a URL, and URLs rot.</p>
+<p>Centralized AI providers solve this with internal records and legal agreements. Open AI has no such back office. If decentralized AI is going to be used for anything that matters, the lineage of a model has to live somewhere that no single company controls.</p>
+<h2>What a lineage record contains</h2>
+<p>A lineage record is a short JSON manifest, stored permanently and referenced by its own content hash:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;billing-codes-8b-v3&quot;,
+  &quot;weights&quot;: [&quot;sha256:...&quot;, &quot;sha256:...&quot;],
+  &quot;weights_ref&quot;: &quot;permanent storage id&quot;,
+  &quot;base_model&quot;: { &quot;name&quot;: &quot;open-8b&quot;, &quot;weights&quot;: &quot;sha256:...&quot;, &quot;license&quot;: &quot;license id + url hash&quot; },
+  &quot;method&quot;: { &quot;type&quot;: &quot;LoRA&quot;, &quot;rank&quot;: 16, &quot;epochs&quot;: 3, &quot;lr&quot;: 0.0002 },
+  &quot;data&quot;: {
+    &quot;fingerprint&quot;: &quot;merkle root of training example hashes&quot;,
+    &quot;size&quot;: 48210,
+    &quot;sources&quot;: [&quot;public claims dataset (hash)&quot;, &quot;synthetic set (generator + seed)&quot;],
+    &quot;pii_policy&quot;: &quot;removed before hashing&quot;
+  },
+  &quot;evals&quot;: [{ &quot;suite&quot;: &quot;held-out codes&quot;, &quot;metric&quot;: &quot;exact match&quot;, &quot;score&quot;: 0.874 }],
+  &quot;parent&quot;: &quot;lineage hash of v2&quot;,
+  &quot;signed_by&quot;: [&quot;publisher public key&quot;]
+}
+</code></pre>
+<p>Four fields do most of the work.</p>
+<p><strong><code>weights</code> by hash.</strong> The model is identified by what it is, not where it is. Any copy, on any mirror, can be checked against the record.</p>
+<p><strong><code>base_model</code> with its license.</strong> Fine-tunes inherit obligations. Storing the license text hash at the time of training settles later arguments about which terms applied.</p>
+<p><strong><code>data.fingerprint</code>.</strong> Training data often cannot be published. Its fingerprint can. A Merkle root over hashed examples lets the publisher later prove that a specific example was, or was not, in the training set, without revealing the rest. That matters for copyright claims, privacy requests and contamination checks on benchmarks.</p>
+<p><strong><code>parent</code>.</strong> Each version points to the one before it. The result is a chain that shows how the model evolved, which is exactly what auditors and downstream developers ask for.</p>
+<h2>Why permanent storage, not just a repository</h2>
+<p>A code repository or a model hub is a good place to work. It is a poor place to be the only record. Both can be edited, deleted or rewritten, and their history is controlled by whoever holds the account.</p>
+<p>Permanent, content-addressed storage changes three things:</p>
+<ol>
+<li><strong>Nobody can quietly edit the record.</strong> A changed manifest has a different hash, so the old one still exists and the change is visible.</li>
+<li><strong>The record survives the publisher.</strong> Teams dissolve. A paid-once permanent record does not depend on anyone renewing a subscription.</li>
+<li><strong>Mirrors become trustworthy.</strong> Weights can be copied anywhere, including cheap or community hosts. The lineage record tells you whether a copy is genuine.</li>
+</ol>
+<p>Storing full weights permanently is expensive for large models, and not always necessary. A practical split is:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lineage manifest</td>
+<td>permanent storage</td>
+<td>tiny, must never change</td>
+</tr>
+<tr>
+<td>Adapter weights (LoRA)</td>
+<td>permanent storage</td>
+<td>usually small enough to justify the cost</td>
+</tr>
+<tr>
+<td>Full base weights</td>
+<td>referenced by hash, mirrored by many</td>
+<td>large, already widely copied</td>
+</tr>
+<tr>
+<td>Training data</td>
+<td>kept private, fingerprinted</td>
+<td>often cannot be published</td>
+</tr>
+</tbody>
+</table>
+<h2>How this connects to inference</h2>
+<p>Lineage answers "what is this model." The next question is "was this model actually used." The two fit together: an inference receipt that names a lineage hash instead of a bare model name can be traced all the way back to the base weights, the data fingerprint and the license, with every link verifiable by hash.</p>
+<p>For agents, this creates an end-to-end audit trail:</p>
+<blockquote>
+<p>action taken → inference receipt → lineage record → base model + data fingerprint + license</p>
+</blockquote>
+<p>Each arrow is a hash pointer. No step requires trusting the original company to still exist.</p>
+<h2>The hard parts, honestly</h2>
+<p><strong>Data fingerprints are only as good as the hashing rules.</strong> If two people hash the same example differently (whitespace, encoding, field order), proofs fail. The record should name a canonicalization rule and stick to it.</p>
+<p><strong>Licenses are text, not code.</strong> Storing the license hash proves which text applied. It does not interpret it. That remains a human and legal question.</p>
+<p><strong>Evals can be gamed.</strong> A self-reported score is a claim, not a fact. The record should link to the eval set's own hash so others can rerun it, and third parties can append signed results of their own rather than editing the original.</p>
+<p><strong>Cost.</strong> Permanent storage is cheap for manifests and adapters, but not free for full checkpoints. Publishers will choose what to pin based on value, which is fine as long as the manifest itself is always pinned.</p>
+<h2>A minimal build plan</h2>
+<p>A single developer can make this useful in a few days:</p>
+<ol>
+<li><strong>Schema.</strong> Publish the JSON schema above with a fixed canonicalization rule for hashing training examples.</li>
+<li><strong>CLI.</strong> A command that reads a fine-tuning run's config and output directory, hashes weights and data, fills the manifest, signs it and uploads it to permanent storage.</li>
+<li><strong>Verifier.</strong> A command that takes any downloaded model folder and a lineage hash, and reports exactly which files match, which differ and which are missing.</li>
+<li><strong>Badge.</strong> A small status line model cards can embed: lineage hash, verified file count, last third-party eval.</li>
+<li><strong>Registry view.</strong> A static page that walks parent pointers and draws the version chain for any model.</li>
+</ol>
+<p>None of this needs a new blockchain or token. It needs content addressing, signatures and a place that does not forget.</p>
+<h2>I built it: what the numbers say</h2>
+<p>I wrote a small reference implementation to test the idea (<a href="https://github.com/yeogreenji/autonomous-luca/tree/claude/project-thread-qtymx6/decentralize-ai/model-lineage">code and exact output</a>, <code>python demo.py</code>, runs in seconds on a laptop). It builds a signed record for a synthetic LoRA fine-tune: three adapter shards totalling 56 MB and 48,210 training examples.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build and sign two versions (v2, v3)</td>
+<td>0.3 s</td>
+</tr>
+<tr>
+<td>Signed v3 record size</td>
+<td>1,322 bytes</td>
+</tr>
+<tr>
+<td>Someone edits the eval score in the record</td>
+<td>signature check fails</td>
+</tr>
+<tr>
+<td>Mirror with one flipped byte, one missing shard, one extra file</td>
+<td>reported exactly: 1 match, 1 differs, 1 missing, 1 extra</td>
+</tr>
+<tr>
+<td>Proof that one example was in training</td>
+<td>16 hashes, about 1.2 KB, valid</td>
+</tr>
+<tr>
+<td>Same proof reused for an example that was not in training</td>
+<td>invalid</td>
+</tr>
+<tr>
+<td>Same example with JSON keys reordered</td>
+<td>same hash (canonicalization works)</td>
+</tr>
+<tr>
+<td>v3 parent pointer</td>
+<td>equals v2's record id</td>
+</tr>
+</tbody>
+</table>
+<p>Two lessons from building it:</p>
+<ul>
+<li><strong>Canonicalization is not optional.</strong> Hashing raw lines would give the same example two different hashes if a tool reorders its keys. Sorting keys and fixing the encoding before hashing is what makes the reordered-keys test pass. The record now names its rule in a <code>canonicalization</code> field so anyone re-hashing later uses the same one.</li>
+<li><strong>Sort the leaves.</strong> Building the Merkle tree over sorted example hashes makes the fingerprint independent of dataset order, so shuffling the training file does not change the record.</li>
+</ul>
+<p>The record is small enough that pinning it permanently costs effectively nothing. The expensive decision is how much of the weights to pin, which is exactly the split in the table above.</p>
+<h2>Why it matters now</h2>
+<p>Open models are multiplying faster than anyone can track. Thousands of fine-tunes appear every week, many with unclear origins and licenses. Enterprises that want to use them ask the same three questions every time: where did this come from, what was it trained on, and can you prove it in a year.</p>
+<p>A lineage record does not answer those questions perfectly. It makes them answerable at all, for anyone, without asking permission. That is the difference between open models that are merely downloadable and open models that are actually trustworthy.</p>
+<h2>Open questions</h2>
+<ul>
+<li>Should data fingerprints use a standard canonical form across frameworks, and who maintains it?</li>
+<li>How should lineage handle model merges, where a model has several parents?</li>
+<li>What is the right way to revoke a record (for example, after a data takedown request) without deleting history?</li>
+</ul>
+<p>If you publish fine-tunes, try writing a lineage record for your last one (<a href="https://github.com/yeogreenji/autonomous-luca/tree/claude/project-thread-qtymx6/decentralize-ai/model-lineage">reference code</a>, MIT). If you cannot fill in a field, that gap is the risk.</p>
+<p><em>This article was drafted with AI assistance and edited for accuracy.</em></p>

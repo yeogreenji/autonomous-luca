@@ -1,0 +1,149 @@
+<p><strong>TL;DR:</strong> Decentralized GPU networks can run open models cheaply, but a user has no way to check that the node really ran the model it claims, with the settings it claims. This post proposes <em>inference receipts</em>: a small signed record for every call, anchored to a permanently stored model hash and spot-checked by re-execution on a second, randomly chosen node. It does not need zero-knowledge proofs or trusted hardware to be useful on day one. I built a small reference implementation to test it: in a 2,000-job simulation, 5% random audits caught a quantized impostor on every audited job and never flagged an honest node.</p>
+<h2>The problem nobody prices in</h2>
+<p>When you call a hosted model, you trust a brand. When you call a model on a permissionless GPU marketplace, you trust a stranger's machine. The stranger has every incentive to cut costs:</p>
+<ul>
+<li>swap a 70B model for a quantized 8B one and pocket the difference,</li>
+<li>truncate the context window silently,</li>
+<li>cache a popular answer and replay it,</li>
+<li>or simply return garbage when the job is unprofitable.</li>
+</ul>
+<p>Most of these are invisible from the output alone. A shorter, blander answer looks like "the model had a bad day." For chat this is an annoyance. For agents that act on the answer (move money, merge code, file a form), it is a security hole.</p>
+<p>Open infrastructure needs something between "trust the brand" and "full cryptographic proof of every matrix multiplication." That middle layer is what I am calling an inference receipt.</p>
+<h2>What a receipt contains</h2>
+<p>A receipt is a few hundred bytes of JSON, signed by the node's key:</p>
+<pre><code class="language-json">{
+  &quot;model&quot;: &quot;sha256 of the exact weight files&quot;,
+  &quot;model_ref&quot;: &quot;permanent storage id where those weights live&quot;,
+  &quot;runtime&quot;: &quot;inference engine + version, quantization, dtype&quot;,
+  &quot;params&quot;: { &quot;temperature&quot;: 0, &quot;seed&quot;: 1234, &quot;max_tokens&quot;: 512 },
+  &quot;input_hash&quot;: &quot;sha256(prompt + system + tool schema)&quot;,
+  &quot;output_hash&quot;: &quot;sha256(completion tokens)&quot;,
+  &quot;token_counts&quot;: { &quot;in&quot;: 1830, &quot;out&quot;: 412 },
+  &quot;node&quot;: &quot;node public key&quot;,
+  &quot;job&quot;: &quot;marketplace job id&quot;,
+  &quot;ts&quot;: &quot;unix time&quot;
+}
+</code></pre>
+<p>Three design choices matter.</p>
+<p><strong>1. The model is named by content, not by label.</strong> "llama-3-70b" is a marketing name. A hash of the actual weight files is not. If the weights are pinned in permanent storage, anyone can fetch exactly what the receipt points to, years later.</p>
+<p><strong>2. Prompts and outputs are hashed, not published.</strong> The receipt can be posted publicly without leaking the user's data. Only the user (who holds the plaintext) can check that the hashes match.</p>
+<p><strong>3. The node signs it.</strong> A signed lie is evidence. That turns cheating from "undetectable" into "detectable and attributable," which is enough to make staking and slashing work.</p>
+<h2>Verification without trusting anyone: spot re-execution</h2>
+<p>Signing a receipt does not prove the node told the truth. The check comes from re-running a small, random fraction of jobs on a second node chosen by the verifier, not by the first node.</p>
+<ol>
+<li>The client sends the job with <code>temperature: 0</code> and a fixed seed.</li>
+<li>Node A runs it and returns output plus receipt.</li>
+<li>With probability <em>p</em> (say 5%), the client quietly sends the identical job to node B, picked at random.</li>
+<li>If B's output hash matches A's, both are paid. If not, a third node C breaks the tie, and the minority node loses its stake for that job.</li>
+</ol>
+<p>Because A never knows which of its jobs will be audited, cheating on any job carries the same expected penalty. If a cheat saves a node <code>g</code> per job and gets caught with probability <code>p</code> at a penalty <code>s</code>, cheating stops paying when <code>p × s &gt; g</code>. With 5% audits, the stake at risk per job only needs to exceed twenty times the saving. That is cheap to enforce.</p>
+<h2>The honest catch: GPUs are not perfectly deterministic</h2>
+<p>Real inference engines do not always produce bit-identical tokens across machines. Batch sizes, kernel choices and floating-point reduction order all shift results slightly, and one flipped token can change everything after it.</p>
+<p>There are three practical ways around this, in order of effort:</p>
+<ul>
+<li><strong>Compare prefixes, not whole outputs.</strong> Divergence usually starts late. Requiring the first N tokens to match catches a swapped model almost immediately while tolerating tail noise.</li>
+<li><strong>Compare log-probabilities.</strong> Instead of exact tokens, B re-scores A's output under the claimed model and checks that the average log-probability sits within an expected band. A quantized impostor model produces a measurably different distribution.</li>
+<li><strong>Pin the runtime.</strong> Receipts name the engine, version and kernel settings. Networks that want exact matches can require a deterministic mode and reject receipts that claim anything else.</li>
+</ul>
+<p>The log-probability check is the most robust. It also works for sampled (temperature &gt; 0) outputs, because it asks "was this text plausible under this exact model" rather than "is it identical."</p>
+<h2>What it costs</h2>
+<p>Spot re-execution at 5% adds about 5% to compute spend, plus a few hundred bytes of storage per receipt. Receipts can be batched into a Merkle tree and only the root posted to permanent storage once per hour, so storage cost becomes negligible regardless of volume.</p>
+<p>Compare that with the alternatives:</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Extra cost</th>
+<th>Ready today</th>
+<th>Catches model swaps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trust the provider</td>
+<td>0%</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Inference receipts + 5% spot checks</td>
+<td>~5% compute</td>
+<td>yes</td>
+<td>yes, probabilistically</td>
+</tr>
+<tr>
+<td>Trusted hardware attestation</td>
+<td>hardware premium</td>
+<td>limited GPU support</td>
+<td>yes, if hardware is trusted</td>
+</tr>
+<tr>
+<td>Zero-knowledge proof of inference</td>
+<td>orders of magnitude</td>
+<td>small models only</td>
+<td>yes, cryptographically</td>
+</tr>
+</tbody>
+</table>
+<p>Receipts are not a replacement for the last two rows. They are the layer you can ship this quarter, and they become stronger when attestation or ZK proofs are attached as optional fields later.</p>
+<h2>A minimal build plan</h2>
+<p>A single developer can prototype this in a weekend on any GPU marketplace that runs containerized jobs:</p>
+<ol>
+<li><strong>Pin the weights.</strong> Upload one open model's weight files to permanent storage and record their hash.</li>
+<li><strong>Wrap the runtime.</strong> A small sidecar in the job container computes input and output hashes, fills the receipt and signs it with a per-node key.</li>
+<li><strong>Client library.</strong> A drop-in wrapper around the usual chat-completion call that stores receipts locally and fires audit jobs with probability <em>p</em>.</li>
+<li><strong>Verifier.</strong> Re-scores audited outputs by log-probability under the pinned model and flags mismatches.</li>
+<li><strong>Public log.</strong> Hourly Merkle roots of all receipts, posted to permanent storage, so anyone can later prove a receipt existed at a given time.</li>
+</ol>
+<p>The first useful result is not slashing. It is a dashboard: per node, how often audits matched. That alone lets users route work away from nodes that cut corners.</p>
+<h2>I built it: what the numbers say</h2>
+<p>To check that this is more than a diagram, I wrote a reference implementation (<a href="https://github.com/yeogreenji/autonomous-luca/tree/claude/project-thread-qtymx6/decentralize-ai/inference-receipts">code and exact output</a>, runs on a laptop CPU in a few seconds with <code>python demo.py</code>). It signs receipts with Ed25519, batches them into a Merkle root, and audits a random 5% of jobs by re-scoring the output under the pinned model.</p>
+<p>A tiny deterministic toy language model stands in for a real open-weight model, so these numbers test the audit logic, not real-GPU noise. Five nodes all claim the same pinned weight hash. Three are honest. One runs a 3-bit quantized copy of the same model (the classic cost-cutting swap). One runs a different model entirely.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>honest</th>
+<th>quantized impostor</th>
+<th>different model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mean log-prob under the pinned model</td>
+<td>-1.770</td>
+<td>-2.186</td>
+<td>-4.083</td>
+</tr>
+<tr>
+<td>receipt signature valid</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>audits failed (5% audit rate, 2,000 jobs)</td>
+<td>0 of 53</td>
+<td>23 of 23</td>
+<td>10 of 10</td>
+</tr>
+</tbody>
+</table>
+<p>Three things stood out:</p>
+<ul>
+<li><strong>The signature alone proves nothing about honesty.</strong> All three cheaters produced perfectly valid receipts. The audit is what catches them, and the signature is what makes the catch attributable.</li>
+<li><strong>The log-probability band works with a held-out calibration set.</strong> I set the acceptance threshold from ten prompts the test never used. The impostor's outputs scored clearly below it, the honest outputs clearly above.</li>
+<li><strong>Detection time is predictable.</strong> A node that always cheats is caught with 95% probability within 299 jobs at a 1% audit rate, 59 jobs at 5%, and 29 jobs at 10%. Verifying a receipt signature took about 0.1 ms.</li>
+</ul>
+<p>What the toy model cannot show is the hard part from the previous section: real GPU nondeterminism. The next step is to run the same harness against two real nodes serving the same open model and measure how wide the honest band has to be.</p>
+<h2>Why this matters for agents</h2>
+<p>An agent that books, buys or deploys needs an audit trail more than a chatbot does. With receipts, every action an agent takes can point back to the exact model, settings and input that produced it. When something goes wrong, the question shifts from "which AI did this" to "here is the signed record of which weights said so, and here is the independent node that agreed."</p>
+<p>Open AI infrastructure wins only if it can be trusted by people who never meet the operators. Receipts are a cheap first step toward that, built from pieces that already exist: content-addressed storage, signatures, and a little probability.</p>
+<h2>Open questions</h2>
+<ul>
+<li>What audit rate balances cost and deterrence for small, frequent jobs?</li>
+<li>How should receipts handle tool calls and retrieval, where part of the input comes from outside the model?</li>
+<li>Can a log-probability band be calibrated per model so honest nodes are never slashed for numerical noise?</li>
+</ul>
+<p>If you are building on decentralized compute and want to try this, the receipt format above is deliberately boring and <a href="https://github.com/yeogreenji/autonomous-luca/tree/claude/project-thread-qtymx6/decentralize-ai/inference-receipts">the reference code</a> is MIT-licensed. Copy it, change it, and post what breaks.</p>
+<p><em>This article was drafted with AI assistance and edited for accuracy.</em></p>
