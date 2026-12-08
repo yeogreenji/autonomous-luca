@@ -25,6 +25,7 @@ DATA = ROOT / "data"
 KST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; contest-radar/1.0; +https://github.com/yeogreenji/autonomous-luca)"}
 DELAY = 1.2
+RULES_VERSION = 2
 MAX_WEVITY_DETAIL = int(sys.argv[1]) if len(sys.argv) > 1 else 160
 
 # 위비티 공모전 분야 (gub=1)
@@ -100,31 +101,45 @@ def snippet(text: str, m: re.Match, pad: int = 40) -> str:
     return text[a:b].replace("\n", " ").strip()
 
 
+AWARD = r"(대상|최우수상?|우수상|장려상|입선|가작|특별상|인기상|금상|은상|동상|본상|참가상|노력상|\d등|[1-9]위)"
+
+
 def prize_count(text: str) -> int:
-    """시상 내역 부분에서 '(n명/팀/편)' 숫자를 더해 수상 작품 수를 어림한다."""
-    i = -1
-    for key in ("시상", "상금", "포상", "수상"):
-        i = text.find(key)
-        if i >= 0:
-            break
-    if i < 0:
-        return 0
-    part = text[i:i + 700]
-    nums = [int(x[0]) for x in re.findall(PRIZE_N, part) if 0 < int(x[0]) < 300]
-    awards = len(re.findall(r"(대상|최우수|우수상|장려상|입선|가작|특별상|인기상)", part))
-    return max(sum(nums), awards)
+    """수상 이름 바로 뒤 숫자('장려상 10팀', '우수상(2명)')만 더해 수상 작품 수를 어림한다. 숫자가 없으면 1로 센다."""
+    total, seen = 0, set()
+    for m in re.finditer(AWARD, text):
+        key = (m.group(1), m.start() // 400)
+        if key in seen:
+            continue
+        seen.add(key)
+        after = text[m.end():m.end() + 28]
+        n = re.search(r"(\d{1,3})\s*(명|팀|편|작품|점|개)", after)
+        cut = re.search(r"\d{2,}\s*만|원", after)
+        if n and (not cut or n.start() < cut.start() or "(" in after[:n.start() + 1]):
+            total += min(int(n.group(1)), 100)
+        else:
+            total += 1
+    return min(total, 200)
 
 
 def judge_kr(target: str, body: str) -> dict:
     flags, reasons = [], []
     whole = target + "\n" + body
+    tgt = target.replace(" ", "")
     if not re.search(OPEN_TARGET, target):
-        for pat, label in RESTRICT_TARGET:
-            m = re.search(pat, target)
-            if m:
-                flags.append("자격제한")
-                reasons.append(f"{label}: 응모대상 '{target.strip()[:40]}'")
-                break
+        only = [label for pat, label in RESTRICT_TARGET if re.search(pat, target)]
+        body_only = re.search(r"(대학\(?원?\)?생|재학생|청소년|고등학생|청년)[^\n.]{0,12}(만|에\s*한함|한정|대상으로\s*합니다)|만\s*\d{2}세\s*~\s*\d{2}세|\d{2}~\d{2}세", body)
+        if only and "기타" not in tgt:
+            flags.append("자격제한")
+            reasons.append(f"{only[0]}: 응모대상 '{target.strip()[:40]}'")
+        elif body_only:
+            flags.append("자격제한")
+            reasons.append(f"요강의 자격 문구: '…{snippet(body, body_only, 20)}…'")
+        elif re.search(r"(참가|응모|지원)\s*(자격|대상)[^\n]{0,30}(" + OPEN_TARGET + ")", body):
+            pass
+        elif only or tgt in ("기타", ""):
+            flags.append("자격확인")
+            reasons.append(f"응모대상 '{target.strip()[:40]}' — 일반인 참가 가능 여부를 요강에서 확인해야 함")
     m = re.search(REGION, target) or re.search(r"(거주|소재)[^\n]{0,10}(자|기업)만", target)
     if m:
         flags.append("지역제한")
@@ -207,13 +222,13 @@ def wevity_detail(item: dict) -> dict:
 def score_kr(it: dict) -> float:
     """조회수는 경쟁의 대리 지표. 조회 1,000회당 응모 약 10건으로 어림(추정)."""
     n = max(it.get("n_prizes", 0), 1)
-    est_entries = max(it.get("views", 0) / 100.0, 20.0)
+    est_entries = max(it.get("views", 0) / 40.0, 40.0)
     chance = min(n / est_entries, 1.0)
     money = it.get("prize_won", 0)
     it["est_entries"] = round(est_entries)
     it["chance"] = round(chance, 3)
     s = chance * 60 + min(money / 5_000_000, 1.0) * 25 + (15 if it.get("ai_welcome") else 0)
-    return round(s - 100 * len([f for f in it.get("flags", []) if f in ("자격제한", "AI금지", "지역제한", "참가비")]) - 30 * ("출연필요" in it.get("flags", [])) - 20 * ("요강이미지" in it.get("flags", [])), 1)
+    return round(s - 100 * len([f for f in it.get("flags", []) if f in ("자격제한", "AI금지", "지역제한", "참가비")]) - 30 * ("출연필요" in it.get("flags", [])) - 20 * ("요강이미지" in it.get("flags", [])) - 25 * ("자격확인" in it.get("flags", [])), 1)
 
 
 # ---------------------------------------------------------------- devpost
@@ -246,12 +261,16 @@ def devpost() -> list[dict]:
             continue
         rules = text_of(get(it["url"].rstrip("/") + "/rules"))
         time.sleep(DELAY)
+        it["rules_len"] = len(rules)
+        if not rules:
+            it.update({"flags": ["요강확인불가"], "reasons": ["규정 페이지를 읽지 못함"]})
+            continue
         flags, reasons = [], []
         m = re.search(DP_EXCLUDE, rules, flags=re.I | re.S)
         if m:
             flags.append("자격제한")
             reasons.append("한국 거주자 제외: '…" + snippet(rules, m, 0)[:160] + "…'")
-        elif re.search(r"residents of", rules, flags=re.I) and "Korea" not in rules and re.search(r"(United States|Canada|European Union)", rules[:20000]):
+        elif "Korea" not in rules and re.search(r"(legal )?residents of[^.]{0,300}(United States|Canada|European Union|United Kingdom|India|Australia)", rules, flags=re.I):
             mm = re.search(r"residents of[^.]{0,200}", rules, flags=re.I)
             flags.append("자격제한")
             reasons.append("참가 가능 국가에 한국 없음: '" + (mm.group(0)[:160] if mm else "") + "…'")
@@ -274,7 +293,7 @@ def score_dp(it: dict) -> float:
     it["est_entries"] = round(est)
     it["chance"] = round(chance, 3)
     s = chance * 60 + min(it.get("prize_usd", 0) / 20000, 1.0) * 25 + (15 if it.get("ai_welcome") else 0)
-    return round(s - 100 * len([f for f in it.get("flags", []) if f in ("자격제한", "AI금지", "상금없음")]), 1)
+    return round(s - 100 * len([f for f in it.get("flags", []) if f in ("자격제한", "AI금지", "상금없음")]) - 40 * ("요강확인불가" in it.get("flags", [])), 1)
 
 
 # ---------------------------------------------------------------- main
@@ -295,12 +314,13 @@ def main() -> None:
     n_detail = 0
     for it in kr:
         old = prev.get(it["id"])
-        if old and old.get("target") is not None and "reasons" in old:
+        if old and old.get("rv") == RULES_VERSION and "reasons" in old:
             for k in ("target", "field", "period", "total_prize", "first_prize", "homepage", "flags", "reasons", "ai_welcome", "n_prizes", "prize_won", "body_len"):
                 if k in old:
                     it[k] = old[k]
         elif n_detail < MAX_WEVITY_DETAIL:
             wevity_detail(it)
+            it["rv"] = RULES_VERSION
             n_detail += 1
         it["source"] = "위비티"
         it["score"] = score_kr(it) if "flags" in it else -999
