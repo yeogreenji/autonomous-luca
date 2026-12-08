@@ -4,3 +4,4 @@
 {"date": "2026-12-09", "collected": 130, "kr": 74, "global": 56, "detail_fetched": 74, "passed": 56, "ai_ban": 3, "restricted": 9, "seconds": 331}
 {"date": "2026-12-09", "collected": 130, "kr": 74, "global": 56, "detail_fetched": 0, "passed": 56, "ai_ban": 3, "restricted": 9, "seconds": 117}
 {"date": "2026-12-09", "collected": 130, "kr": 74, "global": 56, "detail_fetched": 74, "passed": 55, "ai_ban": 3, "restricted": 9, "seconds": 366}
+{"date": "2026-12-09", "collected": 324, "kr": 74, "global": 250, "sources": {"wevity": 74, "devpost": 56, "contestwatchers": 16, "unstop": 178}, "detail_fetched": 74, "passed": 63, "ai_ban": 8, "restricted": 144, "seconds": 398}
