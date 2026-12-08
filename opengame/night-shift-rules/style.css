@@ -1,0 +1,72 @@
+@font-face{font-family:Hand;src:url(fonts/caveat-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Hand;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700}
+:root{--ink:#0b1220;--signal:#ff3b30;--yellow:#ffd60a;--cyan:#64d2ff;--paper:#f8fbff;--pen:#1d3fd8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070d;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;user-select:none}
+#app{position:fixed;inset:0}
+#c{display:block;width:100%;height:100%}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.72) 100%)}
+#grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;background-size:256px 256px;animation:grain .5s steps(4) infinite;mix-blend-mode:overlay}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-7%,4%)}50%{transform:translate(5%,-6%)}75%{transform:translate(-3%,8%)}100%{transform:translate(0,0)}}
+#flash{position:absolute;inset:0;pointer-events:none;background:#000;opacity:0;transition:opacity .25s}
+.hidden{display:none!important}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hud button,#hud #note,#noteToggle{pointer-events:auto}
+#topbar{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center}
+.pill{background:rgba(10,14,24,.78);border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;font-weight:700;letter-spacing:.06em;font-size:14px}
+.clock{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:34px;font-weight:700;color:#7dff8a;text-shadow:0 0 12px rgba(125,255,138,.6);background:#081008;border:2px solid #1a2a1a;border-radius:8px;padding:2px 14px}
+.clock small{font-size:13px;margin-left:6px;opacity:.7}
+.strikes{display:flex;gap:6px}
+.strikes span{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+.strikes span.on{background:var(--signal);border-color:var(--signal);box-shadow:0 0 10px var(--signal)}
+.note{position:absolute;right:18px;top:80px;width:330px;background:var(--paper);color:var(--pen);padding:16px 18px 14px;border-radius:3px;transform:rotate(1.2deg);box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:Hand,"Comic Sans MS",cursive;font-size:21px;line-height:1.12;background-image:repeating-linear-gradient(transparent 0 25px,rgba(29,63,216,.12) 25px 26px)}
+.note.collapsed{display:none}
+.note-head{font-weight:700;color:#0b1220;font-size:22px;margin-bottom:6px}
+.note-head em{font-weight:600;color:var(--signal);font-style:normal;font-size:18px}
+.note ol{margin:0;padding-left:22px}
+.note li{margin:4px 0}
+.note li.new{background:linear-gradient(transparent 55%,rgba(255,214,10,.75) 55%)}
+.note li.red{color:var(--signal);font-weight:700;list-style:"0. "}
+.note-sign{text-align:right;color:#0b1220;margin-top:4px}
+#noteToggle{position:absolute;right:18px;top:40px;background:var(--yellow);color:var(--ink);border:0;font-weight:800;padding:6px 12px;border-radius:4px;cursor:pointer}
+#dialog{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);max-width:640px;background:rgba(8,11,20,.88);border-left:4px solid var(--cyan);padding:12px 18px;border-radius:4px;font-size:19px}
+#speaker{font-size:12px;letter-spacing:.14em;color:var(--cyan);font-weight:800;margin-bottom:3px}
+#toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);font-weight:800;font-size:20px;padding:8px 16px;border-radius:4px;opacity:0;transition:opacity .3s;background:rgba(0,0,0,.7)}
+#toast.show{opacity:1}
+#toast.bad{color:#fff;background:var(--signal)}
+#toast.good{color:var(--ink);background:#7dff8a}
+#actions{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:10px}
+#actions button,#phoneBox button{background:#f4f6fa;color:var(--ink);border:0;border-bottom:4px solid #9aa3b5;font-weight:800;font-size:15px;letter-spacing:.05em;padding:12px 18px;border-radius:6px;cursor:pointer}
+#actions button:hover:not(:disabled),#phoneBox button:hover{transform:translateY(-1px)}
+#actions button:disabled{opacity:.35;cursor:default}
+#actions button.active{background:var(--yellow);border-bottom-color:#b39200}
+button.danger{background:var(--signal)!important;color:#fff!important;border-bottom-color:#8f1d17!important}
+kbd{font-size:10px;opacity:.6;margin-left:4px;font-family:inherit}
+#phoneBox{position:absolute;left:24px;bottom:110px;width:340px;background:rgba(8,11,20,.92);border-left:4px solid var(--yellow);padding:14px;border-radius:4px;pointer-events:auto}
+#phoneLine{font-size:17px;margin-bottom:10px}
+#phoneBox .row{display:flex;gap:8px}
+#hint{position:absolute;left:18px;bottom:28px;max-width:240px;font-size:12px;opacity:.55}
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.72);backdrop-filter:blur(2px)}
+.card{max-width:560px;padding:34px 38px;text-align:left}
+.kicker{font-size:12px;letter-spacing:.22em;color:var(--cyan);font-weight:800}
+.card h1{font-size:76px;line-height:.92;margin:10px 0 16px;font-weight:900;letter-spacing:-.02em}
+.card h2{font-size:44px;margin:8px 0 12px;font-weight:900}
+.card p{font-size:17px;line-height:1.5;opacity:.9}
+.card .small{font-size:13px;opacity:.55}
+.card .lede{font-size:18px}
+.card .hand{font-family:Hand,cursive;font-size:26px;color:var(--yellow)}
+.card ul{padding-left:18px;font-size:16px;line-height:1.5}
+button.big{background:var(--yellow);color:var(--ink);border:0;font-weight:900;font-size:20px;letter-spacing:.08em;padding:16px 30px;border-radius:6px;cursor:pointer;margin:8px 8px 8px 0;border-bottom:5px solid #b39200}
+button.big.alt{background:#f4f6fa;border-bottom-color:#9aa3b5}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translate(8px,-4px)}40%{transform:translate(-7px,5px)}60%{transform:translate(5px,3px)}80%{transform:translate(-3px,-2px)}}
+@media (max-width:900px){.note{width:260px;font-size:18px}.card h1{font-size:54px}#hint{display:none}}
+.menu{display:flex;flex-wrap:wrap;gap:0}
+.links{display:flex;gap:18px;margin:6px 0 4px}
+.links button{background:none;border:0;color:#cfd6e4;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:4px 0}
+.links button:hover{color:#fff}
+.set{display:flex;align-items:center;gap:14px;font-size:17px;margin:14px 0}
+.set input[type=range]{width:220px;accent-color:var(--yellow)}
+.set input[type=checkbox]{width:20px;height:20px;accent-color:var(--yellow)}
+.gold{color:var(--yellow)}
+.card li{margin:4px 0}

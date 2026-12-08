@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift Rules</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+  <div id="flash"></div>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="pill" id="night">NIGHT 1</div>
+      <div class="clock"><span id="clock">00:00</span><small>AM</small></div>
+      <div class="pill" id="money">₩0</div>
+      <div class="strikes" id="strikes"><span></span><span></span><span></span></div>
+    </div>
+
+    <div id="note" class="note">
+      <div class="note-head">NIGHT SHIFT — RULES <em>(read them. really.)</em></div>
+      <ol id="rules"></ol>
+      <div class="note-sign">— the manager</div>
+    </div>
+    <button id="noteToggle" title="Show / hide rules (Tab)">RULES</button>
+
+    <div id="dialog" class="hidden"><div id="speaker"></div><div id="line"></div></div>
+    <div id="toast"></div>
+
+    <div id="actions">
+      <button data-act="sell" id="bSell" disabled>SELL <kbd>S</kbd></button>
+      <button data-act="refuse" id="bRefuse" disabled>REFUSE <kbd>R</kbd></button>
+      <button data-act="ask" id="bAsk" class="hidden">ASK NAME <kbd>N</kbd></button>
+      <button data-act="look" id="bLook">LOOK DOWN <kbd>Space</kbd></button>
+      <button data-act="alarm" id="bAlarm" class="danger">ALARM <kbd>A</kbd></button>
+    </div>
+    <div id="phoneBox" class="hidden">
+      <div id="phoneLine"></div>
+      <div class="row"><button data-act="listen">KEEP LISTENING</button><button data-act="hangup" class="danger">HANG UP</button></div>
+    </div>
+    <div id="hint">Click items on the counter to scan them. Click the freezer, light switch or phone when you need to.</div>
+  </div>
+
+  <div id="screen" class="screen"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

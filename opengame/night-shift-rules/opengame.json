@@ -1,0 +1,10 @@
+{
+  "title": "Night Shift Rules",
+  "tagline": "A 24-hour convenience store, five night shifts, and a list of rules you must not break.",
+  "description": "Work five night shifts behind the counter of a Korean 24-hour convenience store. Scan and sell to regulars, but follow the manager's handwritten rules: look down when a customer with no shadow reaches the counter, refuse salt after 3 AM, close the freezer, hang up on the 'manager'. New rules arrive every night, three broken rules end the shift, and the last night hides a rule written in your own handwriting. Three endings, an Endless Shift mode, and every sound is synthesized live.",
+  "genre": "shooter-survival",
+  "kind": "game",
+  "controls": ["keyboard", "mouse"],
+  "players": "single",
+  "requires": { "renderer": "webgl2", "desktopOnly": true }
+}
