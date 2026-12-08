@@ -1,20 +1,72 @@
 {
- "updated": "2026-12-09T03:16+09:00",
+ "updated": "2026-12-09T03:26+09:00",
  "stats": {
-  "collected": 324,
+  "collected": 373,
   "kr": 74,
-  "global": 250,
+  "global": 299,
   "sources": {
    "wevity": 74,
    "devpost": 56,
-   "contestwatchers": 16,
+   "contestwatchers": 65,
    "unstop": 178
   },
   "detail_fetched": 74,
-  "passed": 63,
-  "ai_ban": 8,
-  "restricted": 144,
-  "seconds": 398
+  "passed": 68,
+  "ai_ban": 10,
+  "restricted": 149,
+  "seconds": 519,
+  "cw_diag": {
+   "free1": [
+    70755,
+    12,
+    ""
+   ],
+   "free2": [
+    64165,
+    9,
+    ""
+   ],
+   "free3": [
+    0,
+    0,
+    "HTTP Error 404: Not Found"
+   ],
+   "open1": [
+    71161,
+    12,
+    ""
+   ],
+   "open2": [
+    70758,
+    12,
+    ""
+   ],
+   "open3": [
+    70771,
+    12,
+    ""
+   ],
+   "open4": [
+    70554,
+    12,
+    ""
+   ],
+   "open5": [
+    70428,
+    12,
+    ""
+   ],
+   "open6": [
+    67339,
+    11,
+    ""
+   ],
+   "open7": [
+    0,
+    0,
+    "HTTP Error 404: Not Found"
+   ]
+  }
  },
  "items": [
   {
@@ -23,7 +75,7 @@
    "title": "2026 KRIHS 인터랙티브 리포트 데이터 스토리 챌린지",
    "organ": "국토연구원",
    "dday": "D-3",
-   "views": 1180,
+   "views": 1184,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=112708",
    "target": "제한없음",
@@ -38,7 +90,7 @@
    "ai_welcome": false,
    "n_prizes": 51,
    "prize_won": 500000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 1.0,
@@ -50,7 +102,7 @@
    "title": "2026 지역 중소기업 숏폼 영상 공모전",
    "organ": "중소벤처기업부",
    "dday": "D-16",
-   "views": 1532,
+   "views": 1534,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112742",
    "target": "제한없음",
@@ -65,7 +117,7 @@
    "ai_welcome": false,
    "n_prizes": 24,
    "prize_won": 7000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.6,
@@ -77,7 +129,7 @@
    "title": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI",
    "organ": "뉴테이크",
    "dday": "D-28",
-   "views": 63054,
+   "views": 63070,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=112589",
    "target": "일반인, 대학생, 청소년, 기타",
@@ -92,9 +144,9 @@
    "ai_welcome": true,
    "n_prizes": 6,
    "prize_won": 10000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
-   "est_entries": 1576,
+   "est_entries": 1577,
    "chance": 0.004,
    "score": 40.2
   },
@@ -104,7 +156,7 @@
    "title": "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전",
    "organ": "(주)아캐인",
    "dday": "D-5",
-   "views": 139800,
+   "views": 139809,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112343",
    "target": "제한없음",
@@ -119,7 +171,7 @@
    "ai_welcome": true,
    "n_prizes": 6,
    "prize_won": 5000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 3495,
    "chance": 0.002,
@@ -160,7 +212,7 @@
    "title": "2027년 SBS문화재단 극본공모전",
    "organ": "SBS문화재단",
    "dday": "D-41",
-   "views": 452,
+   "views": 453,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=112716",
    "target": "제한없음, 기타",
@@ -175,7 +227,7 @@
    "ai_welcome": false,
    "n_prizes": 4,
    "prize_won": 100000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.1,
@@ -187,7 +239,7 @@
    "title": "세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
    "organ": "세종사이버대학교",
    "dday": "D-12",
-   "views": 9528,
+   "views": 9531,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112285",
    "target": "제한없음",
@@ -202,7 +254,7 @@
    "ai_welcome": true,
    "n_prizes": 23,
    "prize_won": 2000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 238,
    "chance": 0.097,
@@ -214,7 +266,7 @@
    "title": "2027 청주국제공예공모전",
    "organ": "청주공예비엔날레조직위원회",
    "dday": "D-148",
-   "views": 3822,
+   "views": 3823,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=109564",
    "target": "일반인, 기타",
@@ -229,7 +281,7 @@
    "ai_welcome": false,
    "n_prizes": 9,
    "prize_won": 60000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 96,
    "chance": 0.094,
@@ -241,7 +293,7 @@
    "title": "2026 건전한 낚시문화 콘텐츠 공모전",
    "organ": "해양수산부",
    "dday": "D-6",
-   "views": 2294,
+   "views": 2296,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112541",
    "target": "제한없음",
@@ -256,7 +308,7 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 5000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 57,
    "chance": 0.087,
@@ -326,7 +378,7 @@
    "title": "[울산항만공사] 울산항 해상 벙커링 솔루션 아이디어 공모전",
    "organ": "울산항만공사",
    "dday": "D-3",
-   "views": 3310,
+   "views": 3312,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112567",
    "target": "제한없음",
@@ -341,7 +393,7 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 5000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 83,
    "chance": 0.036,
@@ -353,7 +405,7 @@
    "title": "2027 제3회 소원문학상",
    "organ": "(주)소원나무",
    "dday": "D-54",
-   "views": 6623,
+   "views": 6624,
    "cat": "문학/글/시나리오",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=9&gbn=view&ix=111492",
    "target": "제한없음",
@@ -368,7 +420,7 @@
    "ai_welcome": false,
    "n_prizes": 4,
    "prize_won": 10000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 166,
    "chance": 0.024,
@@ -380,7 +432,7 @@
    "title": "상주시 대표축제 대국민 아이디어 공모전",
    "organ": "상주시",
    "dday": "D-38",
-   "views": 7000,
+   "views": 7004,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=110750",
    "target": "일반인, 대학생, 기타",
@@ -395,38 +447,11 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 30000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 175,
    "chance": 0.017,
    "score": 26.0
-  },
-  {
-   "id": "wv108740",
-   "ix": "108740",
-   "title": "제1회 해냄 청소년 인문 사회 도서 공모전",
-   "organ": "(주)해냄에듀",
-   "dday": "D-58",
-   "views": 4262,
-   "cat": "문학/글/시나리오",
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=9&gbn=view&ix=108740",
-   "target": "일반인, 기타",
-   "field": "문학/글/시나리오",
-   "period": "2026-06-29 ~ 2027-02-04",
-   "total_prize": "5천만원~3천만원",
-   "first_prize": "1,000만원",
-   "homepage": "https://www.hnedu.co.kr/contest/contest.php",
-   "body_len": 321,
-   "flags": [],
-   "reasons": [],
-   "ai_welcome": false,
-   "n_prizes": 0,
-   "prize_won": 10000000,
-   "rv": 5,
-   "source": "위비티",
-   "est_entries": 107,
-   "chance": 0.009,
-   "score": 25.6
   },
   {
    "id": "wv111333",
@@ -434,7 +459,7 @@
    "title": "제17회 천강문학상 작품 공모",
    "organ": "의령군",
    "dday": "D-54",
-   "views": 4788,
+   "views": 4789,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=111333",
    "target": "제한없음",
@@ -449,7 +474,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 10000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 120,
    "chance": 0.008,
@@ -461,7 +486,7 @@
    "title": "제23회 세계문학상",
    "organ": "세계일보",
    "dday": "D-2",
-   "views": 4571,
+   "views": 4573,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=112061",
    "target": "제한없음",
@@ -476,7 +501,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 50000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 114,
    "chance": 0.009,
@@ -488,7 +513,7 @@
    "title": "7th Da-Ho Award Asian International Short Film Competition(단편영화 공모전)",
    "organ": "Da-Ho Construction Co., Ltd.",
    "dday": "D-38",
-   "views": 590192,
+   "views": 590204,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=110179",
    "target": "제한없음, 일반인, 대학생",
@@ -503,7 +528,7 @@
    "ai_welcome": false,
    "n_prizes": 4,
    "prize_won": 30000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 14755,
    "chance": 0.0,
@@ -515,7 +540,7 @@
    "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
    "organ": "착한전국꽃배달",
    "dday": "D-33",
-   "views": 537,
+   "views": 538,
    "cat": "광고/마케팅",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=2&gbn=view&ix=112755",
    "target": "제한없음",
@@ -530,7 +555,7 @@
    "ai_welcome": true,
    "n_prizes": 5,
    "prize_won": 500000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.125,
@@ -542,7 +567,7 @@
    "title": "2026 한전KPS 환경사랑 실천 공모전",
    "organ": "한전KPS",
    "dday": "D-1",
-   "views": 1709,
+   "views": 1713,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112706",
    "target": "제한없음",
@@ -557,7 +582,7 @@
    "ai_welcome": true,
    "n_prizes": 3,
    "prize_won": 300000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 43,
    "chance": 0.07,
@@ -569,7 +594,7 @@
    "title": "한국벤처투자 스타트업에 날개를 대국민 AI 영상 공모전",
    "organ": "한국벤처투자",
    "dday": "D-21",
-   "views": 22933,
+   "views": 22942,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112682",
    "target": "제한없음",
@@ -584,9 +609,9 @@
    "ai_welcome": true,
    "n_prizes": 4,
    "prize_won": 1000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
-   "est_entries": 573,
+   "est_entries": 574,
    "chance": 0.007,
    "score": 20.4
   },
@@ -596,7 +621,7 @@
    "title": "WCF 부산관광 콘텐츠 공모전",
    "organ": "부산광역시",
    "dday": "D-54",
-   "views": 1882,
+   "views": 1884,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112597",
    "target": "제한없음, 기타",
@@ -611,7 +636,7 @@
    "ai_welcome": false,
    "n_prizes": 8,
    "prize_won": 2000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 47,
    "chance": 0.17,
@@ -623,7 +648,7 @@
    "title": "닭도리탕은 도리당 연말 콘텐츠 공모전",
    "organ": "주식회사 도리당",
    "dday": "D-23",
-   "views": 2370,
+   "views": 2372,
    "cat": "광고/마케팅",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=2&gbn=view&ix=112600",
    "target": "제한없음",
@@ -638,7 +663,7 @@
    "ai_welcome": false,
    "n_prizes": 9,
    "prize_won": 2000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 59,
    "chance": 0.152,
@@ -650,7 +675,7 @@
    "title": "밀양아리랑대축제 AI 포스터 공모전",
    "organ": "밀양시",
    "dday": "D-3",
-   "views": 4838,
+   "views": 4841,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112439",
    "target": "제한없음",
@@ -665,7 +690,7 @@
    "ai_welcome": true,
    "n_prizes": 2,
    "prize_won": 500000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 121,
    "chance": 0.017,
@@ -677,7 +702,7 @@
    "title": "2026 국가시범도시 AI 아이디어 · 기술 공모전",
    "organ": "국토교통부",
    "dday": "D-6",
-   "views": 5232,
+   "views": 5233,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112299",
    "target": "제한없음",
@@ -692,7 +717,7 @@
    "ai_welcome": false,
    "n_prizes": 6,
    "prize_won": 3000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 131,
    "chance": 0.046,
@@ -707,7 +732,7 @@
    "period": "Nov 02 - Dec 15, 2026",
    "prize_usd": 50000,
    "n_prizes": 14,
-   "registrations": 4193,
+   "registrations": 4196,
    "themes": [
     "IoT",
     "Machine Learning/AI",
@@ -723,7 +748,7 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 419,
+   "est_entries": 420,
    "chance": 0.033,
    "score": 17.0
   },
@@ -736,7 +761,7 @@
    "period": "Nov 17, 2026 - Jan 12, 2027",
    "prize_usd": 25000,
    "n_prizes": 7,
-   "registrations": 2592,
+   "registrations": 2593,
    "themes": [
     "Databases",
     "Gaming",
@@ -765,7 +790,7 @@
    "period": "Dec 01, 2026 - Jan 25, 2027",
    "prize_usd": 30000,
    "n_prizes": 5,
-   "registrations": 2434,
+   "registrations": 2438,
    "themes": [
     "Machine Learning/AI",
     "Communication",
@@ -781,7 +806,7 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 243,
+   "est_entries": 244,
    "chance": 0.021,
    "score": 16.2
   },
@@ -823,7 +848,7 @@
    "period": "Oct 27 - Dec 22, 2026",
    "prize_usd": 120000,
    "n_prizes": 7,
-   "registrations": 8708,
+   "registrations": 8709,
    "themes": [
     "Machine Learning/AI",
     "Enterprise",
@@ -877,7 +902,7 @@
    "title": "전국 알밤 베이커리·떡 경연대회",
    "organ": "공주시",
    "dday": "D-10",
-   "views": 3147,
+   "views": 3149,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112038",
    "target": "제한없음",
@@ -892,7 +917,7 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 2000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 79,
    "chance": 0.064,
@@ -904,7 +929,7 @@
    "title": "2027 농촌창업 경진대회",
    "organ": "농림축산식품부",
    "dday": "D-2",
-   "views": 2673,
+   "views": 2674,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112472",
    "target": "기타",
@@ -923,11 +948,36 @@
    "ai_welcome": false,
    "n_prizes": 15,
    "prize_won": 25000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 67,
    "chance": 0.224,
    "score": 13.5
+  },
+  {
+   "id": "cw50463",
+   "title": "The ADC 106th Annual Awards",
+   "summary": "The One Club for Creativity has announced the ADC 106th Annual Awards. The 106th edition of the world’s longest continuously running awards program for craft and innovation is open for entries. The competition invites industry professionals, including freelancers, from around the world. It seeks work in design, advertising, film and video, product design, gaming, artificial intelligence, photography, illustration, experiential and publication design.",
+   "url": "https://www.contestwatchers.com/the-adc-106th-annual-awards/",
+   "cats": [
+    "annual",
+    "multimedia",
+    "multiple-disciplines",
+    "open",
+    "visual-arts"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "5 March 2027",
+   "n_prizes": 17,
+   "ai_welcome": false,
+   "flags": [],
+   "reasons": [],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.057,
+   "score": 13.4
   },
   {
    "id": "wv112232",
@@ -935,7 +985,7 @@
    "title": "2026 충청남도 자치경찰위원회 교통안전 콘텐츠 공모전",
    "organ": "충청남도",
    "dday": "D-3",
-   "views": 2955,
+   "views": 2957,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112232",
    "target": "제한없음",
@@ -950,11 +1000,33 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 2000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 74,
    "chance": 0.041,
    "score": 12.4
+  },
+  {
+   "id": "cw48612",
+   "title": "Micro Living 2026 Architecture Competition",
+   "summary": "The Micro Living 2026 Architecture Competition invites participants to design more than a compact house by reimagining the logic of living itself to transform limitation into intelligence, and density into opportunity. Marking a decade of pioneering global design discourse, Volume Zero is proud to announce the launch of its 29th international architecture competition. This landmark edition marks a significant milestone in Volume Zero’s 10-year journey as a “curator of potential,” continuing our commitment to a new wave of architecture that is as responsive as it is resilient.",
+   "url": "https://www.contestwatchers.com/micro-living-2026-architecture-competition/",
+   "cats": [
+    "architecture",
+    "open"
+   ],
+   "dday": "1+ week remaining",
+   "cat": "해외 공모전",
+   "period": "16 December 2026",
+   "n_prizes": 11,
+   "ai_welcome": false,
+   "flags": [],
+   "reasons": [],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.037,
+   "score": 12.2
   },
   {
    "id": "wv112436",
@@ -962,7 +1034,7 @@
    "title": "2026 음성군 블로그 공모전",
    "organ": "음성군",
    "dday": "D-3",
-   "views": 2461,
+   "views": 2463,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112436",
    "target": "제한없음",
@@ -977,10 +1049,37 @@
    "ai_welcome": false,
    "n_prizes": 7,
    "prize_won": 1000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 62,
    "chance": 0.114,
+   "score": 11.8
+  },
+  {
+   "id": "cw50870",
+   "title": "Houzee Awards 2027",
+   "summary": "The Houzee Awards 2027 are an international competition dedicated to residential design: houses, apartments, interiors, gardens and the objects that fill them. Architects, designers, manufacturers, agencies and students can enter built projects and concepts in 8 disciplines and 202 nominations.",
+   "url": "https://www.contestwatchers.com/houzee-awards-2027/",
+   "cats": [
+    "3d",
+    "annual",
+    "architecture",
+    "industrial-design",
+    "interior-design",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "5+ months remaining",
+   "cat": "해외 공모전",
+   "period": "7 May 2027",
+   "n_prizes": 9,
+   "ai_welcome": false,
+   "flags": [],
+   "reasons": [],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.03,
    "score": 11.8
   },
   {
@@ -1001,7 +1100,31 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 5,
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.017,
+   "score": 11.0
+  },
+  {
+   "id": "cw50952",
+   "title": "Fantastic Fibers 2027 – International Exhibition Competition",
+   "summary": "Yeiser Art Center has opened the call for entries for Fantastic Fibers 2027, the next edition of its annual international juried exhibition of contemporary fiber art. The call is open to all artists 18 years and over working in fiber art, and welcomes contemporary and innovative works in which fiber is the primary medium or concept. Artists from around the world are eligible to participate.",
+   "url": "https://www.contestwatchers.com/fantastic-fibers-2027-international-exhibition-competition/",
+   "cats": [
+    "annual",
+    "multiple-disciplines",
+    "open",
+    "visual-arts"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "2 February 2027",
+   "n_prizes": 5,
+   "ai_welcome": false,
+   "flags": [],
+   "reasons": [],
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.017,
@@ -1024,7 +1147,7 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 5,
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.013,
@@ -1048,7 +1171,33 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 5,
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.01,
+   "score": 10.6
+  },
+  {
+   "id": "cw49666",
+   "title": "The One Show 2027",
+   "summary": "The One Club for Creativity, the nonprofit organization dedicated to supporting and celebrating the creative community, has announced the 2027 edition of The One Show. For more than 50 years, the Pencil has stood as one of the most respected honors in advertising and design, and the programme’s disciplines span the full spectrum of creativity, from print and film to gaming, the creative use of AI, and Creator Content.",
+   "url": "https://www.contestwatchers.com/the-one-show-2027/",
+   "cats": [
+    "annual",
+    "multimedia",
+    "multiple-disciplines",
+    "open",
+    "sound-music",
+    "visual-arts"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "5 March 2027",
+   "n_prizes": 3,
+   "ai_welcome": false,
+   "flags": [],
+   "reasons": [],
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
@@ -1073,7 +1222,7 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 5,
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.007,
@@ -1085,7 +1234,7 @@
    "title": "2026 사회연대경제 AI뮤직비디오(영상) 공모전",
    "organ": "경상북도",
    "dday": "D-5",
-   "views": 18634,
+   "views": 18646,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112732",
    "target": "제한없음",
@@ -1100,7 +1249,7 @@
    "ai_welcome": false,
    "n_prizes": 22,
    "prize_won": 1500000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 466,
    "chance": 0.047,
@@ -1124,7 +1273,35 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 5,
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": 10.2
+  },
+  {
+   "id": "cw50324",
+   "title": "AZ Awards 2027 – Architecture and Design Competition",
+   "summary": "The 2027 edition of the AZ Awards has been announced by AZURE Magazine. The international architecture and design competition showcases the world’s best projects, products and ideas. The competition invites architects, designers and students from around the world to participate. It welcomes entries across architecture, interiors, landscape, urbanism and product design.",
+   "url": "https://www.contestwatchers.com/az-awards-2027-architecture-and-design-competition/",
+   "cats": [
+    "annual",
+    "architecture",
+    "graphic-design",
+    "industrial-design",
+    "interior-design",
+    "multimedia",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "26 February 2027",
+   "n_prizes": 1,
+   "ai_welcome": false,
+   "flags": [],
+   "reasons": [],
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -1165,7 +1342,7 @@
    "title": "우리 동네 무명(無名) 공간 명칭 아이디어 공모",
    "organ": "가평군",
    "dday": "D-6",
-   "views": 731,
+   "views": 734,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112718",
    "target": "제한없음",
@@ -1180,7 +1357,7 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 200000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.125,
@@ -1192,7 +1369,7 @@
    "title": "ZENprep Global AI Marketing Challenge",
    "organ": "Zentryx",
    "dday": "D-25",
-   "views": 2100,
+   "views": 2101,
    "cat": "광고/마케팅",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=2&gbn=view&ix=112736",
    "target": "대학생, 청소년, 기타",
@@ -1211,9 +1388,9 @@
    "ai_welcome": false,
    "n_prizes": 24,
    "prize_won": 1000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
-   "est_entries": 52,
+   "est_entries": 53,
    "chance": 0.457,
    "score": 7.4
   },
@@ -1223,7 +1400,7 @@
    "title": "2026 미디어아트(빛의읍성ㆍ빛의분수대) 영상공모전",
    "organ": "전남광주통합특별시 동구",
    "dday": "D-10",
-   "views": 2555,
+   "views": 2556,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112551",
    "target": "제한없음",
@@ -1238,7 +1415,7 @@
    "ai_welcome": false,
    "n_prizes": 2,
    "prize_won": 1000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 64,
    "chance": 0.031,
@@ -1250,7 +1427,7 @@
    "title": "㈜이오북스 로고 디자인 공모전",
    "organ": "㈜이오북스",
    "dday": "D-10",
-   "views": 1999,
+   "views": 2003,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112707",
    "target": "제한없음",
@@ -1265,7 +1442,7 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 500000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 50,
    "chance": 0.06,
@@ -1280,7 +1457,7 @@
    "period": "Dec 08 - 31, 2026",
    "prize_usd": 5000,
    "n_prizes": 3,
-   "registrations": 184,
+   "registrations": 185,
    "themes": [
     "AR/VR",
     "Beginner Friendly",
@@ -1297,7 +1474,7 @@
    "ai_welcome": true,
    "source": "Devpost",
    "est_entries": 18,
-   "chance": 0.163,
+   "chance": 0.162,
    "score": 6.0
   },
   {
@@ -1322,43 +1499,12 @@
    "score": 5.8
   },
   {
-   "id": "wv112414",
-   "ix": "112414",
-   "title": "제5회 위즈덤하우스 어린이청소년 판타지문학상 공모",
-   "organ": "위즈덤하우스",
-   "dday": "D-12",
-   "views": 3455,
-   "cat": "문학/글/시나리오",
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=9&gbn=view&ix=112414",
-   "target": "일반인, 대학생",
-   "field": "문학/글/시나리오",
-   "period": "2026-04-21 ~ 2026-12-20",
-   "total_prize": "5천만원~3천만원",
-   "first_prize": "2,000만원",
-   "homepage": "https://www.wisdomhouse.co.kr/contest/info/8",
-   "body_len": 27,
-   "flags": [
-    "요강이미지"
-   ],
-   "reasons": [
-    "상세 요강이 이미지뿐이라 글로 판정할 수 없음(주최 홈페이지 확인 필요)"
-   ],
-   "ai_welcome": false,
-   "n_prizes": 0,
-   "prize_won": 20000000,
-   "rv": 5,
-   "source": "위비티",
-   "est_entries": 86,
-   "chance": 0.012,
-   "score": 5.7
-  },
-  {
    "id": "wv112490",
    "ix": "112490",
    "title": "1004섬 분재정원 새 이름 공모전",
    "organ": "신안군",
    "dday": "D-15",
-   "views": 4289,
+   "views": 4293,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112490",
    "target": "제한없음",
@@ -1373,7 +1519,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 1000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 107,
    "chance": 0.009,
@@ -1385,7 +1531,7 @@
    "title": "GoodNovel 제2회 대형 웹소설 공모전",
    "organ": "GoodNovel",
    "dday": "D-144",
-   "views": 3728,
+   "views": 3730,
    "cat": "문학/글/시나리오",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=9&gbn=view&ix=112237",
    "target": "제한없음, 기타",
@@ -1404,7 +1550,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 50000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 93,
    "chance": 0.011,
@@ -1416,7 +1562,7 @@
    "title": "2027 서울국제정원박람회 작가정원 국제공모",
    "organ": "서울특별시",
    "dday": "D-1",
-   "views": 2552,
+   "views": 2553,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112219",
    "target": "기타",
@@ -1435,11 +1581,32 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 50000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 64,
    "chance": 0.078,
    "score": 4.7
+  },
+  {
+   "id": "us1829531",
+   "title": "Kalpa 2026: Deep Tech Hackathon",
+   "organ": "Kairos Creative",
+   "url": "https://unstop.com/hackathons/kalpa-2026-deep-tech-hackathon-kairos-creative-1829531",
+   "period": "2027-01-24",
+   "cat": "해외 공모전",
+   "registrations": 483,
+   "n_prizes": 7,
+   "prize_inr": 450000,
+   "flags": [
+    "자격확인"
+   ],
+   "reasons": [
+    "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
+   ],
+   "source": "Unstop",
+   "est_entries": 145,
+   "chance": 0.048,
+   "score": 2.9
   },
   {
    "id": "dp32026",
@@ -1449,8 +1616,8 @@
    "dday": "about 1 month left",
    "period": "Nov 11, 2026 - Jan 11, 2027",
    "prize_usd": 10000,
-   "n_prizes": 3,
-   "registrations": 4630,
+   "n_prizes": 1,
+   "registrations": 4633,
    "themes": [
     "Machine Learning/AI",
     "Web",
@@ -1467,29 +1634,8 @@
    "ai_welcome": true,
    "source": "Devpost",
    "est_entries": 463,
-   "chance": 0.006,
-   "score": 2.9
-  },
-  {
-   "id": "us1829531",
-   "title": "Kalpa 2026: Deep Tech Hackathon",
-   "organ": "Kairos Creative",
-   "url": "https://unstop.com/hackathons/kalpa-2026-deep-tech-hackathon-kairos-creative-1829531",
-   "period": "2027-01-24",
-   "cat": "해외 공모전",
-   "registrations": 480,
-   "n_prizes": 7,
-   "prize_inr": 450000,
-   "flags": [
-    "자격확인"
-   ],
-   "reasons": [
-    "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
-   ],
-   "source": "Unstop",
-   "est_entries": 144,
-   "chance": 0.049,
-   "score": 2.9
+   "chance": 0.002,
+   "score": 2.6
   },
   {
    "id": "wv112568",
@@ -1497,7 +1643,7 @@
    "title": "AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전",
    "organ": "국토안전관리원",
    "dday": "D-2",
-   "views": 6132,
+   "views": 6134,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112568",
    "target": "제한없음",
@@ -1512,7 +1658,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 200000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 153,
    "chance": 0.007,
@@ -1524,7 +1670,7 @@
    "title": "G20 인천 유치 응원 영상 공모전",
    "organ": "인천광역시",
    "dday": "D-38",
-   "views": 2009,
+   "views": 2010,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112599",
    "target": "제한없음",
@@ -1539,10 +1685,39 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 50,
    "chance": 0.02,
+   "score": 1.2
+  },
+  {
+   "id": "dp30789",
+   "title": "Arbiter Hacks V1",
+   "organ": "Arbiter ",
+   "url": "https://arbiter-hacks-v1.devpost.com/",
+   "dday": "12 days left",
+   "period": "Oct 20 - Dec 21, 2026",
+   "prize_usd": 7800,
+   "n_prizes": 5,
+   "registrations": 2026,
+   "themes": [
+    "Beginner Friendly",
+    "Machine Learning/AI",
+    "Open Ended"
+   ],
+   "cat": "해외 해커톤",
+   "rules_len": 0,
+   "flags": [
+    "자격확인"
+   ],
+   "reasons": [
+    "규정 페이지가 자동 읽기를 허용하지 않아 참가 가능 국가를 직접 확인해야 함 (HTTP Error 403: Forbidden)"
+   ],
+   "ai_welcome": true,
+   "source": "Devpost",
+   "est_entries": 203,
+   "chance": 0.025,
    "score": 1.2
   },
   {
@@ -1552,7 +1727,7 @@
    "url": "https://unstop.com/hackathons/beyond-limits-2027-beunwrapd-1844080",
    "period": "2027-04-24",
    "cat": "해외 공모전",
-   "registrations": 496,
+   "registrations": 498,
    "n_prizes": 3,
    "prize_inr": 450000,
    "flags": [
@@ -1572,7 +1747,7 @@
    "title": "2026 경찰청 인권주간 대국민 인권 슬로건 공모전",
    "organ": "경찰청",
    "dday": "D-3",
-   "views": 2257,
+   "views": 2258,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112653",
    "target": "제한없음",
@@ -1587,7 +1762,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 56,
    "chance": 0.018,
@@ -1599,7 +1774,7 @@
    "title": "2026년 생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
    "organ": "사립학교교직원연금공단",
    "dday": "D-1",
-   "views": 3154,
+   "views": 3156,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112601",
    "target": "기타",
@@ -1618,7 +1793,7 @@
    "ai_welcome": true,
    "n_prizes": 8,
    "prize_won": 1000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 79,
    "chance": 0.101,
@@ -1630,7 +1805,7 @@
    "title": "가지고 있던 원고, 복붙했더니 내 책이 나왔다!",
    "organ": "모두출판",
    "dday": "D-27",
-   "views": 3192,
+   "views": 3200,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112768",
    "target": "일반인, 대학생, 기타",
@@ -1645,7 +1820,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 80,
    "chance": 0.013,
@@ -1657,7 +1832,7 @@
    "title": "2026 도외 유튜버 대상 제주 장기체류 콘텐츠 제작 지원",
    "organ": "제주특별자치도관광협회",
    "dday": "D-23",
-   "views": 3479,
+   "views": 3480,
    "cat": "게임/소프트웨어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=7&gbn=view&ix=109446",
    "target": "기타",
@@ -1676,7 +1851,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 10000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 87,
    "chance": 0.011,
@@ -1691,7 +1866,7 @@
    "period": "Nov 11 - Dec 08, 2026",
    "prize_usd": 35000,
    "n_prizes": 5,
-   "registrations": 5180,
+   "registrations": 5184,
    "themes": [
     "Beginner Friendly",
     "Gaming"
@@ -1716,7 +1891,7 @@
    "title": "한국세라믹기술원 대국민 안전제안 공모전",
    "organ": "한국세라믹기술원",
    "dday": "D-5",
-   "views": 5074,
+   "views": 5077,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112451",
    "target": "제한없음, 기타",
@@ -1731,7 +1906,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 127,
    "chance": 0.008,
@@ -1743,7 +1918,7 @@
    "title": "공모전 준비 중이라면? AI 교정 서비스 [교정의 신]과 함께!",
    "organ": "교정의 신",
    "dday": "D-23",
-   "views": 225397,
+   "views": 225435,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=111812",
    "target": "일반인, 대학생",
@@ -1758,39 +1933,10 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
-   "est_entries": 5635,
+   "est_entries": 5636,
    "chance": 0.0,
-   "score": 0.0
-  },
-  {
-   "id": "dp30789",
-   "title": "Arbiter Hacks V1",
-   "organ": "Arbiter ",
-   "url": "https://arbiter-hacks-v1.devpost.com/",
-   "dday": "12 days left",
-   "period": "Oct 20 - Dec 21, 2026",
-   "prize_usd": 7800,
-   "n_prizes": 1,
-   "registrations": 2026,
-   "themes": [
-    "Beginner Friendly",
-    "Machine Learning/AI",
-    "Open Ended"
-   ],
-   "cat": "해외 해커톤",
-   "rules_len": 0,
-   "flags": [
-    "자격확인"
-   ],
-   "reasons": [
-    "규정 페이지가 자동 읽기를 허용하지 않아 참가 가능 국가를 직접 확인해야 함 (HTTP Error 403: Forbidden)"
-   ],
-   "ai_welcome": true,
-   "source": "Devpost",
-   "est_entries": 203,
-   "chance": 0.005,
    "score": 0.0
   },
   {
@@ -1884,7 +2030,7 @@
    "title": "2026년 서울교육 AI 활용 공모전",
    "organ": "서울특별시동부교육지원청",
    "dday": "D-3",
-   "views": 6744,
+   "views": 6746,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112438",
    "target": "기타",
@@ -1903,7 +2049,7 @@
    "ai_welcome": true,
    "n_prizes": 18,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 169,
    "chance": 0.107,
@@ -2010,7 +2156,7 @@
    "period": "Nov 01 - Dec 26, 2026",
    "prize_usd": 1050,
    "n_prizes": 7,
-   "registrations": 1250,
+   "registrations": 1251,
    "themes": [
     "Beginner Friendly",
     "IoT",
@@ -2089,7 +2235,7 @@
    "period": "Nov 30 - Dec 19, 2026",
    "prize_usd": 100,
    "n_prizes": 7,
-   "registrations": 228,
+   "registrations": 229,
    "themes": [
     "AR/VR",
     "Beginner Friendly",
@@ -2106,7 +2252,7 @@
    "ai_welcome": false,
    "source": "Devpost",
    "est_entries": 23,
-   "chance": 0.307,
+   "chance": 0.306,
    "score": -6.5
   },
   {
@@ -2114,7 +2260,7 @@
    "title": "TechArenaX Vibe Coding Challenge — Season 01",
    "organ": "TecharenaX",
    "url": "https://techarenax-vcc-s01.devpost.com/",
-   "dday": "1 day left",
+   "dday": "about 24 hours left",
    "period": "Dec 06 - 09, 2026",
    "prize_usd": 50,
    "n_prizes": 3,
@@ -2200,7 +2346,7 @@
    "title": "농어촌 기본소득 연계 지방정부 사회연대경제 활성화 공모전",
    "organ": "농림축산식품부",
    "dday": "D-23",
-   "views": 3081,
+   "views": 3082,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=111489",
    "target": "기타",
@@ -2219,7 +2365,7 @@
    "ai_welcome": false,
    "n_prizes": 18,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 77,
    "chance": 0.234,
@@ -2231,7 +2377,7 @@
    "title": "2026년 제2회 김포시 반려동물 사진·영상 콘테스트",
    "organ": "김포시",
    "dday": "D-23",
-   "views": 3879,
+   "views": 3882,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=110926",
    "target": "기타",
@@ -2250,7 +2396,7 @@
    "ai_welcome": false,
    "n_prizes": 2,
    "prize_won": 2500000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 97,
    "chance": 0.021,
@@ -2263,7 +2409,7 @@
    "url": "https://unstop.com/competitions/netrutva-50-iim-kashipur-1842221",
    "period": "2026-12-19",
    "cat": "해외 공모전",
-   "registrations": 60,
+   "registrations": 61,
    "n_prizes": 3,
    "prize_inr": 15000,
    "flags": [
@@ -2274,8 +2420,36 @@
    ],
    "source": "Unstop",
    "est_entries": 18,
-   "chance": 0.167,
-   "score": -13.1
+   "chance": 0.164,
+   "score": -13.3
+  },
+  {
+   "id": "cw50290",
+   "title": "C-IDEA Design Award 2027",
+   "summary": "The call for entries to the C-IDEA Design Award 2027 has opened to designers from all parts of the world. Organized by the International Design Educator Group (C-IDEA), the award is the world’s annual juried design competition, recognizing and promoting visionary talents across a wide array of fields ranging from communication design, industrial design, architecture, interior design, fashion design, and new media.",
+   "url": "https://www.contestwatchers.com/c-idea-design-award-2027/",
+   "cats": [
+    "annual",
+    "multimedia",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "31 January 2027",
+   "n_prizes": 7,
+   "ai_welcome": false,
+   "flags": [
+    "자격확인"
+   ],
+   "reasons": [
+    "나이 제한: 'under 26'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.023,
+   "score": -13.6
   },
   {
    "id": "wv112703",
@@ -2283,7 +2457,7 @@
    "title": "무역투자연구센터 Post 수출 1조 달러 아이디어 공모전",
    "organ": "무역투자연구센터",
    "dday": "D-5",
-   "views": 1913,
+   "views": 1914,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112703",
    "target": "일반인, 대학생, 기타",
@@ -2302,7 +2476,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 1000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 48,
    "chance": 0.021,
@@ -2314,7 +2488,7 @@
    "title": "제3.5회 올해의 미술 수업 공모전",
    "organ": "(주)해냄에듀",
    "dday": "D-23",
-   "views": 3090,
+   "views": 3094,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112487",
    "target": "기타",
@@ -2333,7 +2507,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 2000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 77,
    "chance": 0.013,
@@ -2366,7 +2540,7 @@
    "title": "2026년 김천시시설관리공단 재난·안전 아이디어 공모전",
    "organ": "김천시시설관리공단",
    "dday": "D-3",
-   "views": 1480,
+   "views": 1481,
    "cat": "게임/소프트웨어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=7&gbn=view&ix=112617",
    "target": "기타",
@@ -2385,7 +2559,7 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 100000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.125,
@@ -2413,33 +2587,12 @@
    "score": -17.8
   },
   {
-   "id": "us1842577",
-   "title": "Surrogate Entrepreneur National Business Essay Competition 2026",
-   "organ": "Surrogate Entrepreneur",
-   "url": "https://unstop.com/competitions/surrogate-entrepreneur-national-business-essay-competition-2026-national-entrepreneurship-series-2026-think-1842577",
-   "period": "2026-12-31",
-   "cat": "해외 공모전",
-   "registrations": 94,
-   "n_prizes": 3,
-   "prize_inr": 3948,
-   "flags": [
-    "자격확인"
-   ],
-   "reasons": [
-    "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
-   ],
-   "source": "Unstop",
-   "est_entries": 28,
-   "chance": 0.106,
-   "score": -18.1
-  },
-  {
    "id": "wv112652",
    "ix": "112652",
    "title": "2027년 경찰대학 치안정책연구소 연구주제 공모",
    "organ": "경찰대학 치안정책연구소",
    "dday": "D-8",
-   "views": 1354,
+   "views": 1357,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=112652",
    "target": "제한없음, 기타",
@@ -2458,7 +2611,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.025,
@@ -2470,7 +2623,7 @@
    "title": "[전북특별자치도] 2026년 하반기 온라인 특례 제안 이벤트",
    "organ": "전북특별자치도",
    "dday": "D-3",
-   "views": 396,
+   "views": 398,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112712",
    "target": "제한없음",
@@ -2489,7 +2642,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.025,
@@ -2530,7 +2683,7 @@
    "title": "[인사혁신처] 우리가 쓰는 국민추천제 첫 문장 - 국민추천제 홍보 문구 공모",
    "organ": "인사혁신처",
    "dday": "D-23",
-   "views": 3655,
+   "views": 3658,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112585",
    "target": "제한없음",
@@ -2549,7 +2702,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 91,
    "chance": 0.011,
@@ -2561,7 +2714,7 @@
    "title": "체육시설안전45 체크리스트 개선사례 공모전",
    "organ": "국민체육진흥공단",
    "dday": "D-3",
-   "views": 2295,
+   "views": 2297,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112610",
    "target": "기타",
@@ -2580,7 +2733,7 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 500000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 57,
    "chance": 0.052,
@@ -2592,7 +2745,7 @@
    "title": "[CPU AI 설교연구소 x 미주복음방송(KGBC)] AI와 신학 논문 공모전",
    "organ": "CPU AI 설교연구소 x 미주복음방송(KGBC)",
    "dday": "D-23",
-   "views": 4749,
+   "views": 4751,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=111065",
    "target": "기타",
@@ -2613,7 +2766,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 10000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 119,
    "chance": 0.008,
@@ -2626,7 +2779,7 @@
    "url": "https://unstop.com/hackathons/codex-buildathon-2026-xerox-1839978",
    "period": "2027-12-01",
    "cat": "해외 공모전",
-   "registrations": 92,
+   "registrations": 93,
    "n_prizes": 2,
    "prize_inr": 5000,
    "flags": [
@@ -2638,7 +2791,7 @@
    "source": "Unstop",
    "est_entries": 28,
    "chance": 0.072,
-   "score": -20.0
+   "score": -20.1
   },
   {
    "id": "wv112445",
@@ -2646,7 +2799,7 @@
    "title": "제 3회 스마트그리드 아이디어 공모전",
    "organ": "한국스마트그리드협회",
    "dday": "D-16",
-   "views": 7266,
+   "views": 7269,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112445",
    "target": "청소년, 기타",
@@ -2665,7 +2818,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 500000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 182,
    "chance": 0.006,
@@ -2699,7 +2852,7 @@
    "url": "https://unstop.com/quiz/learndepth-techquest-2026-the-ultimate-technology-challenge-learn-depth-1848297",
    "period": "2026-12-12",
    "cat": "해외 공모전",
-   "registrations": 253,
+   "registrations": 254,
    "n_prizes": 2,
    "prize_inr": 4000,
    "flags": [
@@ -2748,7 +2901,7 @@
    "title": "2026 슈만 챌린지: EU-한 파트너십 강화를 위한 정책 아이디어 공모전",
    "organ": "주한유럽연합대표부 (EU 공공·문화외교 프로젝트)",
    "dday": "D-22",
-   "views": 4228,
+   "views": 4232,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112488",
    "target": "대학생, 기타",
@@ -2767,7 +2920,7 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 106,
    "chance": 0.028,
@@ -2779,7 +2932,7 @@
    "title": "2026 AI 플레이 콘텐츠 제작 공모전",
    "organ": "중앙대학교",
    "dday": "D-23",
-   "views": 11502,
+   "views": 11506,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=111800",
    "target": "기타",
@@ -2798,7 +2951,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 300000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 288,
    "chance": 0.003,
@@ -2896,7 +3049,7 @@
    "title": "[영남대학교 법학전문대학원] 학술지 LAW REVIEW 전국 제2회 논문 공모전",
    "organ": "영남대학교 법학전문대학원",
    "dday": "D-23",
-   "views": 3814,
+   "views": 3816,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=108164",
    "target": "기타",
@@ -2917,7 +3070,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 500000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 95,
    "chance": 0.01,
@@ -2929,7 +3082,7 @@
    "title": "남해군 농어촌 기본소득 주민 생활수기 공모전",
    "organ": "남해군",
    "dday": "D-14",
-   "views": 193,
+   "views": 194,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112719",
    "target": "기타",
@@ -2950,7 +3103,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.025,
@@ -2962,7 +3115,7 @@
    "title": "한국인공지능올림피아드 (KOAI) 2027",
    "organ": "한국정보기술진흥원",
    "dday": "D-47",
-   "views": 724,
+   "views": 725,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112714",
    "target": "청소년, 기타",
@@ -2983,7 +3136,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.025,
@@ -2995,7 +3148,7 @@
    "title": "[방송미디어통신위원회] 제12회 한국문화AI영상대전",
    "organ": "방송미디어통신위원회",
    "dday": "D-29",
-   "views": 9246,
+   "views": 9248,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=111713",
    "target": "청소년, 어린이, 기타",
@@ -3016,7 +3169,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 231,
    "chance": 0.004,
@@ -3028,7 +3181,7 @@
    "title": "롯데 디자인 챌린지 2027 (LOTTE Design Challenge 2027)",
    "organ": "롯데지주",
    "dday": "D-57",
-   "views": 692,
+   "views": 694,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=112709",
    "target": "대학생, 기타",
@@ -3047,7 +3200,7 @@
    "ai_welcome": false,
    "n_prizes": 19,
    "prize_won": 15000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.475,
@@ -3143,7 +3296,7 @@
    "title": "제2회 WATER KOREA 대학(원)생 논문 공모전",
    "organ": "한국상하수도협회",
    "dday": "D-38",
-   "views": 1129,
+   "views": 1131,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=112595",
    "target": "대학생, 기타",
@@ -3162,7 +3315,7 @@
    "ai_welcome": false,
    "n_prizes": 8,
    "prize_won": 5000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.2,
@@ -3195,7 +3348,7 @@
    "title": "Scientific Figure 학생상 과학 논문 그림 공모",
    "organ": "Scientific Figure",
    "dday": "D-69",
-   "views": 1960,
+   "views": 1962,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=112502",
    "target": "대학생",
@@ -3214,10 +3367,10 @@
    "ai_welcome": false,
    "n_prizes": 9,
    "prize_won": 10000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 49,
-   "chance": 0.184,
+   "chance": 0.183,
    "score": -64.0
   },
   {
@@ -3226,7 +3379,7 @@
    "title": "제24회 KPR 대학생 PR 아이디어 공모전",
    "organ": "케이피알앤드어소시에이츠",
    "dday": "D-28",
-   "views": 3180,
+   "views": 3182,
    "cat": "광고/마케팅",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=2&gbn=view&ix=112293",
    "target": "대학생, 기타",
@@ -3245,7 +3398,7 @@
    "ai_welcome": false,
    "n_prizes": 14,
    "prize_won": 5000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 80,
    "chance": 0.176,
@@ -3326,7 +3479,7 @@
    "title": "2027 제17회 DB보험 금융 공모전 (IFC)",
    "organ": "B김준기문화재단",
    "dday": "D-82",
-   "views": 2707,
+   "views": 2710,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112646",
    "target": "대학생",
@@ -3345,7 +3498,7 @@
    "ai_welcome": false,
    "n_prizes": 7,
    "prize_won": 5000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 68,
    "chance": 0.103,
@@ -3378,7 +3531,7 @@
    "title": "신용보증재단중앙회 캐릭터공모전",
    "organ": "신용보증재단중앙회",
    "dday": "D-6",
-   "views": 3850,
+   "views": 3851,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112609",
    "target": "제한없음",
@@ -3397,7 +3550,7 @@
    "ai_welcome": false,
    "n_prizes": 6,
    "prize_won": 10000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 96,
    "chance": 0.062,
@@ -3426,7 +3579,7 @@
    "reasons": [
     "AI 금지: '…cro photography and AI-generated work are not eligible.  In the Photomicro…'"
    ],
-   "rv": 5,
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.06,
@@ -3508,7 +3661,7 @@
    "url": "https://unstop.com/competitions/crp-ey-techathon-70-ey-1839992",
    "period": "2027-05-23",
    "cat": "해외 공모전",
-   "registrations": 250,
+   "registrations": 258,
    "n_prizes": 2,
    "prize_inr": 500000,
    "flags": [
@@ -3518,8 +3671,8 @@
     "대상: Engineering Students, Postgraduate, Undergraduate, Management"
    ],
    "source": "Unstop",
-   "est_entries": 75,
-   "chance": 0.027,
+   "est_entries": 77,
+   "chance": 0.026,
    "score": -73.4
   },
   {
@@ -3544,6 +3697,35 @@
    "score": -73.5
   },
   {
+   "id": "cw50760",
+   "title": "LensCulture Art Photography Awards 2027",
+   "summary": "The LensCulture Art Photography Awards 2027 is open for entries. Organized by LensCulture, the award invites photographers and artists from around the world to show new possibilities for photography as art. There are no strict rules for this competition, which welcomes every creative approach – from conceptual projects and experimental processes to camera-less work and entirely new forms. Entrants may submit a series or five or more single images; fine art, experimental, fiction, portraits, landscapes, staged/constructed, mixed media, alternative processes and conceptual work are all accepted.",
+   "url": "https://www.contestwatchers.com/lensculture-art-photography-awards-2027/",
+   "cats": [
+    "annual",
+    "multimedia",
+    "open",
+    "photography",
+    "visual-arts"
+   ],
+   "dday": "1+ week remaining",
+   "cat": "해외 공모전",
+   "period": "16 December 2026",
+   "n_prizes": 6,
+   "ai_welcome": true,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…ds 2027 – Entry Fees   Single image entry – one image at $0 ; extra i…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.02,
+   "score": -73.8
+  },
+  {
    "id": "cw50920",
    "title": "İstanbul Photo Awards 2027 – News Photography Contest",
    "summary": "Anadolu Ajansı (Anadolu Agency) has opened applications for the 13th edition of the İstanbul Photo Awards, an international news photography contest. Professional photographers from around the world are eligible to enter, regardless of press affiliation. The contest seeks newsworthy images that document events, people and issues of global importance. Both published and unpublished work may be submitted.",
@@ -3565,7 +3747,39 @@
    "reasons": [
     "AI 금지: '…otoshop effects and AI tools are prohibited ; only basic color…'"
    ],
-   "rv": 5,
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.017,
+   "score": -74.0
+  },
+  {
+   "id": "cw50613",
+   "title": "International Excellence Awards (IEA) 2027",
+   "summary": "The International Excellence Awards 2027 invite architects, designers, studios and students worldwide to enter built and conceptual projects in 11 categories, from architecture and interiors to product, fashion and AI-powered design. The International Excellence Awards were founded in 2025 by Architecture & Design Community, and the 2027 edition is the programme’s third season.",
+   "url": "https://www.contestwatchers.com/international-excellence-awards-iea-2027/",
+   "cats": [
+    "annual",
+    "architecture",
+    "fashion-design",
+    "graphic-design",
+    "industrial-design",
+    "interior-design",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "16 March 2027",
+   "n_prizes": 5,
+   "ai_welcome": true,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…ds 2027 – Entry Fee   Early Bird (30 October 2026) — $ 130   Advance…'"
+   ],
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.017,
@@ -3577,7 +3791,7 @@
    "title": "문익환 목사 창작희곡 공모전",
    "organ": "주최 : 문익환 공연작품 기획모임(김형수, 문성근, 이창동, 정도상)",
    "dday": "D-388",
-   "views": 2759,
+   "views": 2760,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=112327",
    "target": "제한없음",
@@ -3596,7 +3810,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 50000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 69,
    "chance": 0.014,
@@ -3609,7 +3823,7 @@
    "url": "https://unstop.com/hackathons/techfiesta27-pune-institute-of-computer-technology-pict-pune-1842625",
    "period": "2027-02-21",
    "cat": "해외 공모전",
-   "registrations": 282,
+   "registrations": 284,
    "n_prizes": 1,
    "prize_inr": 350000,
    "flags": [
@@ -3624,12 +3838,43 @@
    "score": -74.3
   },
   {
+   "id": "wv108740",
+   "ix": "108740",
+   "title": "제1회 해냄 청소년 인문 사회 도서 공모전",
+   "organ": "(주)해냄에듀",
+   "dday": "D-58",
+   "views": 4263,
+   "cat": "문학/글/시나리오",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=9&gbn=view&ix=108740",
+   "target": "일반인, 기타",
+   "field": "문학/글/시나리오",
+   "period": "2026-06-29 ~ 2027-02-04",
+   "total_prize": "5천만원~3천만원",
+   "first_prize": "1,000만원",
+   "homepage": "https://www.hnedu.co.kr/contest/contest.php",
+   "body_len": 321,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "대회 이름에 대상 한정: '제1회 해냄 청소년 인문 사회 도서 공모전'"
+   ],
+   "ai_welcome": false,
+   "n_prizes": 0,
+   "prize_won": 10000000,
+   "rv": 6,
+   "source": "위비티",
+   "est_entries": 107,
+   "chance": 0.009,
+   "score": -74.4
+  },
+  {
    "id": "wv112588",
    "ix": "112588",
    "title": "창업천재를 찾습니다. 3억원의 주인공이 되세요",
    "organ": "창업천재단 주식회사",
    "dday": "D-23",
-   "views": 3905,
+   "views": 3906,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=112588",
    "target": "대학생, 청소년",
@@ -3648,7 +3893,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 50000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 98,
    "chance": 0.01,
@@ -3661,7 +3906,7 @@
    "url": "https://unstop.com/hackathons/vytron26-hackathon-droidecks-1786652",
    "period": "2026-12-09",
    "cat": "해외 공모전",
-   "registrations": 1544,
+   "registrations": 1545,
    "n_prizes": 5,
    "prize_inr": 200000,
    "flags": [
@@ -3671,7 +3916,7 @@
     "대상: Engineering Students, Postgraduate, Undergraduate, Management"
    ],
    "source": "Unstop",
-   "est_entries": 463,
+   "est_entries": 464,
    "chance": 0.011,
    "score": -74.4
   },
@@ -3681,7 +3926,7 @@
    "title": "대구광역시 남구 AI 행정혁신 경진대회",
    "organ": "대구광역시 남구청, 계명대학교 창업지원단",
    "dday": "D-1",
-   "views": 6039,
+   "views": 6040,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112549",
    "target": "일반인, 대학생, 기타",
@@ -3700,7 +3945,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 50000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 151,
    "chance": 0.007,
@@ -3712,7 +3957,7 @@
    "title": "해양안전 마일리지앱 서비스기획 공모전",
    "organ": "해양수산부",
    "dday": "D-7",
-   "views": 774,
+   "views": 776,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112711",
    "target": "대학생, 기타",
@@ -3731,7 +3976,7 @@
    "ai_welcome": false,
    "n_prizes": 10,
    "prize_won": 2000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.25,
@@ -3786,7 +4031,7 @@
    "url": "https://unstop.com/hackathons/ingenium-pragyan27-hardware-hackathon-national-institute-of-technology-nit-tiruchirappalli-1847928",
    "period": "2027-02-21",
    "cat": "해외 공모전",
-   "registrations": 219,
+   "registrations": 221,
    "n_prizes": 6,
    "prize_inr": 150000,
    "flags": [
@@ -3797,7 +4042,7 @@
    ],
    "source": "Unstop",
    "est_entries": 66,
-   "chance": 0.091,
+   "chance": 0.09,
    "score": -75.8
   },
   {
@@ -3911,7 +4156,7 @@
    "title": "제1회 서울국제AI광고영상제 (SIADAFF)",
    "organ": "(주)케이미디어진흥원",
    "dday": "D-30",
-   "views": 4880,
+   "views": 4883,
    "cat": "광고/마케팅",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=2&gbn=view&ix=112508",
    "target": "일반인, 대학생, 청소년",
@@ -3930,11 +4175,11 @@
    "ai_welcome": true,
    "n_prizes": 6,
    "prize_won": 1000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 122,
    "chance": 0.049,
-   "score": -77.0
+   "score": -77.1
   },
   {
    "id": "dp32337",
@@ -4122,27 +4367,6 @@
    "score": -81.8
   },
   {
-   "id": "us1797416",
-   "title": "Brand Blitz – Flagship Event of Marketing Cell",
-   "organ": "Vivekanand Business School (VBS), Mumbai",
-   "url": "https://unstop.com/competitions/brand-blitz-flagship-event-of-marketing-cell-vivekanand-business-school-vbs-mumbai-1797416",
-   "period": "2026-12-17",
-   "cat": "해외 공모전",
-   "registrations": 36,
-   "n_prizes": 3,
-   "prize_inr": 10000,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Postgraduate, Management"
-   ],
-   "source": "Unstop",
-   "est_entries": 11,
-   "chance": 0.278,
-   "score": -82.1
-  },
-  {
    "id": "us1849605",
    "title": "BRAIN BRAWL: THE QUIZ COMPETITION",
    "organ": "S.P. Mandali's, Prin. L. N. Welingkar Institute of Management Development & Research, Mumbai (WeSchool)",
@@ -4162,6 +4386,27 @@
    "est_entries": 10,
    "chance": 0.2,
    "score": -82.4
+  },
+  {
+   "id": "us1797416",
+   "title": "Brand Blitz – Flagship Event of Marketing Cell",
+   "organ": "Vivekanand Business School (VBS), Mumbai",
+   "url": "https://unstop.com/competitions/brand-blitz-flagship-event-of-marketing-cell-vivekanand-business-school-vbs-mumbai-1797416",
+   "period": "2026-12-17",
+   "cat": "해외 공모전",
+   "registrations": 37,
+   "n_prizes": 3,
+   "prize_inr": 10000,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "대상: Postgraduate, Management"
+   ],
+   "source": "Unstop",
+   "est_entries": 11,
+   "chance": 0.27,
+   "score": -82.5
   },
   {
    "id": "us1842702",
@@ -4274,7 +4519,7 @@
    "title": "농업가치 확산을 위한 농심천심 대학(원)생 논문 공모전",
    "organ": "농업협동조합중앙회",
    "dday": "D-80",
-   "views": 188152,
+   "views": 188184,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=111899",
    "target": "대학생, 기타",
@@ -4293,9 +4538,9 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 3000000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
-   "est_entries": 4704,
+   "est_entries": 4705,
    "chance": 0.001,
    "score": -84.9
   },
@@ -4361,6 +4606,36 @@
    "est_entries": 10,
    "chance": 0.2,
    "score": -85.5
+  },
+  {
+   "id": "cw48837",
+   "title": "Communication Arts 2027 Illustration Competition",
+   "summary": "Communication Arts has opened the 2027 Illustration Competition, open for new work — first published or produced between January 2026 and January 2027. The Communication Arts Illustration Competition is the most prestigious competition for creativity in illustration.",
+   "url": "https://www.contestwatchers.com/communication-arts-2027-illustration-competition/",
+   "cats": [
+    "annual",
+    "drawing",
+    "open",
+    "painting",
+    "video",
+    "visual-arts"
+   ],
+   "dday": "1+ month remaining",
+   "cat": "해외 공모전",
+   "period": "22 January 2027",
+   "n_prizes": 21,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…etition – Entry Fees   Advertising : $40 single entry/$80 series  B…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.07,
+   "score": -85.8
   },
   {
    "id": "us1849765",
@@ -4468,6 +4743,62 @@
    "score": -86.5
   },
   {
+   "id": "cw50249",
+   "title": "Seattle International Film Festival (SIFF) 2027",
+   "summary": "Seattle International Film Festival (SIFF) has opened its call for submissions for 2027, scheduled from 13-23 May at SIFF Cinemas and venues throughout the region. In 2027, the Seattle International Film Festival will be celebrating 53 years of presenting the best in international and independent films from around the globe.",
+   "url": "https://www.contestwatchers.com/seattle-international-film-festival-siff-2027/",
+   "cats": [
+    "annual",
+    "filmmaking",
+    "open"
+   ],
+   "dday": "4+ weeks remaining",
+   "cat": "해외 공모전",
+   "period": "7 January 2027",
+   "n_prizes": 13,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…F) 2027 – Submission Fees   If your film is 40 minutes o…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.043,
+   "score": -87.4
+  },
+  {
+   "id": "cw50353",
+   "title": "International Architecture & Design Awards (IADA) 2027",
+   "summary": "The Architecture & Design Community (ADC) has announced the International Architecture & Design Awards (IADA) 2027. This international competition recognizes built projects and concepts across architecture and design.",
+   "url": "https://www.contestwatchers.com/international-architecture-design-awards-iada-2027/",
+   "cats": [
+    "annual",
+    "architecture",
+    "interior-design",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "4+ months remaining",
+   "cat": "해외 공모전",
+   "period": "9 April 2027",
+   "n_prizes": 10,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…A) 2027 – Entry Fees   Early Bird registration ( 13 November…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.033,
+   "score": -88.0
+  },
+  {
    "id": "us1823667",
    "title": "B2C: The Marketing Case Competition",
    "organ": "Indian Institute of Management (IIM), Indore",
@@ -4489,6 +4820,62 @@
    "score": -88.0
   },
   {
+   "id": "cw50747",
+   "title": "DIELINE Awards 2027 – Packaging Design Competition",
+   "summary": "The DIELINE Awards 2027 competition, organized by Dieline Media, invites packaging designers from around the world to enter its global award for consumer packaging and CPG design. The call is open for entries through an entry window that is now active. Entries are accepted online only, and all communications between DIELINE and entrants are conducted in English.",
+   "url": "https://www.contestwatchers.com/dieline-awards-2027-packaging-design-competition/",
+   "cats": [
+    "annual",
+    "graphic-design",
+    "industrial-design",
+    "open"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "26 February 2027",
+   "n_prizes": 9,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…ds 2027 – Entry Fees   All fees are in USD, charged…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.03,
+   "score": -88.2
+  },
+  {
+   "id": "cw49375",
+   "title": "Communication Arts 2027 Photography Competition",
+   "summary": "Enter the most prestigious competition for creativity in photography, the Communication Arts Photography Competition — now open for entries for 2027. Any photograph, originating from any country, first published or produced from March 2026 through March 2027 is eligible.",
+   "url": "https://www.contestwatchers.com/communication-arts-2027-photography-competition/",
+   "cats": [
+    "annual",
+    "open",
+    "photography",
+    "video"
+   ],
+   "dday": "4+ months remaining",
+   "cat": "해외 공모전",
+   "period": "26 March 2027",
+   "n_prizes": 9,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…etition – Entry Fees   $40 single print entry / $80 print ser…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.03,
+   "score": -88.2
+  },
+  {
    "id": "us1843198",
    "title": "Scetathon 2.0",
    "organ": "Sarvajanik College of Engineering and Technology (SCET), Surat",
@@ -4508,6 +4895,121 @@
    "est_entries": 22,
    "chance": 0.133,
    "score": -88.2
+  },
+  {
+   "id": "cw49275",
+   "title": "Splash 28 – The Best of Watercolor",
+   "summary": "Splash 28: The Best of Watercolor is now accepting entries! Presented by Artists Network and Watercolor Artist magazine, the Splash series has been celebrating the incredible work being done by contemporary artists working in watermedia since 1991. Open to artists across the globe.",
+   "url": "https://www.contestwatchers.com/splash-28-the-best-of-watercolor/",
+   "cats": [
+    "annual",
+    "open",
+    "painting",
+    "visual-arts"
+   ],
+   "dday": "2+ days remaining",
+   "cat": "해외 공모전",
+   "period": "11 December 2026",
+   "n_prizes": 8,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…ercolor – Entry Fees   Super Early Bird Deadline: 11 August 20…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.027,
+   "score": -88.4
+  },
+  {
+   "id": "cw49624",
+   "title": "IN:SENSE Design Award 2027",
+   "summary": "The IN:SENSE Design Award is an international sensory design competition celebrating work that goes beyond sight to engage sound, touch, scent, light, space, and emotion. Under the theme “Design Beyond Sight”, the 2027 Award invites sensory design projects across a wide range of disciplines, including product design, spatial design, service design, digital interaction, AI-powered systems, art, and research.",
+   "url": "https://www.contestwatchers.com/insense-design-award-2027/",
+   "cats": [
+    "annual",
+    "multimedia",
+    "multiple-disciplines",
+    "open",
+    "visual-arts"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "31 January 2027",
+   "n_prizes": 8,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…arly-bird entry fee: $20   Regular entry fee: $40   Finalis…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.027,
+   "score": -88.4
+  },
+  {
+   "id": "cw50715",
+   "title": "Epson International Pano Awards 2027 Competition",
+   "summary": "The Epson International Pano Awards has opened for entries to its 2027 competition, inviting photographers from around the world to submit panoramic images across Open and Amateur categories. Eligible entrants may enter in three disciplines — Nature/Landscape, Built Environment, and Aerial — with no restriction on the number of submissions per photographer.",
+   "url": "https://www.contestwatchers.com/epson-international-pano-awards-2027-competition/",
+   "cats": [
+    "annual",
+    "open",
+    "photography",
+    "video"
+   ],
+   "dday": "7+ months remaining",
+   "cat": "해외 공모전",
+   "period": "12 July 2027",
+   "n_prizes": 8,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…etition – Entry Fees   Entry fees are set at $22 per image…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.027,
+   "score": -88.4
+  },
+  {
+   "id": "cw50837",
+   "title": "Communication Arts 2027 Advertising Competition",
+   "summary": "Communication Arts has announced the call for entries for its 2027 Advertising Competition. The annual competition recognizes creativity in advertising worldwide. The competition invites advertising professionals and students from around the world. It seeks the best work in print, broadcast, digital and out-of-home advertising.",
+   "url": "https://www.contestwatchers.com/communication-arts-2027-advertising-competition/",
+   "cats": [
+    "annual",
+    "multimedia",
+    "multiple-disciplines",
+    "open",
+    "video",
+    "visual-arts"
+   ],
+   "dday": "7+ months remaining",
+   "cat": "해외 공모전",
+   "period": "16 July 2027",
+   "n_prizes": 8,
+   "ai_welcome": false,
+   "flags": [
+    "AI금지"
+   ],
+   "reasons": [
+    "AI 금지: '…school assignments. AI text-to-image generated submissions are not accepted in the Advertising…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.027,
+   "score": -88.4
   },
   {
    "id": "dp32285",
@@ -4559,11 +5061,288 @@
    "reasons": [
     "학생 전용(사이트 분류)"
    ],
-   "rv": 5,
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.023,
    "score": -88.6
+  },
+  {
+   "id": "cw50339",
+   "title": "Super South Poster Design Competition 2027",
+   "summary": "Super South has opened entries for the 2027 Poster Design Competition, held under the heading “Designing the Future We Imagine“. The global call invites designers, artists, architects, students, innovators and creative thinkers from around the world. It seeks posters visualizing the technologies, systems, communities and ideas of a sustainable future.",
+   "url": "https://www.contestwatchers.com/super-south-poster-design-competition-2027/",
+   "cats": [
+    "annual",
+    "graphic-design",
+    "open",
+    "visual-arts"
+   ],
+   "dday": "1+ month remaining",
+   "cat": "해외 공모전",
+   "period": "15 January 2027",
+   "n_prizes": 7,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…on 2027 – Entry Fee   The entry fee of $25 is reques…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.023,
+   "score": -88.6
+  },
+  {
+   "id": "cw50519",
+   "title": "IIDA Student Design Competition 2027",
+   "summary": "The International Interior Design Association (IIDA) has announced the 2027 IIDA Student Design Competition. The 14th annual edition of the competition invites design students from around the world who are currently enrolled in an interior design or interior architecture program. It seeks space planning and design concepts for a healthcare project set out in the published design brief.",
+   "url": "https://www.contestwatchers.com/iida-student-design-competition-2027/",
+   "cats": [
+    "annual",
+    "architecture",
+    "interior-design",
+    "open",
+    "students-only"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "8 February 2027",
+   "n_prizes": 7,
+   "ai_welcome": false,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "학생 전용(사이트 분류)"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.023,
+   "score": -88.6
+  },
+  {
+   "id": "cw50705",
+   "title": "Courtyard Stories – TerraViva Competitions",
+   "summary": "TerraViva Competitions has launched the Courtyard Stories architecture competition for 2026, inviting architects and designers from around the world to submit proposals. The call is open to students, architects, designers, urbanists, engineers, artists, makers and anyone interested in architectural design. Participants may enter individually or as a team.",
+   "url": "https://www.contestwatchers.com/courtyard-stories-terraviva-competitions/",
+   "cats": [
+    "architecture",
+    "open"
+   ],
+   "dday": "5+ months remaining",
+   "cat": "해외 공모전",
+   "period": "7 May 2027",
+   "n_prizes": 7,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…etition – Registration Fees   Early Registration: €89   Standar…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.023,
+   "score": -88.6
+  },
+  {
+   "id": "cw48882",
+   "title": "Vincent Van Gogh Photo Award 2027",
+   "summary": "The Rotary Club Nuenen is calling for entries to the Vincent van Gogh Photo Award 2027, on the theme, ‘Spirit of light’ (in the eyes of van Gogh). The Vincent van Gogh Photo Award brings together (amateur and professional) photographers from every corner of the globe.",
+   "url": "https://www.contestwatchers.com/vincent-van-gogh-photo-award-2027/",
+   "cats": [
+    "biannual",
+    "open",
+    "photography"
+   ],
+   "dday": "4+ months remaining",
+   "cat": "해외 공모전",
+   "period": "30 March 2027",
+   "n_prizes": 6,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…rd 2027 – Submission Fees   Vincent van Gogh Photo Award   1 Photo: €1…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.02,
+   "score": -88.8
+  },
+  {
+   "id": "cw49459",
+   "title": "Tiny House 2026 – Architecture Competition",
+   "summary": "Celebrating a decade of shaping global architectural discourse, Volume Zero proudly introduces Tiny House 2026 – their 31st international architecture competition. Tiny House 2026 aims to celebrate individuality, reimagine sustainability and to exalt simple, innovative yet resourceful living. This competition stands as a testament to Volume Zero’s ongoing mission: to explore how architecture can create thoughtful, efficient, and inspiring living environments within a minimal footprint.",
+   "url": "https://www.contestwatchers.com/tiny-house-2026-architecture-competition/",
+   "cats": [
+    "annual",
+    "architecture",
+    "open"
+   ],
+   "dday": "1+ day remaining",
+   "cat": "해외 공모전",
+   "period": "10 December 2026",
+   "n_prizes": 5,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…se 2026 – Entry Fees   Early Bird Registrations (until 21st August…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.017,
+   "score": -89.0
+  },
+  {
+   "id": "cw50649",
+   "title": "20th Fest Anča International Animation Festival 2027",
+   "summary": "The Anča civic association has opened the call for entries for the 20th Fest Anča International Animation Festival. The milestone edition of the Slovak festival will present animated short films and music videos from around the world. The competition is open to animators of any age, both professionals and students. Only animated short films and music videos completed after 1st January 2025 are accepted. All works must be original and created by humans.",
+   "url": "https://www.contestwatchers.com/20th-fest-anca-international-animation-festival-2027/",
+   "cats": [
+    "annual",
+    "filmmaking",
+    "open",
+    "video"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "31 January 2027",
+   "n_prizes": 5,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…al 2027 – Entry Fees   Early Bird (30th November 2026): free su…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.017,
+   "score": -89.0
+  },
+  {
+   "id": "cw50189",
+   "title": "2nd International Aesthetic Design Competition (IADC2027)",
+   "summary": "The 2nd edition of the International Aesthetic Design Competition (IADC2027) has opened for submissions. Hosted by the Department of Architecture at Alanya University in Türkiye, IADC2027 is open for entries and invites architects, urban designers, interior architects, academics, professionals, and professionally supervised student teams from around the world to participate in an international competition.",
+   "url": "https://www.contestwatchers.com/2nd-international-aesthetic-design-competition-iadc2027/",
+   "cats": [
+    "annual",
+    "architecture",
+    "interior-design",
+    "open"
+   ],
+   "dday": "4+ months remaining",
+   "cat": "해외 공모전",
+   "period": "29 March 2027",
+   "n_prizes": 5,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…DC2027) – Entry Fees   Early Registration – until 28 February…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.017,
+   "score": -89.0
+  },
+  {
+   "id": "cw50770",
+   "title": "Belfast Photo Festival 2027",
+   "summary": "Belfast Photo Festival has opened the Open Submission for its 2027 edition, inviting photographic and lens-based work for public exhibition across the city. The call is open to photographers, artists, curators, archives and collectives worldwide, aged 16 or over. There is no set theme: the jury welcomes work of any subject, concept or approach, from documentary to conceptual, and from photographic series to photobooks.",
+   "url": "https://www.contestwatchers.com/belfast-photo-festival-2027/",
+   "cats": [
+    "annual",
+    "open",
+    "photography"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "5 February 2027",
+   "n_prizes": 4,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…al 2027 – Entry Fees   Early Bird ( 11 December 2026 ) – £22 per entry…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.013,
+   "score": -89.2
+  },
+  {
+   "id": "cw49029",
+   "title": "21st Bucharest International Jazz Competition 2027",
+   "summary": "The Bucharest International Jazz Competition has opened registration for 2027 to all jazz instrumentalists, bands and vocalists, no older than 45. Bucharest International Jazz Competition is one of the most appreciated jazz events, by specialists and the public, the event being ranked among the first 3 European jazz competitions.",
+   "url": "https://www.contestwatchers.com/21st-bucharest-international-jazz-competition-2027/",
+   "cats": [
+    "annual",
+    "open",
+    "sound-music"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "1 March 2027",
+   "n_prizes": 4,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…Fee   The registration fee for one application / jazz band is 140 Euro .  Links…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.013,
+   "score": -89.2
+  },
+  {
+   "id": "cw50529",
+   "title": "BIG SEE Awards 2027",
+   "summary": "Zavod Big has opened entries for the BIG SEE Awards 2027. Established in 2018, the awards recognise excellence in architecture, interior design, and product design. Architects, interior designers, product designers, and manufacturers from around the world are invited to participate. Architecture and interior design entries must cover projects completed within the last three years. Product entries must have been launched on the market within the two years preceding submission, or hold a confirmed launch date no later than the award ceremony.",
+   "url": "https://www.contestwatchers.com/big-see-awards-2027/",
+   "cats": [
+    "annual",
+    "architecture",
+    "industrial-design",
+    "interior-design",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "4+ months remaining",
+   "cat": "해외 공모전",
+   "period": "31 March 2027",
+   "n_prizes": 4,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…ds 2027 – Registration Fee   The registration fee is €150 per entry…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.013,
+   "score": -89.2
   },
   {
    "id": "cw50897",
@@ -4588,7 +5367,174 @@
    "reasons": [
     "학생 전용(사이트 분류)"
    ],
-   "rv": 5,
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.01,
+   "score": -89.4
+  },
+  {
+   "id": "cw50222",
+   "title": "Designverse Awards 2026-2027",
+   "summary": "Designverse Awards is the world’s first design ecosystem big data research award, dedicated to honoring design institutions, enterprises, organizations, and individuals that have made outstanding contributions to the greater design industry chain. With the core mission of “Connecting Global Design Resources to Build a Data-Driven Design Value Evaluation System“, Designverse Awards leverages Designverse Ranking, platform search data, and global public sentiment analysis to focus on three core categories: Space Design, Product Design, and Brands/Major Events.",
+   "url": "https://www.contestwatchers.com/designverse-awards-2026-2027/",
+   "cats": [
+    "annual",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "27 January 2027",
+   "n_prizes": 3,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…26-2027 – Registration Fees   Early Bird Registration (1 April 2026 – 10 June…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.01,
+   "score": -89.4
+  },
+  {
+   "id": "cw49603",
+   "title": "Indigo Design Award 2027",
+   "summary": "The 10th edition of the Indigo Design Award has opened for entries. The Indigo Design Award is an international competition recognizing outstanding achievements in graphic, digital, branding, UX/UI, packaging, and other design disciplines.",
+   "url": "https://www.contestwatchers.com/indigo-design-award-2027/",
+   "cats": [
+    "annual",
+    "graphic-design",
+    "multimedia",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "16 February 2027",
+   "n_prizes": 3,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…rd 2027 – Entry Fee   $100 – Young Talents  $150 – Freelan…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.01,
+   "score": -89.4
+  },
+  {
+   "id": "cw50855",
+   "title": "Brugnera Futura – Terraviva Competitions",
+   "summary": "Terraviva launches Brugnera Futura, a new international competition structured in 2 Phases that challenges participants to transform a former industrial site into a vibrant new urban district shaped by architecture, landscape and public life. The challenge is to create more than a collection of buildings: it is to imagine a new district that feels active, contemporary and rooted in its context. A place capable of reflecting the area’s long-standing culture of design and manufacturing, and offering a new setting for learning, living, meeting and exchange!",
+   "url": "https://www.contestwatchers.com/brugnera-futura-terraviva-competitions/",
+   "cats": [
+    "architecture",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "4+ months remaining",
+   "cat": "해외 공모전",
+   "period": "26 March 2027",
+   "n_prizes": 3,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…etition – Registration Fees   Early Registration (20 November 2026 – 15 Janu…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.01,
+   "score": -89.4
+  },
+  {
+   "id": "cw50182",
+   "title": "La Guarimba International Film Festival 2027",
+   "summary": "The La Guarimba International Film Festival is calling for short film entries for 2027 on any theme by filmmakers from all parts of the world. La Guarimba International Film Festival is seeking for Fiction, Animation, Documentary, Music Videos, Experimental, Dance Films and Children’s Animation of any nationality and language.",
+   "url": "https://www.contestwatchers.com/la-guarimba-international-film-festival-2027/",
+   "cats": [
+    "annual",
+    "filmmaking",
+    "open",
+    "video"
+   ],
+   "dday": "4+ months remaining",
+   "cat": "해외 공모전",
+   "period": "31 March 2027",
+   "n_prizes": 3,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…al 2027 – Submission Fees   The submission fee starts at 8 Euro and vari…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.01,
+   "score": -89.4
+  },
+  {
+   "id": "cw49929",
+   "title": "Curtas Vila do Conde 2027 – International Film Festival",
+   "summary": "The call for entries for Curtas Vila do Conde – International Film Festival 2027 is open. The festival accepts short films, including animations, documentaries, fiction films, experimental films, and music videos, produced in 2026 or 2027 in digital (DCP) or film (16 mm or 35 mm), with a maximum duration of 60 minutes.",
+   "url": "https://www.contestwatchers.com/curtas-vila-do-conde-2027-international-film-festival/",
+   "cats": [
+    "annual",
+    "filmmaking",
+    "open",
+    "video"
+   ],
+   "dday": "5+ months remaining",
+   "cat": "해외 공모전",
+   "period": "30 April 2027",
+   "n_prizes": 3,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…estival – Submission Fees   The submission fee is 20 EUR by 31st October…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.01,
+   "score": -89.4
+  },
+  {
+   "id": "cw49655",
+   "title": "41st Chelsea International Fine Art Competition (CIFAC)",
+   "summary": "The 41st Chelsea International Fine Art Competition (CIFAC) is has been announced. CIFAC is an exciting opportunity to show new and innovative work while gaining exposure to an extensive international audience. The Competition is open to visual artists from around the world at any stage of their career working in painting, sculpture, photography, drawing, mixed media, and print.",
+   "url": "https://www.contestwatchers.com/41st-chelsea-international-fine-art-competition-cifac/",
+   "cats": [
+    "annual",
+    "multiple-disciplines",
+    "open",
+    "visual-arts"
+   ],
+   "dday": "5+ months remaining",
+   "cat": "해외 공모전",
+   "period": "4 May 2027",
+   "n_prizes": 3,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…(CIFAC) – Entry Fees   The entry fee is $55 for up to 5 images –…'"
+   ],
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
@@ -4616,12 +5562,99 @@
    "score": -89.5
   },
   {
+   "id": "cw49548",
+   "title": "Green Product Awards 2027",
+   "summary": "The Green Product Awards are open for submissions for 2027, awarding the best products of established companies and start-ups, as well as visionary design concepts. For the 2027 cycle, the Awards introduce a clear certification structure where all submissions are checked, reviewed by the international expert jury and assessed against published criteria.",
+   "url": "https://www.contestwatchers.com/green-product-awards-2027/",
+   "cats": [
+    "annual",
+    "architecture",
+    "fashion-design",
+    "industrial-design",
+    "interior-design",
+    "open"
+   ],
+   "dday": "1+ month remaining",
+   "cat": "해외 공모전",
+   "period": "17 January 2027",
+   "n_prizes": 2,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…ds 2027 – Entry Fees   Students and graduates within 6 months ca…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.007,
+   "score": -89.6
+  },
+  {
+   "id": "cw49890",
+   "title": "Revelation Perth International Film Festival 2027",
+   "summary": "The Revelation Perth International Film Festival is accepting entries for 2027 and invites filmmakers from all around the world to submit their best works. Revelation is regarded as one of the most exciting independent film festivals in Australia and will run from 7-18 July, 2027 in Perth.",
+   "url": "https://www.contestwatchers.com/revelation-perth-international-film-festival-2027/",
+   "cats": [
+    "annual",
+    "filmmaking",
+    "open",
+    "video"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "28 February 2027",
+   "n_prizes": 2,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…ival 2027 Entry Fees   The entry fee starts at $40 (Australi…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.007,
+   "score": -89.6
+  },
+  {
+   "id": "cw50215",
+   "title": "Communication Arts Design Competition 2027",
+   "summary": "Communication Arts invites you to enter the most prestigious competition for creativity in graphic design, the Communication Arts Design Competition. Any design project printed, published or aired for the first time from May 2026 through May 2027 is eligible.",
+   "url": "https://www.contestwatchers.com/communication-arts-design-competition-2027/",
+   "cats": [
+    "annual",
+    "graphic-design",
+    "multimedia",
+    "open",
+    "video"
+   ],
+   "dday": "5+ months remaining",
+   "cat": "해외 공모전",
+   "period": "21 May 2027",
+   "n_prizes": 2,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…on 2027 – Entry Fees   Fees start at $45 per entry…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.007,
+   "score": -89.6
+  },
+  {
    "id": "wv112630",
    "ix": "112630",
    "title": "2026년 청년 모두를 위한 재무상담 우수사례 수기 공모전",
    "organ": "서민금융진흥원",
    "dday": "D-5",
-   "views": 1861,
+   "views": 1862,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112630",
    "target": "일반인, 대학생, 기타",
@@ -4640,7 +5673,7 @@
    "ai_welcome": false,
    "n_prizes": 6,
    "prize_won": 500000,
-   "rv": 5,
+   "rv": 6,
    "source": "위비티",
    "est_entries": 47,
    "chance": 0.129,
@@ -4669,7 +5702,7 @@
    "reasons": [
     "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "rv": 5,
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -4697,7 +5730,7 @@
    "reasons": [
     "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "rv": 5,
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -4727,7 +5760,35 @@
    "reasons": [
     "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "rv": 5,
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -89.8
+  },
+  {
+   "id": "cw50483",
+   "title": "Comic-Con International Independent Film Festival (CCI-IFF) 2027",
+   "summary": "San Diego Comic Convention has announced the Comic-Con International Independent Film Festival 2027. The 2027 edition marks its twentieth year as a juried event and is open for entries. The festival invites independent filmmakers with genre-related work. It seeks completed films in action, animation, comics, documentary, horror, humor and speculative fiction, suitable for an all-ages audience.",
+   "url": "https://www.contestwatchers.com/comic-con-international-independent-film-festival-cci-iff-2027/",
+   "cats": [
+    "annual",
+    "filmmaking",
+    "free",
+    "open"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "1 February 2027",
+   "n_prizes": 0,
+   "ai_welcome": false,
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 표기 없음(전시·출판 위주)"
+   ],
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -4757,7 +5818,149 @@
    "reasons": [
     "학생 전용(사이트 분류)"
    ],
-   "rv": 5,
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -89.8
+  },
+  {
+   "id": "cw50735",
+   "title": "Parallel Voices 2027 – Photometria Portfolio Contest",
+   "summary": "With the aim of promoting modern photographic creation, the Photometria International Photography Festival is announcing the Parallel Voices portfolio contest for 2027. Applicants from around the world are invited to participate in a free international competition that showcases curated portfolios of fifteen photographs each.",
+   "url": "https://www.contestwatchers.com/parallel-voices-2027-photometria-portfolio-contest/",
+   "cats": [
+    "annual",
+    "open",
+    "photography"
+   ],
+   "dday": "6+ days remaining",
+   "cat": "해외 공모전",
+   "period": "15 December 2026",
+   "n_prizes": 1,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…Contest – Entry Fees   The entry fee is 20 Euro per appl…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -89.8
+  },
+  {
+   "id": "cw48945",
+   "title": "International Uranium Film Festival 2027",
+   "summary": "The International Uranium Film Festival invites filmmakers worldwide to submit their best work for the 2027 edition. The festival accepts productions exploring the complex themes of nuclear power, radioactivity, and the use of radioactive elements, including uranium. From Hiroshima to Fukushima: nuclear war and atomic bomb tests, nuclear disasters like Three Mile Island, Chernobyl or Fukushima, uranium mining, the use of depleted uranium weapons, nuclear waste, radioactive contamination, nuclear medicine, films about nuclear scientists like Marie Curie, Enrico Fermi, Otto Hahn or Albert Einstein.",
+   "url": "https://www.contestwatchers.com/international-uranium-film-festival-2027/",
+   "cats": [
+    "annual",
+    "filmmaking",
+    "open",
+    "video"
+   ],
+   "dday": "1+ month remaining",
+   "cat": "해외 공모전",
+   "period": "17 January 2027",
+   "n_prizes": 1,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…al 2027 – Entry Fees   Entry fee starts from 10 Euro and vari…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -89.8
+  },
+  {
+   "id": "cw49314",
+   "title": "A’ Design Award & Competition 2026-2027",
+   "summary": "A’ Design Award & Competition, the world’s leading international annual juried design competition, is calling for entries for 2027. Every year, projects that focus on innovation, technology, design, and creativity are awarded with the A’ Design Award. The A’ Design Award & Competition promises fame, prestige, publicity, and international recognition to all winners through the A’ Design Prize, which is given to celebrate the awarded designs.",
+   "url": "https://www.contestwatchers.com/a-design-award-competition-2026-2027/",
+   "cats": [
+    "annual",
+    "multimedia",
+    "multiple-disciplines",
+    "open",
+    "sound-music",
+    "visual-arts"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "28 February 2027",
+   "n_prizes": 0,
+   "ai_welcome": false,
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 표기 없음(전시·출판 위주)"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -89.8
+  },
+  {
+   "id": "cw50605",
+   "title": "The TDC 73rd Annual Competition",
+   "summary": "The Type Directors Club, the world’s leading typography organization, has launched the global call for entries for its prestigious TDC73 competition. The competition invites designers, studios, type foundries, letterers, educators, and other creative professionals from around the world to participate. Entries are sought across three disciplines — Communication Design, Lettering, and Type Design — under the theme “Be Bold, Be Seen (All Characters Welcome)“.",
+   "url": "https://www.contestwatchers.com/the-tdc-73rd-annual-competition/",
+   "cats": [
+    "annual",
+    "graphic-design",
+    "multimedia",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "5 March 2027",
+   "n_prizes": 1,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…etition – Entry Fees   Entry fees start from $35 vary depe…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -89.8
+  },
+  {
+   "id": "cw49148",
+   "title": "ÉCU 2027 – 22nd European Independent Film Festival",
+   "summary": "ÉCU – The European Independent Film Festival is calling for submissions for the 22nd edition of the festival. As one of the world’s most recognized independent film festivals in the world, ÉCU embraces innovation and creativity and allows directors in competition to showcase their films to audiences who love and appreciate independent cinema.",
+   "url": "https://www.contestwatchers.com/ecu-2027-22nd-european-independent-film-festival/",
+   "cats": [
+    "annual",
+    "filmmaking",
+    "open",
+    "video"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "5 March 2027",
+   "n_prizes": 1,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…CU 2027 – Submission Fees   Submission fees start from 20 Euro and vary…'"
+   ],
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -4854,7 +6057,7 @@
    "url": "https://unstop.com/competitions/position-or-pivot-the-marketing-case-competition-indian-institute-of-management-iim-guwahati-1840474",
    "period": "2026-12-22",
    "cat": "해외 공모전",
-   "registrations": 95,
+   "registrations": 96,
    "n_prizes": 3,
    "prize_inr": 19497,
    "flags": [
@@ -4864,9 +6067,9 @@
     "대상: Engineering Students, Postgraduate, Undergraduate, Management"
    ],
    "source": "Unstop",
-   "est_entries": 28,
-   "chance": 0.105,
-   "score": -91.2
+   "est_entries": 29,
+   "chance": 0.104,
+   "score": -91.3
   },
   {
    "id": "us1834798",
@@ -4875,7 +6078,7 @@
    "url": "https://unstop.com/competitions/cyberslayer-ctf-2027-kasegaon-education-societys-rajarambapu-institute-of-technology-rit-sangli-1834798",
    "period": "2027-02-06",
    "cat": "해외 공모전",
-   "registrations": 199,
+   "registrations": 200,
    "n_prizes": 3,
    "prize_inr": 45000,
    "flags": [
@@ -4953,6 +6156,66 @@
    "score": -93.9
   },
   {
+   "id": "dp32134",
+   "title": "Dev Winter of Creativity",
+   "organ": "Hackspire AI",
+   "url": "https://devwoc.devpost.com/",
+   "dday": "1 day left",
+   "period": "Dec 02 - 09, 2026",
+   "prize_usd": 0,
+   "n_prizes": 1,
+   "registrations": 82,
+   "themes": [
+    "Enterprise",
+    "Low/No Code",
+    "Productivity"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 10,
+   "chance": 0.1,
+   "score": -94.0
+  },
+  {
+   "id": "wv112414",
+   "ix": "112414",
+   "title": "제5회 위즈덤하우스 어린이청소년 판타지문학상 공모",
+   "organ": "위즈덤하우스",
+   "dday": "D-12",
+   "views": 3456,
+   "cat": "문학/글/시나리오",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=9&gbn=view&ix=112414",
+   "target": "일반인, 대학생",
+   "field": "문학/글/시나리오",
+   "period": "2026-04-21 ~ 2026-12-20",
+   "total_prize": "5천만원~3천만원",
+   "first_prize": "2,000만원",
+   "homepage": "https://www.wisdomhouse.co.kr/contest/info/8",
+   "body_len": 27,
+   "flags": [
+    "자격제한",
+    "요강이미지"
+   ],
+   "reasons": [
+    "대회 이름에 대상 한정: '제5회 위즈덤하우스 어린이청소년 판타지문학상 공모'",
+    "상세 요강이 이미지뿐이라 글로 판정할 수 없음(주최 홈페이지 확인 필요)"
+   ],
+   "ai_welcome": false,
+   "n_prizes": 0,
+   "prize_won": 20000000,
+   "rv": 6,
+   "source": "위비티",
+   "est_entries": 86,
+   "chance": 0.012,
+   "score": -94.3
+  },
+  {
    "id": "dp32141",
    "title": "unihacks",
    "organ": "VidOpt LLC",
@@ -5020,33 +6283,6 @@
     "Beginner Friendly",
     "Health",
     "Open Ended"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 10,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp32134",
-   "title": "Dev Winter of Creativity",
-   "organ": "Hackspire AI",
-   "url": "https://devwoc.devpost.com/",
-   "dday": "1 day left",
-   "period": "Dec 02 - 09, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 81,
-   "themes": [
-    "Enterprise",
-    "Low/No Code",
-    "Productivity"
    ],
    "cat": "해외 해커톤",
    "flags": [
@@ -5163,33 +6399,6 @@
    ],
    "source": "Devpost",
    "est_entries": 30,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp32072",
-   "title": "InnovateHER Hackathon: Girls Who Code",
-   "organ": "Girls Who Code",
-   "url": "https://hackathon-girls-who-code.devpost.com/",
-   "dday": "5 days left",
-   "period": "Nov 10 - Dec 13, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 329,
-   "themes": [
-    "Beginner Friendly",
-    "Open Ended",
-    "Social Good"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 33,
    "chance": 0.0,
    "score": -100.0
   },
@@ -5383,33 +6592,6 @@
    "score": -100.0
   },
   {
-   "id": "dp31905",
-   "title": "Teens in AI Global Challenge 2027",
-   "organ": "Teens in AI",
-   "url": "https://teens-in-ai.devpost.com/",
-   "dday": "2 months left",
-   "period": "Nov 15, 2026 - Feb 15, 2027",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 342,
-   "themes": [
-    "Databases",
-    "Web",
-    "Beginner Friendly"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 34,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
    "id": "dp32093",
    "title": "FRONTIER//26",
    "organ": "LoveHack",
@@ -5433,6 +6615,60 @@
    ],
    "source": "Devpost",
    "est_entries": 28,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp32024",
+   "title": "Relate by Neo4j Hackathon",
+   "organ": "Neo4j",
+   "url": "https://relate.devpost.com/",
+   "dday": "3 days left",
+   "period": "Nov 11 - Dec 11, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 1637,
+   "themes": [
+    "Databases",
+    "Machine Learning/AI",
+    "Productivity"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 164,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp32072",
+   "title": "InnovateHER Hackathon: Girls Who Code",
+   "organ": "Girls Who Code",
+   "url": "https://hackathon-girls-who-code.devpost.com/",
+   "dday": "5 days left",
+   "period": "Nov 10 - Dec 13, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 330,
+   "themes": [
+    "Beginner Friendly",
+    "Open Ended",
+    "Social Good"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 33,
    "chance": 0.0,
    "score": -100.0
   },
@@ -5491,19 +6727,19 @@
    "score": -100.0
   },
   {
-   "id": "dp32024",
-   "title": "Relate by Neo4j Hackathon",
-   "organ": "Neo4j",
-   "url": "https://relate.devpost.com/",
-   "dday": "3 days left",
-   "period": "Nov 11 - Dec 11, 2026",
+   "id": "dp31905",
+   "title": "Teens in AI Global Challenge 2027",
+   "organ": "Teens in AI",
+   "url": "https://teens-in-ai.devpost.com/",
+   "dday": "2 months left",
+   "period": "Nov 15, 2026 - Feb 15, 2027",
    "prize_usd": 0,
    "n_prizes": 0,
-   "registrations": 1637,
+   "registrations": 343,
    "themes": [
     "Databases",
-    "Machine Learning/AI",
-    "Productivity"
+    "Web",
+    "Beginner Friendly"
    ],
    "cat": "해외 해커톤",
    "flags": [
@@ -5513,7 +6749,28 @@
     "현금 상금 없음"
    ],
    "source": "Devpost",
-   "est_entries": 164,
+   "est_entries": 34,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "us1850452",
+   "title": "30-Day AI Agent Challenge – Build a Working AI Agent, Get It Verified | OfEd Professionals",
+   "organ": "Ofpeople Foundation",
+   "url": "https://unstop.com/hackathons/30-day-ai-agent-challenge-build-a-working-ai-agent-get-it-verified-ofed-professionals-ofpeople-foundation-1850452",
+   "period": "2027-01-07",
+   "cat": "해외 공모전",
+   "registrations": 0,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
    "chance": 0.0,
    "score": -100.0
   },
@@ -5545,7 +6802,7 @@
    "url": "https://unstop.com/competitions/stadium-liba-chrysalis-2027-loyola-institute-of-business-administration-liba-chennai-1848419",
    "period": "2027-02-13",
    "cat": "해외 공모전",
-   "registrations": 5,
+   "registrations": 6,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -5566,7 +6823,7 @@
    "url": "https://unstop.com/quiz/battle-of-brains-department-of-computer-science-engineeringpec-1843845",
    "period": "2027-01-07",
    "cat": "해외 공모전",
-   "registrations": 126,
+   "registrations": 127,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -5839,7 +7096,7 @@
    "url": "https://unstop.com/quiz/cloudquest-saraswati-college-of-engineering-saraswati-college-of-engineering-kharghar-1845330",
    "period": "2027-01-03",
    "cat": "해외 공모전",
-   "registrations": 117,
+   "registrations": 118,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -5860,7 +7117,7 @@
    "url": "https://unstop.com/competitions/national-marketing-case-competition-indian-institute-of-management-iim-kozhikode-kochi-campus-1845343",
    "period": "2027-01-05",
    "cat": "해외 공모전",
-   "registrations": 410,
+   "registrations": 411,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6049,7 +7306,7 @@
    "url": "https://unstop.com/competitions/operation-virasat-finfusion-30-symbiosis-college-of-arts-commerce-scac-pune-1840994",
    "period": "2026-12-17",
    "cat": "해외 공모전",
-   "registrations": 15,
+   "registrations": 16,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6154,7 +7411,7 @@
    "url": "https://unstop.com/hackathons/cosmothon-cosmino-1843777",
    "period": "2026-12-12",
    "cat": "해외 공모전",
-   "registrations": 241,
+   "registrations": 243,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6164,7 +7421,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 72,
+   "est_entries": 73,
    "chance": 0.0,
    "score": -100.0
   },
@@ -6175,7 +7432,7 @@
    "url": "https://unstop.com/competitions/get-questing-mumbai-university-mu-mumbai-1842139",
    "period": "2026-12-16",
    "cat": "해외 공모전",
-   "registrations": 536,
+   "registrations": 538,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6188,6 +7445,97 @@
    "est_entries": 161,
    "chance": 0.0,
    "score": -100.0
+  },
+  {
+   "id": "cw50565",
+   "title": "World Food Photography Awards 2027",
+   "summary": "The World Food Photography Awards 2027 has opened for entries. The Awards celebrate exceptional photography telling stories of food: from growing and harvesting, cooking and eating, celebrating to surviving. You do not need to specialise in food photography. With 26 categories to choose from, there’s something for every style of photographer: travel, still life, documentary, portrait & more. It’s the story that matters.",
+   "url": "https://www.contestwatchers.com/world-food-photography-awards-2027/",
+   "cats": [
+    "annual",
+    "open",
+    "photography"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "7 February 2027",
+   "n_prizes": 7,
+   "ai_welcome": false,
+   "flags": [
+    "자격확인",
+    "참가비"
+   ],
+   "reasons": [
+    "나이 제한: 'under 18'",
+    "참가비: '…ds 2027 – Entry Fees   Adult entries : £35 covers up…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.023,
+   "score": -113.6
+  },
+  {
+   "id": "cw49897",
+   "title": "The Adachi UKIYOE Award 2026",
+   "summary": "The Adachi UKIYOE Award is an international competition seeking artists to create new ukiyo-e for today. The Award is based on the traditional collaborative system of ukiyo-e production, in which the eshi (artist) creates the original design, the horishi (carver) carves the woodblocks, and the surishi (printer) prints the image. Contemporary artists are invited to take on the role of the eshi, bringing their own visual language and ideas to this centuries-old process.",
+   "url": "https://www.contestwatchers.com/the-adachi-ukiyoe-award-2026/",
+   "cats": [
+    "annual",
+    "drawing",
+    "graphic-design",
+    "open",
+    "painting",
+    "printmaking"
+   ],
+   "dday": "2+ weeks remaining",
+   "cat": "해외 공모전",
+   "period": "25 December 2026",
+   "n_prizes": 1,
+   "ai_welcome": false,
+   "flags": [
+    "자격확인",
+    "참가비"
+   ],
+   "reasons": [
+    "나이 제한: 'under 18'",
+    "참가비: '…rd 2026 – Application Fee   The application fee is JPY 2,000 . The fee…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -114.8
+  },
+  {
+   "id": "cw50279",
+   "title": "Poster for___. International Poster Competition – 6th Edition",
+   "summary": "The Poster for___ project has opened the 6th edition of the Poster for___ International Poster Competition, inviting designers and artists from around the world to submit poster designs addressing social, environmental, cultural, and technological themes. The competition is structured around six categories.",
+   "url": "https://www.contestwatchers.com/poster-for___-international-poster-competition-6th-edition/",
+   "cats": [
+    "annual",
+    "drawing",
+    "graphic-design",
+    "open"
+   ],
+   "dday": "1+ year remaining",
+   "cat": "해외 공모전",
+   "period": "10 January 2028",
+   "n_prizes": 1,
+   "ai_welcome": false,
+   "flags": [
+    "자격확인",
+    "참가비"
+   ],
+   "reasons": [
+    "나이 제한: 'under 19'",
+    "참가비: '…Edition – Entry Fees   The entry fee is $50 per submi…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -114.8
   },
   {
    "id": "us1830666",
@@ -6328,34 +7676,67 @@
    "score": -187.8
   },
   {
-   "id": "cw50483",
-   "title": "Comic-Con International Independent Film Festival (CCI-IFF) 2027",
-   "summary": "San Diego Comic Convention has announced the Comic-Con International Independent Film Festival 2027. The 2027 edition marks its twentieth year as a juried event and is open for entries. The festival invites independent filmmakers with genre-related work. It seeks completed films in action, animation, comics, documentary, horror, humor and speculative fiction, suitable for an all-ages audience.",
-   "url": "https://www.contestwatchers.com/comic-con-international-independent-film-festival-cci-iff-2027/",
+   "id": "cw50933",
+   "title": "World Illustration Awards 2027",
+   "summary": "The Association of Illustrators (AOI), in partnership with the USA-based Directory of Illustration, has opened the call for entries for the World Illustration Awards 2027. The awards celebrate great illustration being made around the world today. Professional and New Talent illustrators, working individually or as collectives, are invited to enter, together with commissioners, agents and tutors. The call is open to commissioned and self-initiated work across ten categories covering the breadth of contemporary illustration.",
+   "url": "https://www.contestwatchers.com/world-illustration-awards-2027/",
    "cats": [
     "annual",
-    "filmmaking",
-    "free",
+    "drawing",
+    "multimedia",
+    "multiple-disciplines",
+    "open",
+    "visual-arts"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "17 February 2027",
+   "n_prizes": 8,
+   "ai_welcome": false,
+   "flags": [
+    "AI금지",
+    "참가비"
+   ],
+   "reasons": [
+    "AI 금지: '…twork produced with AI text-to-image software is not eligible.  Projects may be e…'",
+    "참가비: '…ds 2027 – Entry Fees   Entry fees are:  £36 per Singl…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.027,
+   "score": -188.4
+  },
+  {
+   "id": "cw50959",
+   "title": "European Design Awards 2027",
+   "summary": "The Design Federation OÜ has opened entries for the European Design Awards 2027, the annual pan-European award for communication design. The call is open to designers and studios living or working in Europe, and to designers outside Europe who submit work created for the European market. Students may enter school assignments in the Student projects category, and eligible work must have been published during the previous calendar year.",
+   "url": "https://www.contestwatchers.com/european-design-awards-2027/",
+   "cats": [
+    "annual",
+    "graphic-design",
+    "multimedia",
+    "multiple-disciplines",
     "open"
    ],
    "dday": "2+ months remaining",
    "cat": "해외 공모전",
-   "period": "1 February 2027",
-   "n_prizes": 0,
+   "period": "13 February 2027",
+   "n_prizes": 3,
    "ai_welcome": false,
    "flags": [
-    "AI금지",
-    "상금없음"
+    "자격제한",
+    "참가비"
    ],
    "reasons": [
-    "AI 금지: '…form. Rough cuts, trailers, test footage, scenes, web series and fan films are not accepted. Films previously s…'",
-    "현금 상금 표기 없음(전시·출판 위주)"
+    "거주·국적 제한: '…e call is open to designers and studios living or working in Europe, and to designers outside Europe who submit work created for the Eur…'",
+    "참가비: '…ds 2027 – Entry Fees   The entry fee is 169 Euro per entr…'"
    ],
-   "rv": 5,
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
-   "chance": 0.003,
-   "score": -189.8
+   "chance": 0.01,
+   "score": -189.4
   },
   {
    "id": "cw50343",
@@ -6382,7 +7763,36 @@
     "AI 금지: '…works created using AI will not be accepted.  All submissions a…'",
     "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "rv": 5,
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -189.8
+  },
+  {
+   "id": "cw50884",
+   "title": "The Bath in the Lake – Madeby Competition",
+   "summary": "The Bath in the Lake competition is a Madeby initiative created to recognise architectural proposals that explore the relationship between landscape, water and architecture by taking the bathroom out of its usual setting and placing it in a natural environment. The call invites participants to reflect on the idea of bathing, the space that contains it and the way it is inhabited, treating the bathroom as an object of research and examining its relationship with the surroundings.",
+   "url": "https://www.contestwatchers.com/the-bath-in-the-lake-madeby-competition/",
+   "cats": [
+    "architecture",
+    "interior-design",
+    "open"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "28 February 2027",
+   "n_prizes": 0,
+   "ai_welcome": false,
+   "flags": [
+    "참가비",
+    "상금없음"
+   ],
+   "reasons": [
+    "참가비: '…etition – Entry Fees   Standard – 69€ + VAT 30.11.2026 –…'",
+    "현금 상금 표기 없음(전시·출판 위주)"
+   ],
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -6786,7 +8196,7 @@
    "url": "https://unstop.com/hackathons/chaiandcode-hackathon-hackwithpune-1849847",
    "period": "2027-01-19",
    "cat": "해외 공모전",
-   "registrations": 85,
+   "registrations": 87,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6809,7 +8219,7 @@
    "url": "https://unstop.com/hackathons/comminent-presents-hacker-town-bmsce-ieee-student-branch-1844747",
    "period": "2026-12-13",
    "cat": "해외 공모전",
-   "registrations": 75,
+   "registrations": 78,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6821,7 +8231,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 22,
+   "est_entries": 23,
    "chance": 0.0,
    "score": -200.0
   },
@@ -6855,7 +8265,7 @@
    "url": "https://unstop.com/quiz/gemini-side-quest-irl-interactive-ai-mystery-challenge-sir-padampat-singhania-university-spsu-rajasthan-1848660",
    "period": "2026-12-15",
    "cat": "해외 공모전",
-   "registrations": 109,
+   "registrations": 110,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6868,29 +8278,6 @@
    ],
    "source": "Unstop",
    "est_entries": 33,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1847623",
-   "title": "SIDE QUEST IRL – An Exciting Google Gemini Challenge!",
-   "organ": "Lala Lajpat Rai Memorial LRM DAV College, Jagraon, Punjab",
-   "url": "https://unstop.com/quiz/side-quest-irl-an-exciting-google-gemini-challenge-lala-lajpat-rai-memorial-lrm-dav-college-jagraon-punjab-1847623",
-   "period": "2026-12-15",
-   "cat": "해외 공모전",
-   "registrations": 88,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 26,
    "chance": 0.0,
    "score": -200.0
   },
@@ -7148,13 +8535,13 @@
    "score": -200.0
   },
   {
-   "id": "us1845083",
-   "title": "Codestroam challenge",
-   "organ": "Panimalar Institute Of Technology (PIT), Chennai",
-   "url": "https://unstop.com/competitions/codestroam-challenge-panimalar-institute-of-technology-pit-chennai-1845083",
-   "period": "2026-12-24",
+   "id": "us1847623",
+   "title": "SIDE QUEST IRL – An Exciting Google Gemini Challenge!",
+   "organ": "Lala Lajpat Rai Memorial LRM DAV College, Jagraon, Punjab",
+   "url": "https://unstop.com/quiz/side-quest-irl-an-exciting-google-gemini-challenge-lala-lajpat-rai-memorial-lrm-dav-college-jagraon-punjab-1847623",
+   "period": "2026-12-15",
    "cat": "해외 공모전",
-   "registrations": 28,
+   "registrations": 88,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7166,7 +8553,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 10,
+   "est_entries": 26,
    "chance": 0.0,
    "score": -200.0
   },
@@ -7177,7 +8564,7 @@
    "url": "https://unstop.com/hackathons/meetandhack-hackathon-buildx-1847820",
    "period": "2027-01-08",
    "cat": "해외 공모전",
-   "registrations": 238,
+   "registrations": 241,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7189,7 +8576,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 71,
+   "est_entries": 72,
    "chance": 0.0,
    "score": -200.0
   },
@@ -7246,7 +8633,7 @@
    "url": "https://unstop.com/hackathons/codehive-open-tournament-code-hive-1848111",
    "period": "2026-12-11",
    "cat": "해외 공모전",
-   "registrations": 44,
+   "registrations": 45,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7258,7 +8645,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 13,
+   "est_entries": 14,
    "chance": 0.0,
    "score": -200.0
   },
@@ -7292,7 +8679,7 @@
    "url": "https://unstop.com/hackathons/project-zero-2027-international-36-hour-online-hackathon-from-zero-to-startup-code-a-nova-1846518",
    "period": "2027-01-10",
    "cat": "해외 공모전",
-   "registrations": 70,
+   "registrations": 71,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7374,6 +8761,29 @@
    ],
    "source": "Unstop",
    "est_entries": 34,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1845083",
+   "title": "Codestroam challenge",
+   "organ": "Panimalar Institute Of Technology (PIT), Chennai",
+   "url": "https://unstop.com/competitions/codestroam-challenge-panimalar-institute-of-technology-pit-chennai-1845083",
+   "period": "2026-12-24",
+   "cat": "해외 공모전",
+   "registrations": 29,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
    "chance": 0.0,
    "score": -200.0
   },
@@ -7568,7 +8978,7 @@
    "url": "https://unstop.com/competitions/lenscape-olympus-the-mythic-lens-ibs-hyderabad-1843863",
    "period": "2027-01-03",
    "cat": "해외 공모전",
-   "registrations": 2,
+   "registrations": 3,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7867,7 +9277,7 @@
    "url": "https://unstop.com/competitions/the-credit-league-competition-finfusion-30-symbiosis-college-of-arts-commerce-scac-pune-1840980",
    "period": "2026-12-17",
    "cat": "해외 공모전",
-   "registrations": 27,
+   "registrations": 28,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7913,7 +9323,7 @@
    "url": "https://unstop.com/hackathons/codeofduty-hackathon-wecodecoders-1845013",
    "period": "2027-01-06",
    "cat": "해외 공모전",
-   "registrations": 604,
+   "registrations": 606,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7925,7 +9335,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 181,
+   "est_entries": 182,
    "chance": 0.0,
    "score": -200.0
   },
@@ -7959,7 +9369,7 @@
    "url": "https://unstop.com/quiz/gemini-india-quiz-2027-unite-wings-unite-wings-educational-confederation-1844380",
    "period": "2027-01-17",
    "cat": "해외 공모전",
-   "registrations": 39,
+   "registrations": 40,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -8048,11 +9458,43 @@
     "거주·국적 제한: '…wo years, residing in France or Europe. It seeks…'",
     "AI 금지: '…visuals. The use of artificial intelligence tools for the design or visual presentation is prohibited .  The awards cerem…'"
    ],
-   "rv": 5,
+   "rv": 6,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.017,
    "score": -274.0
+  },
+  {
+   "id": "cw50827",
+   "title": "NSS Gerard K. O’Neill Space Settlement Contest 2027",
+   "summary": "The National Space Society has announced the NSS Gerard K. O’Neill Space Settlement Contest for 2027, inviting students from around the world to design permanent human settlements in free space. The contest invites students up to 12th grade from anywhere in the world to enter individually or as teams of two to five and six to twelve.",
+   "url": "https://www.contestwatchers.com/nss-gerard-k-oneill-space-settlement-contest-2027/",
+   "cats": [
+    "annual",
+    "multiple-disciplines",
+    "open",
+    "students-only"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "15 February 2027",
+   "n_prizes": 3,
+   "ai_welcome": true,
+   "flags": [
+    "자격제한",
+    "AI금지",
+    "참가비"
+   ],
+   "reasons": [
+    "학생 전용(사이트 분류)",
+    "AI 금지: '…d and cited. Use of AI text for Literary Merit entries is now strictly prohibited, and disqualificati…'",
+    "참가비: '…st 2027 – Entry Fees   Entry fee: $15 per entry…'"
+   ],
+   "rv": 6,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.01,
+   "score": -274.4
   },
   {
    "id": "us1840666",
