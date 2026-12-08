@@ -25,7 +25,7 @@ DATA = ROOT / "data"
 KST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; contest-radar/1.0; +https://github.com/yeogreenji/autonomous-luca)"}
 DELAY = 1.2
-RULES_VERSION = 3
+RULES_VERSION = 4
 MAX_WEVITY_DETAIL = int(sys.argv[1]) if len(sys.argv) > 1 else 160
 
 # 위비티 공모전 분야 (gub=1)
@@ -77,7 +77,7 @@ AI_BAN = [
 ]
 AI_ALLOW = r"(AI|인공지능)[^\n.。]{0,20}(활용|사용|이용)[^\n.。]{0,15}(가능|허용|권장|환영|해야|하여|한\s*작품)|생성형\s*AI\s*(를|을)?\s*활용한|AI\s*(영상|창작|활용)\s*공모"
 FACE = r"(본인|응모자)[^\n.。]{0,10}(출연|얼굴|목소리|육성)|얼굴이\s*(나오|드러나)|직접\s*출연"
-FEE = r"(참가비|응모비|출품비|심사비)[^\n.。]{0,12}(\d[\d,]*\s*원|있음|납부)"
+FEE = r"(참가비|응모비|출품비|심사비)[^\n.。]{0,12}(\d[\d,]*\s*원|\$\s*\d|있음|납부|결제)"
 PRIZE_N = r"(\d{1,3})\s*(명|팀|편|작품|점)"
 
 
@@ -126,20 +126,49 @@ def prize_count(text: str) -> int:
     return min(total, 200)
 
 
-def judge_kr(target: str, body: str) -> dict:
+ELIG_HEAD = r"(참가|응모|지원|참여)\s*(자격|대상)"
+BODY_RESTRICT = [
+    (r"(대학|대학원)[^\n]{0,25}(재학생|휴학생|재학\s*중)", "대학(원) 재학생 대상"),
+    (r"(만\s*)?\d{1,2}\s*세\s*[~\-–]\s*(만\s*)?\d{1,2}\s*세", "나이 제한"),
+    (r"(청년|대학생|대학\(?원?\)?생|청소년|고등학생|재학생|학생)[^\n.]{0,12}(만\s|만$|에\s*한함|한정|대상으로\s*합니다)", "특정 대상 한정"),
+    (r"[가-힣]{2,5}\s*(지역|시|도|군)\s*(소재\s*)?(대학|거주|소재)", "지역 한정"),
+    (r"(거주하는|소속)\s*(대학생|대학원생)|^[^\n]{0,40}(대학생|대학원생)\s*[,및또는]", "대학(원)생 대상"),
+]
+
+
+def elig_part(body: str) -> str:
+    m = re.search(ELIG_HEAD, body)
+    return body[m.start():m.start() + 220] if m else body[:1200]
+
+
+def judge_kr(target: str, body: str, title: str = "") -> dict:
     flags, reasons = [], []
     whole = target + "\n" + body
     tgt = target.replace(" ", "")
-    if not re.search(OPEN_TARGET, target):
-        only = [label for pat, label in RESTRICT_TARGET if re.search(pat, target)]
-        body_only = re.search(r"(대학\(?원?\)?생|재학생|청소년|고등학생|청년)[^\n.]{0,12}(만|에\s*한함|한정|대상으로\s*합니다)|만\s*\d{2}세\s*~\s*\d{2}세|\d{2}~\d{2}세", body)
+    part = elig_part(body)
+    hit = None
+    for pat, label in BODY_RESTRICT:
+        for m in re.finditer(pat, part):
+            line = part[max(0, m.start() - 30):m.end() + 30]
+            if re.search(r"(재학\s*여부\s*무관|학력\s*무관|신분\s*무관|누구나|제한\s*없)", line):
+                continue
+            hit = (m, label)
+            break
+        if hit:
+            break
+    title_hit = re.search(r"대학\(?원?\)?생|대학생|고교생|중고생|청소년\s*(참여|대상)", title) and not re.search(r"일반|국민|누구나", title)
+    only = [label for pat, label in RESTRICT_TARGET if re.search(pat, target)]
+    if hit:
+        flags.append("자격제한")
+        reasons.append(f"{hit[1]}: '…{snippet(part, hit[0], 20)}…'")
+    elif title_hit:
+        flags.append("자격제한")
+        reasons.append(f"대회 이름에 대상 한정: '{title[:50]}'")
+    elif not re.search(OPEN_TARGET, target):
         if only and "기타" not in tgt:
             flags.append("자격제한")
             reasons.append(f"{only[0]}: 응모대상 '{target.strip()[:40]}'")
-        elif body_only:
-            flags.append("자격제한")
-            reasons.append(f"요강의 자격 문구: '…{snippet(body, body_only, 20)}…'")
-        elif re.search(r"(참가|응모|지원)\s*(자격|대상)[^\n]{0,30}(" + OPEN_TARGET + ")", body):
+        elif re.search(ELIG_HEAD + r"[^\n]{0,30}(" + OPEN_TARGET + ")", body):
             pass
         elif only or tgt in ("기타", ""):
             flags.append("자격확인")
@@ -216,7 +245,7 @@ def wevity_detail(item: dict) -> dict:
         "homepage": (re.search(r'<span class="tit">홈페이지</span>.*?href="([^"]+)"', s, flags=re.S) or [None, ""])[1],
         "body_len": len(body), "body": body[:3000],
     })
-    item.update(judge_kr(item["target"], body))
+    item.update(judge_kr(item["target"], body, item.get("title", "")))
     item["n_prizes"] = prize_count(body)
     if len(body) < 150:
         item.setdefault("flags", []).append("요강이미지")
@@ -315,9 +344,10 @@ def main() -> None:
     seen, kr = set(), []
     for cidx in (1, 3, 6, 9, 11, 20, 2, 8, 15, 17, 7):
         for it in wevity_list(cidx):
-            if it["id"] in seen:
+            key = re.sub(r"\W", "", it["title"])
+            if it["id"] in seen or key in seen:
                 continue
-            seen.add(it["id"])
+            seen.update({it["id"], key})
             kr.append(it)
     n_detail = 0
     for it in kr:
