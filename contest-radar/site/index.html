@@ -57,17 +57,17 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--sub);fon
 footer h2{font-size:15px;color:var(--ink);margin:0 0 6px}
 .spark{display:flex;align-items:flex-end;gap:3px;height:28px}
 .spark i{width:6px;background:var(--blue);border-radius:2px;opacity:.75}
-.theme{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:5px 10px;font:500 12px inherit;cursor:pointer}
-@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.card{padding:14px}.t{font-size:16px}}
+.upd{font-weight:500}.theme{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:5px 10px;font:500 12px inherit;cursor:pointer}
+@media (max-width:640px){.brand{flex-wrap:wrap}.upd{order:3;width:100%;font-size:12.5px}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:14px}.t{font-size:16px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand"><span class="dot"></span>공모전 레이더 <span id="upd"></span><button class="theme" id="theme" type="button">화면 밝기</button></div>
+  <div class="brand"><span class="dot"></span><span>공모전 레이더</span><span id="upd" class="upd"></span><button class="theme" id="theme" type="button">화면 밝기</button></div>
   <h1>오늘 모은 <span id="h-all">0</span>개 대회 중<br><mark>도전할 만한 <span id="h-pass">0</span>개</mark>만 골랐어요</h1>
   <p class="lede">매일 아침 국내외 공모전을 모아 자격 제한, AI 사용 금지 조항, 상 개수 대비 경쟁률을 자동으로 따집니다. 왜 걸렀는지 근거 문장도 함께 보여 줍니다.</p>
   <div class="stats">
-    <div class="stat good"><b id="s-pass">0</b><span>도전 추천</span></div>
+    <div class="stat good"><b id="s-pass">0</b><span>바로 도전 가능</span></div>
     <div class="stat bad"><b id="s-restr">0</b><span>자격 제한으로 제외</span></div>
     <div class="stat bad"><b id="s-ai">0</b><span>AI 금지 조항 발견</span></div>
     <div class="stat"><b id="s-time">0</b><span>사람이 읽으면 걸릴 시간</span></div>
@@ -119,11 +119,11 @@ function render(){
   $('#count').textContent=`${L.length}개 대회 · 추천 점수 순`;
   $('#list').innerHTML=L.slice(0,150).map(card).join('')||'<p class="count">조건에 맞는 대회가 없어요.</p>'}
 function init(){
-  const S=D.stats,pass=D.items.filter(x=>!isOut(x)).length;
+  const S=D.stats,SOFT=['자격확인','요강이미지'],pass=D.items.filter(x=>!isOut(x)&&!(x.flags||[]).some(f=>SOFT.includes(f))).length;
   $('#h-all').textContent=S.collected;$('#h-pass').textContent=pass;$('#s-pass').textContent=pass;
   $('#s-restr').textContent=S.restricted;$('#s-ai').textContent=S.ai_ban;
   const m=S.collected*PER_MIN;$('#s-time').textContent=m>=60?`${Math.floor(m/60)}시간 ${m%60}분`:`${m}분`;$('#per').textContent=PER_MIN;
-  $('#upd').textContent='· '+D.updated.replace('T',' ').slice(0,16)+' 갱신';
+  $('#upd').textContent=D.updated.replace('T',' ').slice(0,16)+' 갱신';
   const H=D.history||[],mx=Math.max(1,...H.map(h=>h.collected));$('#spark').innerHTML=H.map(h=>`<i title="${h.date} ${h.collected}건" style="height:${Math.max(3,h.collected/mx*28)}px"></i>`).join('');
   document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const f=b.dataset.f;if(f==='src'){st.src=b.dataset.v;document.querySelectorAll('[data-f=src]').forEach(c=>c.setAttribute('aria-pressed',c===b))}else{st[f]=!st[f];b.setAttribute('aria-pressed',st[f])}render()});
   $('#q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();render()};
