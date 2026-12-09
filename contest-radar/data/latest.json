@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-09T03:26+09:00",
+ "updated": "2026-12-09T10:12+09:00",
  "stats": {
   "collected": 373,
   "kr": 74,
   "global": 299,
   "sources": {
    "wevity": 74,
-   "devpost": 56,
+   "devpost": 57,
    "contestwatchers": 65,
-   "unstop": 178
+   "unstop": 177
   },
   "detail_fetched": 74,
-  "passed": 68,
-  "ai_ban": 10,
-  "restricted": 149,
-  "seconds": 519,
+  "passed": 70,
+  "ai_ban": 13,
+  "restricted": 155,
+  "seconds": 577,
   "cw_diag": {
    "free1": [
-    70755,
+    70833,
     12,
     ""
    ],
    "free2": [
-    64165,
+    64243,
     9,
     ""
    ],
@@ -32,32 +32,32 @@
     "HTTP Error 404: Not Found"
    ],
    "open1": [
-    71161,
+    71242,
     12,
     ""
    ],
    "open2": [
-    70758,
+    70836,
     12,
     ""
    ],
    "open3": [
-    70771,
+    70849,
     12,
     ""
    ],
    "open4": [
-    70554,
+    70632,
     12,
     ""
    ],
    "open5": [
-    70428,
+    70506,
     12,
     ""
    ],
    "open6": [
-    67339,
+    67417,
     11,
     ""
    ],
@@ -75,7 +75,7 @@
    "title": "2026 KRIHS 인터랙티브 리포트 데이터 스토리 챌린지",
    "organ": "국토연구원",
    "dday": "D-3",
-   "views": 1184,
+   "views": 1268,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=112708",
    "target": "제한없음",
@@ -90,7 +90,7 @@
    "ai_welcome": false,
    "n_prizes": 51,
    "prize_won": 500000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 1.0,
@@ -102,7 +102,7 @@
    "title": "2026 지역 중소기업 숏폼 영상 공모전",
    "organ": "중소벤처기업부",
    "dday": "D-16",
-   "views": 1534,
+   "views": 1615,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112742",
    "target": "제한없음",
@@ -117,11 +117,11 @@
    "ai_welcome": false,
    "n_prizes": 24,
    "prize_won": 7000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
-   "chance": 0.6,
-   "score": 61.0
+   "chance": 0.594,
+   "score": 60.7
   },
   {
    "id": "wv112589",
@@ -129,7 +129,7 @@
    "title": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI",
    "organ": "뉴테이크",
    "dday": "D-28",
-   "views": 63070,
+   "views": 64107,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=112589",
    "target": "일반인, 대학생, 청소년, 기타",
@@ -144,9 +144,9 @@
    "ai_welcome": true,
    "n_prizes": 6,
    "prize_won": 10000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 1577,
+   "est_entries": 1603,
    "chance": 0.004,
    "score": 40.2
   },
@@ -156,7 +156,7 @@
    "title": "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전",
    "organ": "(주)아캐인",
    "dday": "D-5",
-   "views": 139809,
+   "views": 140983,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112343",
    "target": "제한없음",
@@ -171,9 +171,9 @@
    "ai_welcome": true,
    "n_prizes": 6,
    "prize_won": 5000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 3495,
+   "est_entries": 3525,
    "chance": 0.002,
    "score": 40.1
   },
@@ -186,7 +186,7 @@
    "period": "Dec 07, 2026 - Jan 06, 2027",
    "prize_usd": 35000,
    "n_prizes": 3,
-   "registrations": 16,
+   "registrations": 20,
    "themes": [
     "Blockchain",
     "Cybersecurity",
@@ -212,7 +212,7 @@
    "title": "2027년 SBS문화재단 극본공모전",
    "organ": "SBS문화재단",
    "dday": "D-41",
-   "views": 453,
+   "views": 515,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=112716",
    "target": "제한없음, 기타",
@@ -227,7 +227,7 @@
    "ai_welcome": false,
    "n_prizes": 4,
    "prize_won": 100000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.1,
@@ -239,7 +239,7 @@
    "title": "세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
    "organ": "세종사이버대학교",
    "dday": "D-12",
-   "views": 9531,
+   "views": 9638,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112285",
    "target": "제한없음",
@@ -254,11 +254,11 @@
    "ai_welcome": true,
    "n_prizes": 23,
    "prize_won": 2000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 238,
-   "chance": 0.097,
-   "score": 30.8
+   "est_entries": 241,
+   "chance": 0.095,
+   "score": 30.7
   },
   {
    "id": "wv109564",
@@ -266,7 +266,7 @@
    "title": "2027 청주국제공예공모전",
    "organ": "청주공예비엔날레조직위원회",
    "dday": "D-148",
-   "views": 3823,
+   "views": 3845,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=109564",
    "target": "일반인, 기타",
@@ -281,11 +281,11 @@
    "ai_welcome": false,
    "n_prizes": 9,
    "prize_won": 60000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 96,
    "chance": 0.094,
-   "score": 30.7
+   "score": 30.6
   },
   {
    "id": "wv112541",
@@ -293,7 +293,7 @@
    "title": "2026 건전한 낚시문화 콘텐츠 공모전",
    "organ": "해양수산부",
    "dday": "D-6",
-   "views": 2296,
+   "views": 2326,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112541",
    "target": "제한없음",
@@ -308,10 +308,10 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 5000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 57,
-   "chance": 0.087,
+   "est_entries": 58,
+   "chance": 0.086,
    "score": 30.2
   },
   {
@@ -323,7 +323,7 @@
    "period": "Nov 18, 2026 - Feb 01, 2027",
    "prize_usd": 51000,
    "n_prizes": 19,
-   "registrations": 829,
+   "registrations": 843,
    "themes": [
     "AR/VR",
     "Machine Learning/AI",
@@ -339,9 +339,9 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 83,
-   "chance": 0.229,
-   "score": 28.8
+   "est_entries": 84,
+   "chance": 0.225,
+   "score": 28.5
   },
   {
    "id": "dp31642",
@@ -352,7 +352,7 @@
    "period": "Nov 02 - Dec 11, 2026",
    "prize_usd": 64000,
    "n_prizes": 16,
-   "registrations": 765,
+   "registrations": 767,
    "themes": [
     "Machine Learning/AI",
     "Productivity",
@@ -368,7 +368,7 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 76,
+   "est_entries": 77,
    "chance": 0.209,
    "score": 27.5
   },
@@ -378,7 +378,7 @@
    "title": "[울산항만공사] 울산항 해상 벙커링 솔루션 아이디어 공모전",
    "organ": "울산항만공사",
    "dday": "D-3",
-   "views": 3312,
+   "views": 3397,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112567",
    "target": "제한없음",
@@ -393,11 +393,11 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 5000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 83,
-   "chance": 0.036,
-   "score": 27.2
+   "est_entries": 85,
+   "chance": 0.035,
+   "score": 27.1
   },
   {
    "id": "wv111492",
@@ -405,7 +405,7 @@
    "title": "2027 제3회 소원문학상",
    "organ": "(주)소원나무",
    "dday": "D-54",
-   "views": 6624,
+   "views": 6652,
    "cat": "문학/글/시나리오",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=9&gbn=view&ix=111492",
    "target": "제한없음",
@@ -420,11 +420,36 @@
    "ai_welcome": false,
    "n_prizes": 4,
    "prize_won": 10000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 166,
    "chance": 0.024,
    "score": 26.4
+  },
+  {
+   "id": "cw50760",
+   "title": "LensCulture Art Photography Awards 2027",
+   "summary": "The LensCulture Art Photography Awards 2027 is open for entries. Organized by LensCulture, the award invites photographers and artists from around the world to show new possibilities for photography as art. There are no strict rules for this competition, which welcomes every creative approach – from conceptual projects and experimental processes to camera-less work and entirely new forms. Entrants may submit a series or five or more single images; fine art, experimental, fiction, portraits, landscapes, staged/constructed, mixed media, alternative processes and conceptual work are all accepted.",
+   "url": "https://www.contestwatchers.com/lensculture-art-photography-awards-2027/",
+   "cats": [
+    "annual",
+    "multimedia",
+    "open",
+    "photography",
+    "visual-arts"
+   ],
+   "dday": "7+ days remaining",
+   "cat": "해외 공모전",
+   "period": "16 December 2026",
+   "n_prizes": 6,
+   "ai_welcome": true,
+   "flags": [],
+   "reasons": [],
+   "rv": 7,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.02,
+   "score": 26.2
   },
   {
    "id": "wv110750",
@@ -432,7 +457,7 @@
    "title": "상주시 대표축제 대국민 아이디어 공모전",
    "organ": "상주시",
    "dday": "D-38",
-   "views": 7004,
+   "views": 7064,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=110750",
    "target": "일반인, 대학생, 기타",
@@ -447,9 +472,9 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 30000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 175,
+   "est_entries": 177,
    "chance": 0.017,
    "score": 26.0
   },
@@ -459,7 +484,7 @@
    "title": "제17회 천강문학상 작품 공모",
    "organ": "의령군",
    "dday": "D-54",
-   "views": 4789,
+   "views": 4814,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=111333",
    "target": "제한없음",
@@ -474,7 +499,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 10000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 120,
    "chance": 0.008,
@@ -486,7 +511,7 @@
    "title": "제23회 세계문학상",
    "organ": "세계일보",
    "dday": "D-2",
-   "views": 4573,
+   "views": 4595,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=112061",
    "target": "제한없음",
@@ -501,9 +526,9 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 50000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 114,
+   "est_entries": 115,
    "chance": 0.009,
    "score": 25.5
   },
@@ -513,7 +538,7 @@
    "title": "7th Da-Ho Award Asian International Short Film Competition(단편영화 공모전)",
    "organ": "Da-Ho Construction Co., Ltd.",
    "dday": "D-38",
-   "views": 590204,
+   "views": 591174,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=110179",
    "target": "제한없음, 일반인, 대학생",
@@ -528,9 +553,9 @@
    "ai_welcome": false,
    "n_prizes": 4,
    "prize_won": 30000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 14755,
+   "est_entries": 14779,
    "chance": 0.0,
    "score": 25.0
   },
@@ -540,7 +565,7 @@
    "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
    "organ": "착한전국꽃배달",
    "dday": "D-33",
-   "views": 538,
+   "views": 632,
    "cat": "광고/마케팅",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=2&gbn=view&ix=112755",
    "target": "제한없음",
@@ -555,7 +580,7 @@
    "ai_welcome": true,
    "n_prizes": 5,
    "prize_won": 500000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.125,
@@ -567,7 +592,7 @@
    "title": "2026 한전KPS 환경사랑 실천 공모전",
    "organ": "한전KPS",
    "dday": "D-1",
-   "views": 1713,
+   "views": 1804,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112706",
    "target": "제한없음",
@@ -582,11 +607,11 @@
    "ai_welcome": true,
    "n_prizes": 3,
    "prize_won": 300000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 43,
-   "chance": 0.07,
-   "score": 20.7
+   "est_entries": 45,
+   "chance": 0.067,
+   "score": 20.5
   },
   {
    "id": "wv112682",
@@ -594,7 +619,7 @@
    "title": "한국벤처투자 스타트업에 날개를 대국민 AI 영상 공모전",
    "organ": "한국벤처투자",
    "dday": "D-21",
-   "views": 22942,
+   "views": 23980,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112682",
    "target": "제한없음",
@@ -609,9 +634,9 @@
    "ai_welcome": true,
    "n_prizes": 4,
    "prize_won": 1000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 574,
+   "est_entries": 600,
    "chance": 0.007,
    "score": 20.4
   },
@@ -621,7 +646,7 @@
    "title": "WCF 부산관광 콘텐츠 공모전",
    "organ": "부산광역시",
    "dday": "D-54",
-   "views": 1884,
+   "views": 1927,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112597",
    "target": "제한없음, 기타",
@@ -636,11 +661,11 @@
    "ai_welcome": false,
    "n_prizes": 8,
    "prize_won": 2000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 47,
-   "chance": 0.17,
-   "score": 20.2
+   "est_entries": 48,
+   "chance": 0.166,
+   "score": 20.0
   },
   {
    "id": "wv112600",
@@ -648,7 +673,7 @@
    "title": "닭도리탕은 도리당 연말 콘텐츠 공모전",
    "organ": "주식회사 도리당",
    "dday": "D-23",
-   "views": 2372,
+   "views": 2426,
    "cat": "광고/마케팅",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=2&gbn=view&ix=112600",
    "target": "제한없음",
@@ -663,11 +688,11 @@
    "ai_welcome": false,
    "n_prizes": 9,
    "prize_won": 2000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 59,
-   "chance": 0.152,
-   "score": 19.1
+   "est_entries": 61,
+   "chance": 0.148,
+   "score": 18.9
   },
   {
    "id": "wv112439",
@@ -675,7 +700,7 @@
    "title": "밀양아리랑대축제 AI 포스터 공모전",
    "organ": "밀양시",
    "dday": "D-3",
-   "views": 4841,
+   "views": 4895,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112439",
    "target": "제한없음",
@@ -690,10 +715,10 @@
    "ai_welcome": true,
    "n_prizes": 2,
    "prize_won": 500000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 121,
-   "chance": 0.017,
+   "est_entries": 122,
+   "chance": 0.016,
    "score": 18.5
   },
   {
@@ -702,7 +727,7 @@
    "title": "2026 국가시범도시 AI 아이디어 · 기술 공모전",
    "organ": "국토교통부",
    "dday": "D-6",
-   "views": 5233,
+   "views": 5296,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112299",
    "target": "제한없음",
@@ -717,11 +742,11 @@
    "ai_welcome": false,
    "n_prizes": 6,
    "prize_won": 3000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 131,
-   "chance": 0.046,
-   "score": 17.8
+   "est_entries": 132,
+   "chance": 0.045,
+   "score": 17.7
   },
   {
    "id": "dp31083",
@@ -732,7 +757,7 @@
    "period": "Nov 02 - Dec 15, 2026",
    "prize_usd": 50000,
    "n_prizes": 14,
-   "registrations": 4196,
+   "registrations": 4222,
    "themes": [
     "IoT",
     "Machine Learning/AI",
@@ -748,7 +773,7 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 420,
+   "est_entries": 422,
    "chance": 0.033,
    "score": 17.0
   },
@@ -761,7 +786,7 @@
    "period": "Nov 17, 2026 - Jan 12, 2027",
    "prize_usd": 25000,
    "n_prizes": 7,
-   "registrations": 2593,
+   "registrations": 2620,
    "themes": [
     "Databases",
     "Gaming",
@@ -777,7 +802,7 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 259,
+   "est_entries": 262,
    "chance": 0.027,
    "score": 16.6
   },
@@ -790,7 +815,7 @@
    "period": "Dec 01, 2026 - Jan 25, 2027",
    "prize_usd": 30000,
    "n_prizes": 5,
-   "registrations": 2438,
+   "registrations": 2515,
    "themes": [
     "Machine Learning/AI",
     "Communication",
@@ -806,8 +831,8 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 244,
-   "chance": 0.021,
+   "est_entries": 252,
+   "chance": 0.02,
    "score": 16.2
   },
   {
@@ -815,11 +840,11 @@
    "title": "UGREEN Hackathon 2026 on AI NAS",
    "organ": "UGREEN",
    "url": "https://ugreenhackathon.devpost.com/",
-   "dday": "8 days left",
+   "dday": "7 days left",
    "period": "Oct 22 - Dec 16, 2026",
    "prize_usd": 46000,
    "n_prizes": 4,
-   "registrations": 2798,
+   "registrations": 2804,
    "themes": [
     "Lifehacks",
     "Machine Learning/AI",
@@ -848,7 +873,7 @@
    "period": "Oct 27 - Dec 22, 2026",
    "prize_usd": 120000,
    "n_prizes": 7,
-   "registrations": 8709,
+   "registrations": 8764,
    "themes": [
     "Machine Learning/AI",
     "Enterprise",
@@ -864,7 +889,7 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 871,
+   "est_entries": 876,
    "chance": 0.008,
    "score": 15.5
   },
@@ -877,7 +902,7 @@
    "period": "Dec 06 - 20, 2026",
    "prize_usd": 2930,
    "n_prizes": 4,
-   "registrations": 113,
+   "registrations": 117,
    "themes": [
     "Beginner Friendly",
     "Machine Learning/AI"
@@ -892,9 +917,9 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 11,
-   "chance": 0.354,
-   "score": 14.9
+   "est_entries": 12,
+   "chance": 0.342,
+   "score": 14.2
   },
   {
    "id": "wv112038",
@@ -902,7 +927,7 @@
    "title": "전국 알밤 베이커리·떡 경연대회",
    "organ": "공주시",
    "dday": "D-10",
-   "views": 3149,
+   "views": 3183,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112038",
    "target": "제한없음",
@@ -917,10 +942,10 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 2000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 79,
-   "chance": 0.064,
+   "est_entries": 80,
+   "chance": 0.063,
    "score": 13.8
   },
   {
@@ -929,7 +954,7 @@
    "title": "2027 농촌창업 경진대회",
    "organ": "농림축산식품부",
    "dday": "D-2",
-   "views": 2674,
+   "views": 2716,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112472",
    "target": "기타",
@@ -948,36 +973,11 @@
    "ai_welcome": false,
    "n_prizes": 15,
    "prize_won": 25000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 67,
-   "chance": 0.224,
-   "score": 13.5
-  },
-  {
-   "id": "cw50463",
-   "title": "The ADC 106th Annual Awards",
-   "summary": "The One Club for Creativity has announced the ADC 106th Annual Awards. The 106th edition of the world’s longest continuously running awards program for craft and innovation is open for entries. The competition invites industry professionals, including freelancers, from around the world. It seeks work in design, advertising, film and video, product design, gaming, artificial intelligence, photography, illustration, experiential and publication design.",
-   "url": "https://www.contestwatchers.com/the-adc-106th-annual-awards/",
-   "cats": [
-    "annual",
-    "multimedia",
-    "multiple-disciplines",
-    "open",
-    "visual-arts"
-   ],
-   "dday": "3+ months remaining",
-   "cat": "해외 공모전",
-   "period": "5 March 2027",
-   "n_prizes": 17,
-   "ai_welcome": false,
-   "flags": [],
-   "reasons": [],
-   "rv": 6,
-   "source": "ContestWatchers",
-   "est_entries": 300,
-   "chance": 0.057,
-   "score": 13.4
+   "est_entries": 68,
+   "chance": 0.221,
+   "score": 13.3
   },
   {
    "id": "wv112232",
@@ -985,7 +985,7 @@
    "title": "2026 충청남도 자치경찰위원회 교통안전 콘텐츠 공모전",
    "organ": "충청남도",
    "dday": "D-3",
-   "views": 2957,
+   "views": 2979,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112232",
    "target": "제한없음",
@@ -1000,10 +1000,10 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 2000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 74,
-   "chance": 0.041,
+   "chance": 0.04,
    "score": 12.4
   },
   {
@@ -1015,14 +1015,14 @@
     "architecture",
     "open"
    ],
-   "dday": "1+ week remaining",
+   "dday": "7+ days remaining",
    "cat": "해외 공모전",
    "period": "16 December 2026",
    "n_prizes": 11,
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.037,
@@ -1034,7 +1034,7 @@
    "title": "2026 음성군 블로그 공모전",
    "organ": "음성군",
    "dday": "D-3",
-   "views": 2463,
+   "views": 2488,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112436",
    "target": "제한없음",
@@ -1049,10 +1049,10 @@
    "ai_welcome": false,
    "n_prizes": 7,
    "prize_won": 1000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 62,
-   "chance": 0.114,
+   "chance": 0.113,
    "score": 11.8
   },
   {
@@ -1076,11 +1076,35 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.03,
    "score": 11.8
+  },
+  {
+   "id": "cw50290",
+   "title": "C-IDEA Design Award 2027",
+   "summary": "The call for entries to the C-IDEA Design Award 2027 has opened to designers from all parts of the world. Organized by the International Design Educator Group (C-IDEA), the award is the world’s annual juried design competition, recognizing and promoting visionary talents across a wide array of fields ranging from communication design, industrial design, architecture, interior design, fashion design, and new media.",
+   "url": "https://www.contestwatchers.com/c-idea-design-award-2027/",
+   "cats": [
+    "annual",
+    "multimedia",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "31 January 2027",
+   "n_prizes": 7,
+   "ai_welcome": false,
+   "flags": [],
+   "reasons": [],
+   "rv": 7,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.023,
+   "score": 11.4
   },
   {
    "id": "cw50672",
@@ -1100,7 +1124,7 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.017,
@@ -1124,7 +1148,7 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.017,
@@ -1147,35 +1171,11 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.013,
    "score": 10.8
-  },
-  {
-   "id": "cw49762",
-   "title": "Protective Shelter at Tell es-Sultan/Ancient Jericho – Design Competition",
-   "summary": "UNESCO, in cooperation with the Palestinian Ministry of Tourism and Antiquities (MoTA) and with the financial support of Italy through the Italian Agency for Development Cooperation (AICS), has opened an international, single-stage architectural design competition to select a winning design for the Construction of a Protective Shelter over Trench I at the Ancient Jericho/Tell es-Sultan Archaeological Site in the State of Palestine. Тhe competition is an international open call conducted in open procedure and endorsed by the International Union of Architects (UIA), inviting submissions from architects and engineers worldwide.",
-   "url": "https://www.contestwatchers.com/protective-shelter-at-tell-es-sultan-ancient-jericho-design-competition/",
-   "cats": [
-    "architecture",
-    "free",
-    "multiple-disciplines",
-    "open"
-   ],
-   "dday": "6+ days remaining",
-   "cat": "해외 공모전",
-   "period": "15 December 2026",
-   "n_prizes": 3,
-   "ai_welcome": false,
-   "flags": [],
-   "reasons": [],
-   "rv": 6,
-   "source": "ContestWatchers",
-   "est_entries": 300,
-   "chance": 0.01,
-   "score": 10.6
   },
   {
    "id": "cw49666",
@@ -1197,7 +1197,7 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
@@ -1222,7 +1222,7 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.007,
@@ -1234,7 +1234,7 @@
    "title": "2026 사회연대경제 AI뮤직비디오(영상) 공모전",
    "organ": "경상북도",
    "dday": "D-5",
-   "views": 18646,
+   "views": 19705,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112732",
    "target": "제한없음",
@@ -1249,11 +1249,11 @@
    "ai_welcome": false,
    "n_prizes": 22,
    "prize_won": 1500000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 466,
-   "chance": 0.047,
-   "score": 10.3
+   "est_entries": 493,
+   "chance": 0.045,
+   "score": 10.2
   },
   {
    "id": "cw50701",
@@ -1273,7 +1273,7 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -1301,7 +1301,7 @@
    "ai_welcome": false,
    "flags": [],
    "reasons": [],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -1316,7 +1316,7 @@
    "period": "Dec 01 - 31, 2026",
    "prize_usd": 15000,
    "n_prizes": 1,
-   "registrations": 650,
+   "registrations": 659,
    "themes": [
     "Machine Learning/AI",
     "Open Ended",
@@ -1332,9 +1332,38 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 65,
+   "est_entries": 66,
    "chance": 0.015,
    "score": 9.7
+  },
+  {
+   "id": "dp32228",
+   "title": "ConstructEd 2026",
+   "organ": "LeapOn",
+   "url": "https://constructed-2026.devpost.com/",
+   "dday": "20 days left",
+   "period": "Dec 08 - 29, 2026",
+   "prize_usd": 500,
+   "n_prizes": 3,
+   "registrations": 1,
+   "themes": [
+    "Education",
+    "Machine Learning/AI",
+    "Open Ended"
+   ],
+   "cat": "해외 해커톤",
+   "rules_len": 0,
+   "flags": [
+    "자격확인"
+   ],
+   "reasons": [
+    "규정 페이지가 자동 읽기를 허용하지 않아 참가 가능 국가를 직접 확인해야 함 (HTTP Error 403: Forbidden)"
+   ],
+   "ai_welcome": true,
+   "source": "Devpost",
+   "est_entries": 10,
+   "chance": 0.3,
+   "score": 8.6
   },
   {
    "id": "wv112718",
@@ -1342,7 +1371,7 @@
    "title": "우리 동네 무명(無名) 공간 명칭 아이디어 공모",
    "organ": "가평군",
    "dday": "D-6",
-   "views": 734,
+   "views": 852,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112718",
    "target": "제한없음",
@@ -1357,11 +1386,38 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 200000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.125,
    "score": 8.5
+  },
+  {
+   "id": "wv112551",
+   "ix": "112551",
+   "title": "2026 미디어아트(빛의읍성ㆍ빛의분수대) 영상공모전",
+   "organ": "전남광주통합특별시 동구",
+   "dday": "D-10",
+   "views": 2598,
+   "cat": "웹/모바일/IT",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112551",
+   "target": "제한없음",
+   "field": "영상/UCC/사진",
+   "period": "2026-11-26 ~ 2026-12-18",
+   "total_prize": "1천만원이하",
+   "first_prize": "100만원",
+   "homepage": "https://www.donggu.kr",
+   "body_len": 602,
+   "flags": [],
+   "reasons": [],
+   "ai_welcome": false,
+   "n_prizes": 2,
+   "prize_won": 1000000,
+   "rv": 7,
+   "source": "위비티",
+   "est_entries": 65,
+   "chance": 0.031,
+   "score": 6.8
   },
   {
    "id": "wv112736",
@@ -1369,7 +1425,7 @@
    "title": "ZENprep Global AI Marketing Challenge",
    "organ": "Zentryx",
    "dday": "D-25",
-   "views": 2101,
+   "views": 2215,
    "cat": "광고/마케팅",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=2&gbn=view&ix=112736",
    "target": "대학생, 청소년, 기타",
@@ -1388,38 +1444,11 @@
    "ai_welcome": false,
    "n_prizes": 24,
    "prize_won": 1000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 53,
-   "chance": 0.457,
-   "score": 7.4
-  },
-  {
-   "id": "wv112551",
-   "ix": "112551",
-   "title": "2026 미디어아트(빛의읍성ㆍ빛의분수대) 영상공모전",
-   "organ": "전남광주통합특별시 동구",
-   "dday": "D-10",
-   "views": 2556,
-   "cat": "웹/모바일/IT",
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112551",
-   "target": "제한없음",
-   "field": "영상/UCC/사진",
-   "period": "2026-11-26 ~ 2026-12-18",
-   "total_prize": "1천만원이하",
-   "first_prize": "100만원",
-   "homepage": "https://www.donggu.kr",
-   "body_len": 602,
-   "flags": [],
-   "reasons": [],
-   "ai_welcome": false,
-   "n_prizes": 2,
-   "prize_won": 1000000,
-   "rv": 6,
-   "source": "위비티",
-   "est_entries": 64,
-   "chance": 0.031,
-   "score": 6.9
+   "est_entries": 55,
+   "chance": 0.433,
+   "score": 6.0
   },
   {
    "id": "wv112707",
@@ -1427,7 +1456,7 @@
    "title": "㈜이오북스 로고 디자인 공모전",
    "organ": "㈜이오북스",
    "dday": "D-10",
-   "views": 2003,
+   "views": 2087,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112707",
    "target": "제한없음",
@@ -1442,40 +1471,11 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 500000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 50,
-   "chance": 0.06,
-   "score": 6.1
-  },
-  {
-   "id": "dp32230",
-   "title": "HackTheFashion Global'26",
-   "organ": "AI SKILLS LAB KIET",
-   "url": "https://hackthefashion-global-26.devpost.com/",
-   "dday": "23 days left",
-   "period": "Dec 08 - 31, 2026",
-   "prize_usd": 5000,
-   "n_prizes": 3,
-   "registrations": 185,
-   "themes": [
-    "AR/VR",
-    "Beginner Friendly",
-    "Machine Learning/AI"
-   ],
-   "cat": "해외 해커톤",
-   "rules_len": 0,
-   "flags": [
-    "자격확인"
-   ],
-   "reasons": [
-    "규정 페이지가 자동 읽기를 허용하지 않아 참가 가능 국가를 직접 확인해야 함 (HTTP Error 403: Forbidden)"
-   ],
-   "ai_welcome": true,
-   "source": "Devpost",
-   "est_entries": 18,
-   "chance": 0.162,
-   "score": 6.0
+   "est_entries": 52,
+   "chance": 0.057,
+   "score": 5.9
   },
   {
    "id": "us1844916",
@@ -1499,39 +1499,12 @@
    "score": 5.8
   },
   {
-   "id": "wv112490",
-   "ix": "112490",
-   "title": "1004섬 분재정원 새 이름 공모전",
-   "organ": "신안군",
-   "dday": "D-15",
-   "views": 4293,
-   "cat": "웹/모바일/IT",
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112490",
-   "target": "제한없음",
-   "field": "네이밍/슬로건",
-   "period": "2026-11-24 ~ 2026-12-23",
-   "total_prize": "1천만원이하",
-   "first_prize": "100만원",
-   "homepage": "https://www.shinan.go.kr/home/www/openinfo/participation_07/participation_07_04/show/40385",
-   "body_len": 489,
-   "flags": [],
-   "reasons": [],
-   "ai_welcome": false,
-   "n_prizes": 1,
-   "prize_won": 1000000,
-   "rv": 6,
-   "source": "위비티",
-   "est_entries": 107,
-   "chance": 0.009,
-   "score": 5.6
-  },
-  {
    "id": "wv112237",
    "ix": "112237",
    "title": "GoodNovel 제2회 대형 웹소설 공모전",
    "organ": "GoodNovel",
    "dday": "D-144",
-   "views": 3730,
+   "views": 3754,
    "cat": "문학/글/시나리오",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=9&gbn=view&ix=112237",
    "target": "제한없음, 기타",
@@ -1550,11 +1523,67 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 50000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 93,
+   "est_entries": 94,
    "chance": 0.011,
    "score": 5.6
+  },
+  {
+   "id": "dp32230",
+   "title": "HackTheFashion Global'26",
+   "organ": "AI SKILLS LAB KIET",
+   "url": "https://hackthefashion-global-26.devpost.com/",
+   "dday": "23 days left",
+   "period": "Dec 08 - 31, 2026",
+   "prize_usd": 5000,
+   "n_prizes": 3,
+   "registrations": 192,
+   "themes": [
+    "AR/VR",
+    "Beginner Friendly",
+    "Machine Learning/AI"
+   ],
+   "cat": "해외 해커톤",
+   "rules_len": 0,
+   "flags": [
+    "자격확인"
+   ],
+   "reasons": [
+    "규정 페이지가 자동 읽기를 허용하지 않아 참가 가능 국가를 직접 확인해야 함 (HTTP Error 403: Forbidden)"
+   ],
+   "ai_welcome": true,
+   "source": "Devpost",
+   "est_entries": 19,
+   "chance": 0.156,
+   "score": 5.6
+  },
+  {
+   "id": "wv112490",
+   "ix": "112490",
+   "title": "1004섬 분재정원 새 이름 공모전",
+   "organ": "신안군",
+   "dday": "D-15",
+   "views": 4370,
+   "cat": "웹/모바일/IT",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112490",
+   "target": "제한없음",
+   "field": "네이밍/슬로건",
+   "period": "2026-11-24 ~ 2026-12-23",
+   "total_prize": "1천만원이하",
+   "first_prize": "100만원",
+   "homepage": "https://www.shinan.go.kr/home/www/openinfo/participation_07/participation_07_04/show/40385",
+   "body_len": 489,
+   "flags": [],
+   "reasons": [],
+   "ai_welcome": false,
+   "n_prizes": 1,
+   "prize_won": 1000000,
+   "rv": 7,
+   "source": "위비티",
+   "est_entries": 109,
+   "chance": 0.009,
+   "score": 5.5
   },
   {
    "id": "wv112219",
@@ -1562,7 +1591,7 @@
    "title": "2027 서울국제정원박람회 작가정원 국제공모",
    "organ": "서울특별시",
    "dday": "D-1",
-   "views": 2553,
+   "views": 2579,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112219",
    "target": "기타",
@@ -1581,11 +1610,32 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 50000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 64,
    "chance": 0.078,
    "score": 4.7
+  },
+  {
+   "id": "us1850647",
+   "title": "Bypass CTF",
+   "organ": "Army Institute of Technology (AIT), Pune",
+   "url": "https://unstop.com/hackathons/bypass-ctf-army-institute-of-technology-ait-pune-1850647",
+   "period": "2026-12-25",
+   "cat": "해외 공모전",
+   "registrations": 6,
+   "n_prizes": 3,
+   "prize_inr": 90000,
+   "flags": [
+    "자격확인"
+   ],
+   "reasons": [
+    "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.3,
+   "score": 4.2
   },
   {
    "id": "us1829531",
@@ -1594,7 +1644,7 @@
    "url": "https://unstop.com/hackathons/kalpa-2026-deep-tech-hackathon-kairos-creative-1829531",
    "period": "2027-01-24",
    "cat": "해외 공모전",
-   "registrations": 483,
+   "registrations": 496,
    "n_prizes": 7,
    "prize_inr": 450000,
    "flags": [
@@ -1604,9 +1654,9 @@
     "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
    ],
    "source": "Unstop",
-   "est_entries": 145,
-   "chance": 0.048,
-   "score": 2.9
+   "est_entries": 149,
+   "chance": 0.047,
+   "score": 2.8
   },
   {
    "id": "dp32026",
@@ -1617,7 +1667,7 @@
    "period": "Nov 11, 2026 - Jan 11, 2027",
    "prize_usd": 10000,
    "n_prizes": 1,
-   "registrations": 4633,
+   "registrations": 4668,
    "themes": [
     "Machine Learning/AI",
     "Web",
@@ -1633,7 +1683,7 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 463,
+   "est_entries": 467,
    "chance": 0.002,
    "score": 2.6
   },
@@ -1643,7 +1693,7 @@
    "title": "AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전",
    "organ": "국토안전관리원",
    "dday": "D-2",
-   "views": 6134,
+   "views": 6247,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112568",
    "target": "제한없음",
@@ -1658,10 +1708,10 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 200000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 153,
-   "chance": 0.007,
+   "est_entries": 156,
+   "chance": 0.006,
    "score": 1.4
   },
   {
@@ -1670,7 +1720,7 @@
    "title": "G20 인천 유치 응원 영상 공모전",
    "organ": "인천광역시",
    "dday": "D-38",
-   "views": 2010,
+   "views": 2061,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112599",
    "target": "제한없음",
@@ -1685,10 +1735,10 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 50,
-   "chance": 0.02,
+   "est_entries": 52,
+   "chance": 0.019,
    "score": 1.2
   },
   {
@@ -1700,7 +1750,7 @@
    "period": "Oct 20 - Dec 21, 2026",
    "prize_usd": 7800,
    "n_prizes": 5,
-   "registrations": 2026,
+   "registrations": 2033,
    "themes": [
     "Beginner Friendly",
     "Machine Learning/AI",
@@ -1727,7 +1777,7 @@
    "url": "https://unstop.com/hackathons/beyond-limits-2027-beunwrapd-1844080",
    "period": "2027-04-24",
    "cat": "해외 공모전",
-   "registrations": 498,
+   "registrations": 513,
    "n_prizes": 3,
    "prize_inr": 450000,
    "flags": [
@@ -1737,8 +1787,8 @@
     "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
    ],
    "source": "Unstop",
-   "est_entries": 149,
-   "chance": 0.02,
+   "est_entries": 154,
+   "chance": 0.019,
    "score": 1.2
   },
   {
@@ -1747,7 +1797,7 @@
    "title": "2026 경찰청 인권주간 대국민 인권 슬로건 공모전",
    "organ": "경찰청",
    "dday": "D-3",
-   "views": 2258,
+   "views": 2338,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112653",
    "target": "제한없음",
@@ -1762,11 +1812,11 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 56,
-   "chance": 0.018,
-   "score": 1.1
+   "est_entries": 58,
+   "chance": 0.017,
+   "score": 1.0
   },
   {
    "id": "wv112601",
@@ -1774,7 +1824,7 @@
    "title": "2026년 생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
    "organ": "사립학교교직원연금공단",
    "dday": "D-1",
-   "views": 3156,
+   "views": 3232,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112601",
    "target": "기타",
@@ -1793,11 +1843,11 @@
    "ai_welcome": true,
    "n_prizes": 8,
    "prize_won": 1000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 79,
-   "chance": 0.101,
-   "score": 1.1
+   "est_entries": 81,
+   "chance": 0.099,
+   "score": 0.9
   },
   {
    "id": "wv112768",
@@ -1805,7 +1855,7 @@
    "title": "가지고 있던 원고, 복붙했더니 내 책이 나왔다!",
    "organ": "모두출판",
    "dday": "D-27",
-   "views": 3200,
+   "views": 3690,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112768",
    "target": "일반인, 대학생, 기타",
@@ -1820,11 +1870,11 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 80,
-   "chance": 0.013,
-   "score": 0.8
+   "est_entries": 92,
+   "chance": 0.011,
+   "score": 0.7
   },
   {
    "id": "wv109446",
@@ -1832,7 +1882,7 @@
    "title": "2026 도외 유튜버 대상 제주 장기체류 콘텐츠 제작 지원",
    "organ": "제주특별자치도관광협회",
    "dday": "D-23",
-   "views": 3480,
+   "views": 3498,
    "cat": "게임/소프트웨어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=7&gbn=view&ix=109446",
    "target": "기타",
@@ -1851,7 +1901,7 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 10000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 87,
    "chance": 0.011,
@@ -1862,11 +1912,11 @@
    "title": "Reddit’s Game of the Day Hackathon",
    "organ": "reddit",
    "url": "https://redditgameofday2026.devpost.com/",
-   "dday": "about 8 hours left",
+   "dday": "about 1 hour left",
    "period": "Nov 11 - Dec 08, 2026",
    "prize_usd": 35000,
    "n_prizes": 5,
-   "registrations": 5184,
+   "registrations": 5330,
    "themes": [
     "Beginner Friendly",
     "Gaming"
@@ -1881,8 +1931,8 @@
    ],
    "ai_welcome": false,
    "source": "Devpost",
-   "est_entries": 518,
-   "chance": 0.01,
+   "est_entries": 533,
+   "chance": 0.009,
    "score": 0.6
   },
   {
@@ -1891,7 +1941,7 @@
    "title": "한국세라믹기술원 대국민 안전제안 공모전",
    "organ": "한국세라믹기술원",
    "dday": "D-5",
-   "views": 5077,
+   "views": 5158,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112451",
    "target": "제한없음, 기타",
@@ -1906,9 +1956,9 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 127,
+   "est_entries": 129,
    "chance": 0.008,
    "score": 0.5
   },
@@ -1918,7 +1968,7 @@
    "title": "공모전 준비 중이라면? AI 교정 서비스 [교정의 신]과 함께!",
    "organ": "교정의 신",
    "dday": "D-23",
-   "views": 225435,
+   "views": 226250,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=111812",
    "target": "일반인, 대학생",
@@ -1933,9 +1983,9 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 5636,
+   "est_entries": 5656,
    "chance": 0.0,
    "score": 0.0
   },
@@ -1948,7 +1998,7 @@
    "period": "Nov 07 - Dec 25, 2026",
    "prize_usd": 4500,
    "n_prizes": 4,
-   "registrations": 1276,
+   "registrations": 1279,
    "themes": [
     "Beginner Friendly",
     "Open Ended",
@@ -2004,7 +2054,7 @@
    "period": "Nov 29, 2026 - Jan 31, 2027",
    "prize_usd": 1000,
    "n_prizes": 1,
-   "registrations": 73,
+   "registrations": 74,
    "themes": [
     "DevOps",
     "Machine Learning/AI",
@@ -2030,7 +2080,7 @@
    "title": "2026년 서울교육 AI 활용 공모전",
    "organ": "서울특별시동부교육지원청",
    "dday": "D-3",
-   "views": 6746,
+   "views": 6838,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112438",
    "target": "기타",
@@ -2049,11 +2099,11 @@
    "ai_welcome": true,
    "n_prizes": 18,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 169,
-   "chance": 0.107,
-   "score": -3.6
+   "est_entries": 171,
+   "chance": 0.105,
+   "score": -3.7
   },
   {
    "id": "dp31873",
@@ -2112,7 +2162,7 @@
    "url": "https://unstop.com/hackathons/skillinf-app-design-challenge-2026-design-the-future-of-skillinf-skillinf-1849209",
    "period": "2026-12-20",
    "cat": "해외 공모전",
-   "registrations": 27,
+   "registrations": 30,
    "n_prizes": 3,
    "prize_inr": 18000,
    "flags": [
@@ -2133,7 +2183,7 @@
    "url": "https://unstop.com/competitions/goodword-growth-challenge-goodwordtech-1845332",
    "period": "2026-12-20",
    "cat": "해외 공모전",
-   "registrations": 5,
+   "registrations": 6,
    "n_prizes": 3,
    "prize_inr": 18000,
    "flags": [
@@ -2156,7 +2206,7 @@
    "period": "Nov 01 - Dec 26, 2026",
    "prize_usd": 1050,
    "n_prizes": 7,
-   "registrations": 1251,
+   "registrations": 1258,
    "themes": [
     "Beginner Friendly",
     "IoT",
@@ -2172,30 +2222,9 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 125,
+   "est_entries": 126,
    "chance": 0.056,
    "score": -5.3
-  },
-  {
-   "id": "us1845938",
-   "title": "Physics Simulation Rush(ignore)",
-   "organ": "Indian Institute of Technology (IIT), Hyderabad",
-   "url": "https://unstop.com/competitions/physics-simulation-rush-elan-nvision-2027-iit-hyderabad-1845938",
-   "period": "2027-01-03",
-   "cat": "해외 공모전",
-   "registrations": 9,
-   "n_prizes": 3,
-   "prize_inr": 10000,
-   "flags": [
-    "자격확인"
-   ],
-   "reasons": [
-    "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
-   ],
-   "source": "Unstop",
-   "est_entries": 10,
-   "chance": 0.3,
-   "score": -5.8
   },
   {
    "id": "dp31480",
@@ -2206,7 +2235,7 @@
    "period": "Nov 04 - Dec 18, 2026",
    "prize_usd": 1000,
    "n_prizes": 3,
-   "registrations": 785,
+   "registrations": 795,
    "themes": [
     "Low/No Code",
     "Machine Learning/AI",
@@ -2222,7 +2251,7 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 78,
+   "est_entries": 80,
    "chance": 0.038,
    "score": -6.5
   },
@@ -2231,11 +2260,11 @@
    "title": "STEM For Tomorrow",
    "organ": "GlobalInnovationLeague",
    "url": "https://stem-for-tomorrow.devpost.com/",
-   "dday": "11 days left",
+   "dday": "10 days left",
    "period": "Nov 30 - Dec 19, 2026",
    "prize_usd": 100,
    "n_prizes": 7,
-   "registrations": 229,
+   "registrations": 231,
    "themes": [
     "AR/VR",
     "Beginner Friendly",
@@ -2252,19 +2281,19 @@
    "ai_welcome": false,
    "source": "Devpost",
    "est_entries": 23,
-   "chance": 0.306,
-   "score": -6.5
+   "chance": 0.303,
+   "score": -6.7
   },
   {
    "id": "dp32251",
    "title": "TechArenaX Vibe Coding Challenge — Season 01",
    "organ": "TecharenaX",
    "url": "https://techarenax-vcc-s01.devpost.com/",
-   "dday": "about 24 hours left",
+   "dday": "about 19 hours left",
    "period": "Dec 06 - 09, 2026",
    "prize_usd": 50,
    "n_prizes": 3,
-   "registrations": 74,
+   "registrations": 77,
    "themes": [
     "Beginner Friendly"
    ],
@@ -2320,7 +2349,7 @@
    "period": "Nov 05 - Dec 10, 2026",
    "prize_usd": 150,
    "n_prizes": 1,
-   "registrations": 585,
+   "registrations": 598,
    "themes": [
     "Beginner Friendly",
     "Machine Learning/AI",
@@ -2336,7 +2365,7 @@
    ],
    "ai_welcome": true,
    "source": "Devpost",
-   "est_entries": 58,
+   "est_entries": 60,
    "chance": 0.017,
    "score": -8.8
   },
@@ -2346,7 +2375,7 @@
    "title": "농어촌 기본소득 연계 지방정부 사회연대경제 활성화 공모전",
    "organ": "농림축산식품부",
    "dday": "D-23",
-   "views": 3082,
+   "views": 3106,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=111489",
    "target": "기타",
@@ -2365,11 +2394,11 @@
    "ai_welcome": false,
    "n_prizes": 18,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 77,
-   "chance": 0.234,
-   "score": -11.0
+   "est_entries": 78,
+   "chance": 0.232,
+   "score": -11.1
   },
   {
    "id": "wv110926",
@@ -2377,7 +2406,7 @@
    "title": "2026년 제2회 김포시 반려동물 사진·영상 콘테스트",
    "organ": "김포시",
    "dday": "D-23",
-   "views": 3882,
+   "views": 3909,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=110926",
    "target": "기타",
@@ -2396,60 +2425,11 @@
    "ai_welcome": false,
    "n_prizes": 2,
    "prize_won": 2500000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 97,
-   "chance": 0.021,
+   "est_entries": 98,
+   "chance": 0.02,
    "score": -11.3
-  },
-  {
-   "id": "us1842221",
-   "title": "Netrutva 5.0",
-   "organ": "Indian Institute of Management (IIM), Kashipur",
-   "url": "https://unstop.com/competitions/netrutva-50-iim-kashipur-1842221",
-   "period": "2026-12-19",
-   "cat": "해외 공모전",
-   "registrations": 61,
-   "n_prizes": 3,
-   "prize_inr": 15000,
-   "flags": [
-    "자격확인"
-   ],
-   "reasons": [
-    "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
-   ],
-   "source": "Unstop",
-   "est_entries": 18,
-   "chance": 0.164,
-   "score": -13.3
-  },
-  {
-   "id": "cw50290",
-   "title": "C-IDEA Design Award 2027",
-   "summary": "The call for entries to the C-IDEA Design Award 2027 has opened to designers from all parts of the world. Organized by the International Design Educator Group (C-IDEA), the award is the world’s annual juried design competition, recognizing and promoting visionary talents across a wide array of fields ranging from communication design, industrial design, architecture, interior design, fashion design, and new media.",
-   "url": "https://www.contestwatchers.com/c-idea-design-award-2027/",
-   "cats": [
-    "annual",
-    "multimedia",
-    "multiple-disciplines",
-    "open"
-   ],
-   "dday": "2+ months remaining",
-   "cat": "해외 공모전",
-   "period": "31 January 2027",
-   "n_prizes": 7,
-   "ai_welcome": false,
-   "flags": [
-    "자격확인"
-   ],
-   "reasons": [
-    "나이 제한: 'under 26'"
-   ],
-   "rv": 6,
-   "source": "ContestWatchers",
-   "est_entries": 300,
-   "chance": 0.023,
-   "score": -13.6
   },
   {
    "id": "wv112703",
@@ -2457,7 +2437,7 @@
    "title": "무역투자연구센터 Post 수출 1조 달러 아이디어 공모전",
    "organ": "무역투자연구센터",
    "dday": "D-5",
-   "views": 1914,
+   "views": 2022,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112703",
    "target": "일반인, 대학생, 기타",
@@ -2476,11 +2456,11 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 1000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 48,
-   "chance": 0.021,
-   "score": -13.7
+   "est_entries": 51,
+   "chance": 0.02,
+   "score": -13.8
   },
   {
    "id": "wv112487",
@@ -2488,7 +2468,7 @@
    "title": "제3.5회 올해의 미술 수업 공모전",
    "organ": "(주)해냄에듀",
    "dday": "D-23",
-   "views": 3094,
+   "views": 3142,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112487",
    "target": "기타",
@@ -2507,11 +2487,32 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 2000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 77,
+   "est_entries": 79,
    "chance": 0.013,
    "score": -14.2
+  },
+  {
+   "id": "us1842221",
+   "title": "Netrutva 5.0",
+   "organ": "Indian Institute of Management (IIM), Kashipur",
+   "url": "https://unstop.com/competitions/netrutva-50-iim-kashipur-1842221",
+   "period": "2026-12-19",
+   "cat": "해외 공모전",
+   "registrations": 71,
+   "n_prizes": 3,
+   "prize_inr": 15000,
+   "flags": [
+    "자격확인"
+   ],
+   "reasons": [
+    "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
+   ],
+   "source": "Unstop",
+   "est_entries": 21,
+   "chance": 0.141,
+   "score": -14.7
   },
   {
    "id": "us1847291",
@@ -2520,7 +2521,7 @@
    "url": "https://unstop.com/competitions/prastaav-2027-siib-pune-1847291",
    "period": "2027-01-29",
    "cat": "해외 공모전",
-   "registrations": 52,
+   "registrations": 53,
    "n_prizes": 2,
    "prize_inr": 20000,
    "flags": [
@@ -2531,8 +2532,8 @@
    ],
    "source": "Unstop",
    "est_entries": 16,
-   "chance": 0.128,
-   "score": -14.8
+   "chance": 0.126,
+   "score": -15.0
   },
   {
    "id": "wv112617",
@@ -2540,7 +2541,7 @@
    "title": "2026년 김천시시설관리공단 재난·안전 아이디어 공모전",
    "organ": "김천시시설관리공단",
    "dday": "D-3",
-   "views": 1481,
+   "views": 1525,
    "cat": "게임/소프트웨어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=7&gbn=view&ix=112617",
    "target": "기타",
@@ -2559,32 +2560,11 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 100000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.125,
    "score": -17.0
-  },
-  {
-   "id": "us1842573",
-   "title": "Surrogate Entrepreneur National Case Challenge 2026",
-   "organ": "Surrogate Entrepreneur",
-   "url": "https://unstop.com/competitions/surrogate-entrepreneur-national-case-challenge-2026-national-entrepreneurship-series-2026-think-compete-lea-1842573",
-   "period": "2026-12-31",
-   "cat": "해외 공모전",
-   "registrations": 89,
-   "n_prizes": 3,
-   "prize_inr": 3948,
-   "flags": [
-    "자격확인"
-   ],
-   "reasons": [
-    "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
-   ],
-   "source": "Unstop",
-   "est_entries": 27,
-   "chance": 0.112,
-   "score": -17.8
   },
   {
    "id": "wv112652",
@@ -2592,7 +2572,7 @@
    "title": "2027년 경찰대학 치안정책연구소 연구주제 공모",
    "organ": "경찰대학 치안정책연구소",
    "dday": "D-8",
-   "views": 1357,
+   "views": 1416,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=112652",
    "target": "제한없음, 기타",
@@ -2611,7 +2591,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.025,
@@ -2623,7 +2603,7 @@
    "title": "[전북특별자치도] 2026년 하반기 온라인 특례 제안 이벤트",
    "organ": "전북특별자치도",
    "dday": "D-3",
-   "views": 398,
+   "views": 461,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112712",
    "target": "제한없음",
@@ -2642,7 +2622,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.025,
@@ -2678,43 +2658,12 @@
    "score": -18.9
   },
   {
-   "id": "wv112585",
-   "ix": "112585",
-   "title": "[인사혁신처] 우리가 쓰는 국민추천제 첫 문장 - 국민추천제 홍보 문구 공모",
-   "organ": "인사혁신처",
-   "dday": "D-23",
-   "views": 3658,
-   "cat": "웹/모바일/IT",
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112585",
-   "target": "제한없음",
-   "field": "네이밍/슬로건",
-   "period": "2026-11-30 ~ 2026-12-31",
-   "total_prize": "다양한 혜택",
-   "first_prize": "",
-   "homepage": "https://www.mpm.go.kr/mpm/comm/noti/newsNoitice/?boardId=bbs_0000000000000020&mode=view&cntId=1931&category=&pageIdx=",
-   "body_len": 42,
-   "flags": [
-    "요강이미지"
-   ],
-   "reasons": [
-    "상세 요강이 이미지뿐이라 글로 판정할 수 없음(주최 홈페이지 확인 필요)"
-   ],
-   "ai_welcome": false,
-   "n_prizes": 0,
-   "prize_won": 0,
-   "rv": 6,
-   "source": "위비티",
-   "est_entries": 91,
-   "chance": 0.011,
-   "score": -19.3
-  },
-  {
    "id": "wv112610",
    "ix": "112610",
    "title": "체육시설안전45 체크리스트 개선사례 공모전",
    "organ": "국민체육진흥공단",
    "dday": "D-3",
-   "views": 2297,
+   "views": 2324,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112610",
    "target": "기타",
@@ -2733,10 +2682,41 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 500000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 57,
+   "est_entries": 58,
    "chance": 0.052,
+   "score": -19.4
+  },
+  {
+   "id": "wv112585",
+   "ix": "112585",
+   "title": "[인사혁신처] 우리가 쓰는 국민추천제 첫 문장 - 국민추천제 홍보 문구 공모",
+   "organ": "인사혁신처",
+   "dday": "D-23",
+   "views": 3763,
+   "cat": "웹/모바일/IT",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112585",
+   "target": "제한없음",
+   "field": "네이밍/슬로건",
+   "period": "2026-11-30 ~ 2026-12-31",
+   "total_prize": "다양한 혜택",
+   "first_prize": "",
+   "homepage": "https://www.mpm.go.kr/mpm/comm/noti/newsNoitice/?boardId=bbs_0000000000000020&mode=view&cntId=1931&category=&pageIdx=",
+   "body_len": 42,
+   "flags": [
+    "요강이미지"
+   ],
+   "reasons": [
+    "상세 요강이 이미지뿐이라 글로 판정할 수 없음(주최 홈페이지 확인 필요)"
+   ],
+   "ai_welcome": false,
+   "n_prizes": 0,
+   "prize_won": 0,
+   "rv": 7,
+   "source": "위비티",
+   "est_entries": 94,
+   "chance": 0.011,
    "score": -19.4
   },
   {
@@ -2745,7 +2725,7 @@
    "title": "[CPU AI 설교연구소 x 미주복음방송(KGBC)] AI와 신학 논문 공모전",
    "organ": "CPU AI 설교연구소 x 미주복음방송(KGBC)",
    "dday": "D-23",
-   "views": 4751,
+   "views": 4791,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=111065",
    "target": "기타",
@@ -2766,9 +2746,9 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 10000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 119,
+   "est_entries": 120,
    "chance": 0.008,
    "score": -19.5
   },
@@ -2779,7 +2759,7 @@
    "url": "https://unstop.com/hackathons/codex-buildathon-2026-xerox-1839978",
    "period": "2027-12-01",
    "cat": "해외 공모전",
-   "registrations": 93,
+   "registrations": 100,
    "n_prizes": 2,
    "prize_inr": 5000,
    "flags": [
@@ -2789,9 +2769,9 @@
     "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
    ],
    "source": "Unstop",
-   "est_entries": 28,
-   "chance": 0.072,
-   "score": -20.1
+   "est_entries": 30,
+   "chance": 0.067,
+   "score": -20.4
   },
   {
    "id": "wv112445",
@@ -2799,7 +2779,7 @@
    "title": "제 3회 스마트그리드 아이디어 공모전",
    "organ": "한국스마트그리드협회",
    "dday": "D-16",
-   "views": 7269,
+   "views": 7410,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112445",
    "target": "청소년, 기타",
@@ -2818,32 +2798,11 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 500000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 182,
-   "chance": 0.006,
+   "est_entries": 185,
+   "chance": 0.005,
    "score": -22.2
-  },
-  {
-   "id": "us1842560",
-   "title": "Surrogate Entrepreneur National Quiz 2026",
-   "organ": "Surrogate Entrepreneur",
-   "url": "https://unstop.com/quiz/surrogate-entrepreneur-national-quiz-2026-national-entrepreneurship-series-2026-think-compete-lead-surrogate-entrep-1842560",
-   "period": "2026-12-24",
-   "cat": "해외 공모전",
-   "registrations": 320,
-   "n_prizes": 3,
-   "prize_inr": 3948,
-   "flags": [
-    "자격확인"
-   ],
-   "reasons": [
-    "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
-   ],
-   "source": "Unstop",
-   "est_entries": 96,
-   "chance": 0.031,
-   "score": -22.6
   },
   {
    "id": "us1848297",
@@ -2852,7 +2811,7 @@
    "url": "https://unstop.com/quiz/learndepth-techquest-2026-the-ultimate-technology-challenge-learn-depth-1848297",
    "period": "2026-12-12",
    "cat": "해외 공모전",
-   "registrations": 254,
+   "registrations": 263,
    "n_prizes": 2,
    "prize_inr": 4000,
    "flags": [
@@ -2862,9 +2821,9 @@
     "인도 플랫폼: 해외 거주자 상금 수령 가능 여부 직접 확인"
    ],
    "source": "Unstop",
-   "est_entries": 76,
-   "chance": 0.026,
-   "score": -22.9
+   "est_entries": 79,
+   "chance": 0.025,
+   "score": -23.0
   },
   {
    "id": "dp32060",
@@ -2875,7 +2834,7 @@
    "period": "Nov 08 - Dec 15, 2026",
    "prize_usd": 500,
    "n_prizes": 1,
-   "registrations": 482,
+   "registrations": 487,
    "themes": [
     "Open Ended",
     "Beginner Friendly",
@@ -2891,7 +2850,7 @@
    ],
    "ai_welcome": false,
    "source": "Devpost",
-   "est_entries": 48,
+   "est_entries": 49,
    "chance": 0.021,
    "score": -23.1
   },
@@ -2901,7 +2860,7 @@
    "title": "2026 슈만 챌린지: EU-한 파트너십 강화를 위한 정책 아이디어 공모전",
    "organ": "주한유럽연합대표부 (EU 공공·문화외교 프로젝트)",
    "dday": "D-22",
-   "views": 4232,
+   "views": 4328,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112488",
    "target": "대학생, 기타",
@@ -2920,9 +2879,9 @@
    "ai_welcome": false,
    "n_prizes": 3,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 106,
+   "est_entries": 108,
    "chance": 0.028,
    "score": -23.3
   },
@@ -2932,7 +2891,7 @@
    "title": "2026 AI 플레이 콘텐츠 제작 공모전",
    "organ": "중앙대학교",
    "dday": "D-23",
-   "views": 11506,
+   "views": 11605,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=111800",
    "target": "기타",
@@ -2951,9 +2910,9 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 300000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 288,
+   "est_entries": 290,
    "chance": 0.003,
    "score": -23.3
   },
@@ -2966,7 +2925,7 @@
    "period": "Oct 17 - Dec 20, 2026",
    "prize_usd": 225,
    "n_prizes": 1,
-   "registrations": 422,
+   "registrations": 425,
    "themes": [
     "Beginner Friendly",
     "Education",
@@ -2995,7 +2954,7 @@
    "period": "Oct 18 - Dec 10, 2026",
    "prize_usd": 125,
    "n_prizes": 1,
-   "registrations": 389,
+   "registrations": 390,
    "themes": [
     "Beginner Friendly",
     "Social Good"
@@ -3019,11 +2978,11 @@
    "title": "SafeSpace Hacks - Judges Needed",
    "organ": "SafeSpace",
    "url": "https://safespace-hacks.devpost.com/",
-   "dday": "1 day left",
+   "dday": "about 22 hours left",
    "period": "Oct 17 - Dec 09, 2026",
    "prize_usd": 280,
    "n_prizes": 1,
-   "registrations": 668,
+   "registrations": 675,
    "themes": [
     "Beginner Friendly",
     "Cybersecurity",
@@ -3039,7 +2998,7 @@
    ],
    "ai_welcome": false,
    "source": "Devpost",
-   "est_entries": 67,
+   "est_entries": 68,
    "chance": 0.015,
    "score": -23.8
   },
@@ -3049,7 +3008,7 @@
    "title": "[영남대학교 법학전문대학원] 학술지 LAW REVIEW 전국 제2회 논문 공모전",
    "organ": "영남대학교 법학전문대학원",
    "dday": "D-23",
-   "views": 3816,
+   "views": 3837,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=108164",
    "target": "기타",
@@ -3070,9 +3029,9 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 500000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 95,
+   "est_entries": 96,
    "chance": 0.01,
    "score": -41.9
   },
@@ -3082,7 +3041,7 @@
    "title": "남해군 농어촌 기본소득 주민 생활수기 공모전",
    "organ": "남해군",
    "dday": "D-14",
-   "views": 194,
+   "views": 288,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112719",
    "target": "기타",
@@ -3103,7 +3062,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.025,
@@ -3115,7 +3074,7 @@
    "title": "한국인공지능올림피아드 (KOAI) 2027",
    "organ": "한국정보기술진흥원",
    "dday": "D-47",
-   "views": 725,
+   "views": 860,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=20&gbn=view&ix=112714",
    "target": "청소년, 기타",
@@ -3136,7 +3095,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.025,
@@ -3148,7 +3107,7 @@
    "title": "[방송미디어통신위원회] 제12회 한국문화AI영상대전",
    "organ": "방송미디어통신위원회",
    "dday": "D-29",
-   "views": 9248,
+   "views": 9318,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=111713",
    "target": "청소년, 어린이, 기타",
@@ -3169,9 +3128,9 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 0,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 231,
+   "est_entries": 233,
    "chance": 0.004,
    "score": -44.7
   },
@@ -3181,7 +3140,7 @@
    "title": "롯데 디자인 챌린지 2027 (LOTTE Design Challenge 2027)",
    "organ": "롯데지주",
    "dday": "D-57",
-   "views": 694,
+   "views": 755,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=112709",
    "target": "대학생, 기타",
@@ -3200,7 +3159,7 @@
    "ai_welcome": false,
    "n_prizes": 19,
    "prize_won": 15000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.475,
@@ -3234,7 +3193,7 @@
    "url": "https://unstop.com/hackathons/cgcu-agentforge-2027-building-the-future-of-enterprise-ai-autonomous-systems-cgc-university-mohali-1847292",
    "period": "2027-01-15",
    "cat": "해외 공모전",
-   "registrations": 16,
+   "registrations": 17,
    "n_prizes": 4,
    "prize_inr": 158000,
    "flags": [
@@ -3255,7 +3214,7 @@
    "url": "https://unstop.com/competitions/ideathon-2026-competition-national-institute-of-securities-markets-nism-1828032",
    "period": "2026-12-31",
    "cat": "해외 공모전",
-   "registrations": 16,
+   "registrations": 18,
    "n_prizes": 3,
    "prize_inr": 450000,
    "flags": [
@@ -3268,6 +3227,27 @@
    "est_entries": 10,
    "chance": 0.3,
    "score": -57.0
+  },
+  {
+   "id": "us1850696",
+   "title": "HackCrypt 2.0: Beyond the Red Line",
+   "organ": "Thakur Ramnarayan College of Arts and Commerce",
+   "url": "https://unstop.com/hackathons/hackcrypt-20-beyond-the-red-line-thakur-ramnarayan-college-of-arts-and-commerce-1850696",
+   "period": "2026-12-22",
+   "cat": "해외 공모전",
+   "registrations": 2,
+   "n_prizes": 5,
+   "prize_inr": 100000,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.5,
+   "score": -57.5
   },
   {
    "id": "us1776898",
@@ -3296,7 +3276,7 @@
    "title": "제2회 WATER KOREA 대학(원)생 논문 공모전",
    "organ": "한국상하수도협회",
    "dday": "D-38",
-   "views": 1131,
+   "views": 1159,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=112595",
    "target": "대학생, 기타",
@@ -3315,7 +3295,7 @@
    "ai_welcome": false,
    "n_prizes": 8,
    "prize_won": 5000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.2,
@@ -3328,7 +3308,7 @@
    "url": "https://unstop.com/competitions/pitch-tank-manipal-entrepreneurship-summit-2027-manipal-institute-of-technologymanipal-1848645",
    "period": "2027-02-05",
    "cat": "해외 공모전",
-   "registrations": 7,
+   "registrations": 10,
    "n_prizes": 3,
    "prize_inr": 150000,
    "flags": [
@@ -3348,7 +3328,7 @@
    "title": "Scientific Figure 학생상 과학 논문 그림 공모",
    "organ": "Scientific Figure",
    "dday": "D-69",
-   "views": 1962,
+   "views": 1987,
    "cat": "논문/리포트",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=3&gbn=view&ix=112502",
    "target": "대학생",
@@ -3367,11 +3347,11 @@
    "ai_welcome": false,
    "n_prizes": 9,
    "prize_won": 10000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 49,
-   "chance": 0.183,
-   "score": -64.0
+   "est_entries": 50,
+   "chance": 0.181,
+   "score": -64.1
   },
   {
    "id": "wv112293",
@@ -3379,7 +3359,7 @@
    "title": "제24회 KPR 대학생 PR 아이디어 공모전",
    "organ": "케이피알앤드어소시에이츠",
    "dday": "D-28",
-   "views": 3182,
+   "views": 3212,
    "cat": "광고/마케팅",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=2&gbn=view&ix=112293",
    "target": "대학생, 기타",
@@ -3398,11 +3378,11 @@
    "ai_welcome": false,
    "n_prizes": 14,
    "prize_won": 5000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 80,
-   "chance": 0.176,
-   "score": -64.4
+   "chance": 0.174,
+   "score": -64.5
   },
   {
    "id": "us1801235",
@@ -3411,7 +3391,7 @@
    "url": "https://unstop.com/hackathons/orbitx-premier-hackathon-by-cosmos-the-science-club-manipal-university-mu-jaipur-1801235",
    "period": "2027-01-15",
    "cat": "해외 공모전",
-   "registrations": 12,
+   "registrations": 17,
    "n_prizes": 5,
    "prize_inr": 25000,
    "flags": [
@@ -3479,7 +3459,7 @@
    "title": "2027 제17회 DB보험 금융 공모전 (IFC)",
    "organ": "B김준기문화재단",
    "dday": "D-82",
-   "views": 2710,
+   "views": 2783,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112646",
    "target": "대학생",
@@ -3498,11 +3478,11 @@
    "ai_welcome": false,
    "n_prizes": 7,
    "prize_won": 5000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 68,
-   "chance": 0.103,
-   "score": -68.8
+   "est_entries": 70,
+   "chance": 0.101,
+   "score": -69.0
   },
   {
    "id": "us1848781",
@@ -3531,7 +3511,7 @@
    "title": "신용보증재단중앙회 캐릭터공모전",
    "organ": "신용보증재단중앙회",
    "dday": "D-6",
-   "views": 3851,
+   "views": 3902,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112609",
    "target": "제한없음",
@@ -3550,9 +3530,9 @@
    "ai_welcome": false,
    "n_prizes": 6,
    "prize_won": 10000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 96,
+   "est_entries": 98,
    "chance": 0.062,
    "score": -71.3
   },
@@ -3579,7 +3559,7 @@
    "reasons": [
     "AI 금지: '…cro photography and AI-generated work are not eligible.  In the Photomicro…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.06,
@@ -3611,7 +3591,7 @@
    "title": "Innovate for Impact",
    "organ": "GlobalInnovationLeague",
    "url": "https://innovate-for-impact-32265.devpost.com/",
-   "dday": "10 days left",
+   "dday": "9 days left",
    "period": "Nov 29 - Dec 18, 2026",
    "prize_usd": 0,
    "n_prizes": 8,
@@ -3655,34 +3635,13 @@
    "score": -73.2
   },
   {
-   "id": "us1839992",
-   "title": "EY Techathon 7.0",
-   "organ": "EY",
-   "url": "https://unstop.com/competitions/crp-ey-techathon-70-ey-1839992",
-   "period": "2027-05-23",
-   "cat": "해외 공모전",
-   "registrations": 258,
-   "n_prizes": 2,
-   "prize_inr": 500000,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management"
-   ],
-   "source": "Unstop",
-   "est_entries": 77,
-   "chance": 0.026,
-   "score": -73.4
-  },
-  {
    "id": "us1846795",
    "title": "PRASTUTI IDEATHON 2027 | Sustainable Development for Viksit Bharat: Towards a Greener Nation",
    "organ": "Jagan Institute of Management Studies (JIMS), Rohini, New Delhi",
    "url": "https://unstop.com/competitions/prastuti-ideathon-2027-sustainable-development-for-viksit-bharat-towards-a-greener-nation-jagan-institute-o-1846795",
    "period": "2027-03-10",
    "cat": "해외 공모전",
-   "registrations": 9,
+   "registrations": 10,
    "n_prizes": 4,
    "prize_inr": 20000,
    "flags": [
@@ -3695,63 +3654,6 @@
    "est_entries": 10,
    "chance": 0.4,
    "score": -73.5
-  },
-  {
-   "id": "cw50760",
-   "title": "LensCulture Art Photography Awards 2027",
-   "summary": "The LensCulture Art Photography Awards 2027 is open for entries. Organized by LensCulture, the award invites photographers and artists from around the world to show new possibilities for photography as art. There are no strict rules for this competition, which welcomes every creative approach – from conceptual projects and experimental processes to camera-less work and entirely new forms. Entrants may submit a series or five or more single images; fine art, experimental, fiction, portraits, landscapes, staged/constructed, mixed media, alternative processes and conceptual work are all accepted.",
-   "url": "https://www.contestwatchers.com/lensculture-art-photography-awards-2027/",
-   "cats": [
-    "annual",
-    "multimedia",
-    "open",
-    "photography",
-    "visual-arts"
-   ],
-   "dday": "1+ week remaining",
-   "cat": "해외 공모전",
-   "period": "16 December 2026",
-   "n_prizes": 6,
-   "ai_welcome": true,
-   "flags": [
-    "참가비"
-   ],
-   "reasons": [
-    "참가비: '…ds 2027 – Entry Fees   Single image entry – one image at $0 ; extra i…'"
-   ],
-   "rv": 6,
-   "source": "ContestWatchers",
-   "est_entries": 300,
-   "chance": 0.02,
-   "score": -73.8
-  },
-  {
-   "id": "cw50920",
-   "title": "İstanbul Photo Awards 2027 – News Photography Contest",
-   "summary": "Anadolu Ajansı (Anadolu Agency) has opened applications for the 13th edition of the İstanbul Photo Awards, an international news photography contest. Professional photographers from around the world are eligible to enter, regardless of press affiliation. The contest seeks newsworthy images that document events, people and issues of global importance. Both published and unpublished work may be submitted.",
-   "url": "https://www.contestwatchers.com/istanbul-photo-awards-2027-news-photography-contest/",
-   "cats": [
-    "annual",
-    "free",
-    "open",
-    "photography"
-   ],
-   "dday": "2+ months remaining",
-   "cat": "해외 공모전",
-   "period": "28 January 2027",
-   "n_prizes": 5,
-   "ai_welcome": true,
-   "flags": [
-    "AI금지"
-   ],
-   "reasons": [
-    "AI 금지: '…otoshop effects and AI tools are prohibited ; only basic color…'"
-   ],
-   "rv": 6,
-   "source": "ContestWatchers",
-   "est_entries": 300,
-   "chance": 0.017,
-   "score": -74.0
   },
   {
    "id": "cw50613",
@@ -3779,10 +3681,31 @@
    "reasons": [
     "참가비: '…ds 2027 – Entry Fee   Early Bird (30 October 2026) — $ 130   Advance…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.017,
+   "score": -74.0
+  },
+  {
+   "id": "us1839992",
+   "title": "EY Techathon 7.0",
+   "organ": "EY",
+   "url": "https://unstop.com/competitions/crp-ey-techathon-70-ey-1839992",
+   "period": "2027-05-23",
+   "cat": "해외 공모전",
+   "registrations": 406,
+   "n_prizes": 2,
+   "prize_inr": 500000,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management"
+   ],
+   "source": "Unstop",
+   "est_entries": 122,
+   "chance": 0.016,
    "score": -74.0
   },
   {
@@ -3791,7 +3714,7 @@
    "title": "문익환 목사 창작희곡 공모전",
    "organ": "주최 : 문익환 공연작품 기획모임(김형수, 문성근, 이창동, 정도상)",
    "dday": "D-388",
-   "views": 2760,
+   "views": 2783,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=112327",
    "target": "제한없음",
@@ -3810,32 +3733,11 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 50000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 69,
+   "est_entries": 70,
    "chance": 0.014,
    "score": -74.1
-  },
-  {
-   "id": "us1842625",
-   "title": "TechFiesta'27",
-   "organ": "Pune Institute Of Computer Technology (PICT)  Pune",
-   "url": "https://unstop.com/hackathons/techfiesta27-pune-institute-of-computer-technology-pict-pune-1842625",
-   "period": "2027-02-21",
-   "cat": "해외 공모전",
-   "registrations": 284,
-   "n_prizes": 1,
-   "prize_inr": 350000,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Undergraduate"
-   ],
-   "source": "Unstop",
-   "est_entries": 85,
-   "chance": 0.012,
-   "score": -74.3
   },
   {
    "id": "wv108740",
@@ -3843,7 +3745,7 @@
    "title": "제1회 해냄 청소년 인문 사회 도서 공모전",
    "organ": "(주)해냄에듀",
    "dday": "D-58",
-   "views": 4263,
+   "views": 4280,
    "cat": "문학/글/시나리오",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=9&gbn=view&ix=108740",
    "target": "일반인, 기타",
@@ -3862,7 +3764,7 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 10000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 107,
    "chance": 0.009,
@@ -3874,7 +3776,7 @@
    "title": "창업천재를 찾습니다. 3억원의 주인공이 되세요",
    "organ": "창업천재단 주식회사",
    "dday": "D-23",
-   "views": 3906,
+   "views": 3996,
    "cat": "과학/공학",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=8&gbn=view&ix=112588",
    "target": "대학생, 청소년",
@@ -3893,9 +3795,9 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 50000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 98,
+   "est_entries": 100,
    "chance": 0.01,
    "score": -74.4
   },
@@ -3904,9 +3806,9 @@
    "title": "VYTRON'26 Hackathon",
    "organ": "Droidecks",
    "url": "https://unstop.com/hackathons/vytron26-hackathon-droidecks-1786652",
-   "period": "2026-12-09",
+   "period": "2026-12-10",
    "cat": "해외 공모전",
-   "registrations": 1545,
+   "registrations": 1553,
    "n_prizes": 5,
    "prize_inr": 200000,
    "flags": [
@@ -3916,7 +3818,7 @@
     "대상: Engineering Students, Postgraduate, Undergraduate, Management"
    ],
    "source": "Unstop",
-   "est_entries": 464,
+   "est_entries": 466,
    "chance": 0.011,
    "score": -74.4
   },
@@ -3926,7 +3828,7 @@
    "title": "대구광역시 남구 AI 행정혁신 경진대회",
    "organ": "대구광역시 남구청, 계명대학교 창업지원단",
    "dday": "D-1",
-   "views": 6040,
+   "views": 6123,
    "cat": "웹/모바일/IT",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112549",
    "target": "일반인, 대학생, 기타",
@@ -3945,9 +3847,9 @@
    "ai_welcome": false,
    "n_prizes": 1,
    "prize_won": 50000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 151,
+   "est_entries": 153,
    "chance": 0.007,
    "score": -74.6
   },
@@ -3957,7 +3859,7 @@
    "title": "해양안전 마일리지앱 서비스기획 공모전",
    "organ": "해양수산부",
    "dday": "D-7",
-   "views": 776,
+   "views": 903,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=112711",
    "target": "대학생, 기타",
@@ -3976,32 +3878,11 @@
    "ai_welcome": false,
    "n_prizes": 10,
    "prize_won": 2000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
    "est_entries": 40,
    "chance": 0.25,
    "score": -75.0
-  },
-  {
-   "id": "us1848417",
-   "title": "CASECRAFT",
-   "organ": "IIT ROORKEE",
-   "url": "https://unstop.com/competitions/casecraft-envision-2027-iit-roorkee-1848417",
-   "period": "2027-02-21",
-   "cat": "해외 공모전",
-   "registrations": 34,
-   "n_prizes": 1,
-   "prize_inr": 150000,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others"
-   ],
-   "source": "Unstop",
-   "est_entries": 10,
-   "chance": 0.098,
-   "score": -75.4
   },
   {
    "id": "us1832686",
@@ -4031,7 +3912,7 @@
    "url": "https://unstop.com/hackathons/ingenium-pragyan27-hardware-hackathon-national-institute-of-technology-nit-tiruchirappalli-1847928",
    "period": "2027-02-21",
    "cat": "해외 공모전",
-   "registrations": 221,
+   "registrations": 222,
    "n_prizes": 6,
    "prize_inr": 150000,
    "flags": [
@@ -4041,7 +3922,7 @@
     "대상: Engineering Students, Postgraduate, Undergraduate, Management"
    ],
    "source": "Unstop",
-   "est_entries": 66,
+   "est_entries": 67,
    "chance": 0.09,
    "score": -75.8
   },
@@ -4073,7 +3954,7 @@
    "url": "https://unstop.com/competitions/nayakatva-the-best-manager-competition-spardha-27-vaikunth-mehta-national-institute-of-cooperative-manageme-1832556",
    "period": "2027-01-23",
    "cat": "해외 공모전",
-   "registrations": 27,
+   "registrations": 28,
    "n_prizes": 3,
    "prize_inr": 50000,
    "flags": [
@@ -4151,12 +4032,33 @@
    "score": -75.8
   },
   {
+   "id": "us1848417",
+   "title": "CASECRAFT",
+   "organ": "IIT ROORKEE",
+   "url": "https://unstop.com/competitions/casecraft-envision-2027-iit-roorkee-1848417",
+   "period": "2027-02-21",
+   "cat": "해외 공모전",
+   "registrations": 46,
+   "n_prizes": 1,
+   "prize_inr": 150000,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others"
+   ],
+   "source": "Unstop",
+   "est_entries": 14,
+   "chance": 0.072,
+   "score": -76.9
+  },
+  {
    "id": "wv112508",
    "ix": "112508",
    "title": "제1회 서울국제AI광고영상제 (SIADAFF)",
    "organ": "(주)케이미디어진흥원",
    "dday": "D-30",
-   "views": 4883,
+   "views": 4957,
    "cat": "광고/마케팅",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=2&gbn=view&ix=112508",
    "target": "일반인, 대학생, 청소년",
@@ -4175,10 +4077,10 @@
    "ai_welcome": true,
    "n_prizes": 6,
    "prize_won": 1000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 122,
-   "chance": 0.049,
+   "est_entries": 124,
+   "chance": 0.048,
    "score": -77.1
   },
   {
@@ -4259,7 +4161,7 @@
    "period": "Dec 05 - 26, 2026",
    "prize_usd": 0,
    "n_prizes": 5,
-   "registrations": 142,
+   "registrations": 143,
    "themes": [
     "Databases",
     "Design"
@@ -4273,8 +4175,8 @@
    ],
    "source": "Devpost",
    "est_entries": 14,
-   "chance": 0.352,
-   "score": -78.9
+   "chance": 0.35,
+   "score": -79.0
   },
   {
    "id": "dp32282",
@@ -4285,7 +4187,7 @@
    "period": "Dec 01 - 28, 2026",
    "prize_usd": 0,
    "n_prizes": 5,
-   "registrations": 146,
+   "registrations": 147,
    "themes": [
     "AR/VR",
     "Design",
@@ -4300,8 +4202,29 @@
    ],
    "source": "Devpost",
    "est_entries": 15,
-   "chance": 0.342,
-   "score": -79.5
+   "chance": 0.34,
+   "score": -79.6
+  },
+  {
+   "id": "us1850649",
+   "title": "OPScape'26 - The 13th Floor: A Supernatural Mystery",
+   "organ": "K J Somaiya Institute of Management (KJ SIM), Mumbai",
+   "url": "https://unstop.com/competitions/opscape26-the-13th-floor-a-supernatural-mystery-kjsim-mumbai-1850649",
+   "period": "2026-12-19",
+   "cat": "해외 공모전",
+   "registrations": 0,
+   "n_prizes": 3,
+   "prize_inr": 15000,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "대상: Postgraduate, Management"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.3,
+   "score": -80.1
   },
   {
    "id": "us1845940",
@@ -4310,7 +4233,7 @@
    "url": "https://unstop.com/competitions/finozine-50-annual-finance-magazine-article-writing-competition-sibm-pune-1845940",
    "period": "2026-12-18",
    "cat": "해외 공모전",
-   "registrations": 33,
+   "registrations": 35,
    "n_prizes": 3,
    "prize_inr": 18000,
    "flags": [
@@ -4321,8 +4244,8 @@
    ],
    "source": "Unstop",
    "est_entries": 10,
-   "chance": 0.3,
-   "score": -79.8
+   "chance": 0.286,
+   "score": -80.6
   },
   {
    "id": "us1843872",
@@ -4373,7 +4296,7 @@
    "url": "https://unstop.com/quiz/brain-brawl-the-quiz-competition-webiz-2027-sp-mandalis-prin-l-n-welingkar-institute-of-management-development-rese-1849605",
    "period": "2027-02-11",
    "cat": "해외 공모전",
-   "registrations": 10,
+   "registrations": 12,
    "n_prizes": 2,
    "prize_inr": 45000,
    "flags": [
@@ -4388,88 +4311,25 @@
    "score": -82.4
   },
   {
-   "id": "us1797416",
-   "title": "Brand Blitz – Flagship Event of Marketing Cell",
-   "organ": "Vivekanand Business School (VBS), Mumbai",
-   "url": "https://unstop.com/competitions/brand-blitz-flagship-event-of-marketing-cell-vivekanand-business-school-vbs-mumbai-1797416",
-   "period": "2026-12-17",
+   "id": "us1845029",
+   "title": "Chain Reaction: The Operations and Supply Chain Event | IRIS'27",
+   "organ": "Indian Institute of Management (IIM), Indore",
+   "url": "https://unstop.com/competitions/chain-reaction-the-operations-and-supply-chain-event-iris27-iris-2027-iim-indores-flagship-fest-iim-indore-1845029",
+   "period": "2026-12-27",
    "cat": "해외 공모전",
-   "registrations": 37,
-   "n_prizes": 3,
-   "prize_inr": 10000,
+   "registrations": 9,
+   "n_prizes": 1,
+   "prize_inr": 75000,
    "flags": [
     "자격제한"
    ],
    "reasons": [
-    "대상: Postgraduate, Management"
+    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others"
    ],
    "source": "Unstop",
-   "est_entries": 11,
-   "chance": 0.27,
-   "score": -82.5
-  },
-  {
-   "id": "us1842702",
-   "title": "AirSight: UPPCB AI Case Challenge for Cleaner Air in Noida",
-   "organ": "Indian Institute Of Management (IIM) Lucknow - Noida Campus",
-   "url": "https://unstop.com/competitions/airsight-uppcb-ai-case-challenge-for-cleaner-air-in-noida-sanrakshan-2026-business-sustainability-conclave--1842702",
-   "period": "2026-12-13",
-   "cat": "해외 공모전",
-   "registrations": 66,
-   "n_prizes": 3,
-   "prize_inr": 60000,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management"
-   ],
-   "source": "Unstop",
-   "est_entries": 20,
-   "chance": 0.152,
-   "score": -83.4
-  },
-  {
-   "id": "us1848787",
-   "title": "INVENT 2K26 – National Quiz Championship",
-   "organ": "STAMPERS",
-   "url": "https://unstop.com/quiz/invent-2k26-national-quiz-championship-stampers-1848787",
-   "period": "2026-12-22",
-   "cat": "해외 공모전",
-   "registrations": 40,
-   "n_prizes": 3,
-   "prize_inr": 4500,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management"
-   ],
-   "source": "Unstop",
-   "est_entries": 12,
-   "chance": 0.25,
-   "score": -84.4
-  },
-  {
-   "id": "us1844897",
-   "title": "Codesummit 3.0 – National Level Coding Competition",
-   "organ": "D.Y. Patil Ramrao Adik Institute of Technology (RAIT), Navi Mumbai",
-   "url": "https://unstop.com/hackathons/codesummit-30-national-level-coding-competition-dy-patil-ramrao-adik-institute-of-technology-rait-navi-mumbai-1844897",
-   "period": "2027-01-02",
-   "cat": "해외 공모전",
-   "registrations": 64,
-   "n_prizes": 3,
-   "prize_inr": 50000,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management"
-   ],
-   "source": "Unstop",
-   "est_entries": 19,
-   "chance": 0.156,
-   "score": -84.4
+   "est_entries": 10,
+   "chance": 0.1,
+   "score": -84.6
   },
   {
    "id": "us1826688",
@@ -4478,7 +4338,7 @@
    "url": "https://unstop.com/quiz/ashwamedha-a-legacy-leadership-competition-iris-2027-iim-indores-flagship-fest-iim-indore-1826688",
    "period": "2027-01-24",
    "cat": "해외 공모전",
-   "registrations": 18,
+   "registrations": 19,
    "n_prizes": 1,
    "prize_inr": 75000,
    "flags": [
@@ -4499,7 +4359,7 @@
    "url": "https://unstop.com/competitions/vishleshan-the-data-analytics-competition-iris-2027-iim-indores-flagship-fest-iim-indore-1844811",
    "period": "2027-01-24",
    "cat": "해외 공모전",
-   "registrations": 7,
+   "registrations": 8,
    "n_prizes": 1,
    "prize_inr": 75000,
    "flags": [
@@ -4514,12 +4374,33 @@
    "score": -84.6
   },
   {
+   "id": "us1848787",
+   "title": "INVENT 2K26 – National Quiz Championship",
+   "organ": "STAMPERS",
+   "url": "https://unstop.com/quiz/invent-2k26-national-quiz-championship-stampers-1848787",
+   "period": "2026-12-22",
+   "cat": "해외 공모전",
+   "registrations": 41,
+   "n_prizes": 3,
+   "prize_inr": 4500,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management"
+   ],
+   "source": "Unstop",
+   "est_entries": 12,
+   "chance": 0.244,
+   "score": -84.8
+  },
+  {
    "id": "wv111899",
    "ix": "111899",
    "title": "농업가치 확산을 위한 농심천심 대학(원)생 논문 공모전",
    "organ": "농업협동조합중앙회",
    "dday": "D-80",
-   "views": 188184,
+   "views": 189026,
    "cat": "기획/아이디어",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=1&gbn=view&ix=111899",
    "target": "대학생, 기타",
@@ -4538,9 +4419,9 @@
    "ai_welcome": false,
    "n_prizes": 5,
    "prize_won": 3000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 4705,
+   "est_entries": 4726,
    "chance": 0.001,
    "score": -84.9
   },
@@ -4572,7 +4453,7 @@
    "url": "https://unstop.com/competitions/navikaran26-marketshastra-strategize-your-way-kjsim-mumbai-1844136",
    "period": "2026-12-18",
    "cat": "해외 공모전",
-   "registrations": 28,
+   "registrations": 29,
    "n_prizes": 2,
    "prize_inr": 25000,
    "flags": [
@@ -4584,6 +4465,27 @@
    "source": "Unstop",
    "est_entries": 10,
    "chance": 0.2,
+   "score": -84.9
+  },
+  {
+   "id": "us1844897",
+   "title": "Codesummit 3.0 – National Level Coding Competition",
+   "organ": "D.Y. Patil Ramrao Adik Institute of Technology (RAIT), Navi Mumbai",
+   "url": "https://unstop.com/hackathons/codesummit-30-national-level-coding-competition-dy-patil-ramrao-adik-institute-of-technology-rait-navi-mumbai-1844897",
+   "period": "2027-01-02",
+   "cat": "해외 공모전",
+   "registrations": 68,
+   "n_prizes": 3,
+   "prize_inr": 50000,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management"
+   ],
+   "source": "Unstop",
+   "est_entries": 20,
+   "chance": 0.147,
    "score": -84.9
   },
   {
@@ -4606,36 +4508,6 @@
    "est_entries": 10,
    "chance": 0.2,
    "score": -85.5
-  },
-  {
-   "id": "cw48837",
-   "title": "Communication Arts 2027 Illustration Competition",
-   "summary": "Communication Arts has opened the 2027 Illustration Competition, open for new work — first published or produced between January 2026 and January 2027. The Communication Arts Illustration Competition is the most prestigious competition for creativity in illustration.",
-   "url": "https://www.contestwatchers.com/communication-arts-2027-illustration-competition/",
-   "cats": [
-    "annual",
-    "drawing",
-    "open",
-    "painting",
-    "video",
-    "visual-arts"
-   ],
-   "dday": "1+ month remaining",
-   "cat": "해외 공모전",
-   "period": "22 January 2027",
-   "n_prizes": 21,
-   "ai_welcome": false,
-   "flags": [
-    "참가비"
-   ],
-   "reasons": [
-    "참가비: '…etition – Entry Fees   Advertising : $40 single entry/$80 series  B…'"
-   ],
-   "rv": 6,
-   "source": "ContestWatchers",
-   "est_entries": 300,
-   "chance": 0.07,
-   "score": -85.8
   },
   {
    "id": "us1849765",
@@ -4665,7 +4537,7 @@
    "url": "https://unstop.com/competitions/saudagar-gravity-2k26-jaipuria-institute-of-management-noida-1847938",
    "period": "2026-12-15",
    "cat": "해외 공모전",
-   "registrations": 0,
+   "registrations": 1,
    "n_prizes": 2,
    "prize_inr": 17000,
    "flags": [
@@ -4680,46 +4552,25 @@
    "score": -85.9
   },
   {
-   "id": "us1841838",
-   "title": "Johari: An Equity Research Competition",
-   "organ": "Symbiosis Institute of Management Studies (SIMS), Pune",
-   "url": "https://unstop.com/competitions/johari-an-equity-research-competition-symbiosis-institute-of-management-studies-sims-pune-1841838",
-   "period": "2027-01-09",
+   "id": "us1844967",
+   "title": "Hackwise: The Hackathon Event | IRIS'27",
+   "organ": "Indian Institute of Management (IIM), Indore",
+   "url": "https://unstop.com/hackathons/hackwise-the-hackathon-event-iris27-iris-2027-iim-indores-flagship-fest-iim-indore-1844967",
+   "period": "2026-12-19",
    "cat": "해외 공모전",
-   "registrations": 66,
-   "n_prizes": 3,
-   "prize_inr": 40000,
+   "registrations": 4,
+   "n_prizes": 1,
+   "prize_inr": 60000,
    "flags": [
     "자격제한"
    ],
    "reasons": [
-    "대상: Postgraduate, Undergraduate, Management"
+    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others"
    ],
    "source": "Unstop",
-   "est_entries": 20,
-   "chance": 0.152,
-   "score": -85.9
-  },
-  {
-   "id": "us1844137",
-   "title": "OpsTacle 1.0",
-   "organ": "Indian Institute of Management (IIM), Sirmaur",
-   "url": "https://unstop.com/quiz/opstacle-10-iim-sirmaur-1844137",
-   "period": "2026-12-16",
-   "cat": "해외 공모전",
-   "registrations": 44,
-   "n_prizes": 3,
-   "prize_inr": 2000,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Postgraduate, Management"
-   ],
-   "source": "Unstop",
-   "est_entries": 13,
-   "chance": 0.227,
-   "score": -86.1
+   "est_entries": 10,
+   "chance": 0.1,
+   "score": -86.5
   },
   {
    "id": "us1826572",
@@ -4743,6 +4594,35 @@
    "score": -86.5
   },
   {
+   "id": "cw50463",
+   "title": "The ADC 106th Annual Awards",
+   "summary": "The One Club for Creativity has announced the ADC 106th Annual Awards. The 106th edition of the world’s longest continuously running awards program for craft and innovation is open for entries. The competition invites industry professionals, including freelancers, from around the world. It seeks work in design, advertising, film and video, product design, gaming, artificial intelligence, photography, illustration, experiential and publication design.",
+   "url": "https://www.contestwatchers.com/the-adc-106th-annual-awards/",
+   "cats": [
+    "annual",
+    "multimedia",
+    "multiple-disciplines",
+    "open",
+    "visual-arts"
+   ],
+   "dday": "3+ months remaining",
+   "cat": "해외 공모전",
+   "period": "5 March 2027",
+   "n_prizes": 17,
+   "ai_welcome": false,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "전문가·자격 보유자 한정: '…ated craft fields   Eligibility is limited to industry professionals. School work and sp…'"
+   ],
+   "rv": 7,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.057,
+   "score": -86.6
+  },
+  {
    "id": "cw50249",
    "title": "Seattle International Film Festival (SIFF) 2027",
    "summary": "Seattle International Film Festival (SIFF) has opened its call for submissions for 2027, scheduled from 13-23 May at SIFF Cinemas and venues throughout the region. In 2027, the Seattle International Film Festival will be celebrating 53 years of presenting the best in international and independent films from around the globe.",
@@ -4763,7 +4643,7 @@
    "reasons": [
     "참가비: '…F) 2027 – Submission Fees   If your film is 40 minutes o…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.043,
@@ -4792,7 +4672,7 @@
    "reasons": [
     "참가비: '…A) 2027 – Entry Fees   Early Bird registration ( 13 November…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.033,
@@ -4805,7 +4685,7 @@
    "url": "https://unstop.com/competitions/b2c-the-marketing-case-competition-iris-2027-iim-indores-flagship-fest-iim-indore-1823667",
    "period": "2027-01-24",
    "cat": "해외 공모전",
-   "registrations": 44,
+   "registrations": 45,
    "n_prizes": 1,
    "prize_inr": 60000,
    "flags": [
@@ -4815,9 +4695,9 @@
     "대상: Engineering Students, Postgraduate, Undergraduate, Management"
    ],
    "source": "Unstop",
-   "est_entries": 13,
-   "chance": 0.076,
-   "score": -88.0
+   "est_entries": 14,
+   "chance": 0.074,
+   "score": -88.1
   },
   {
    "id": "cw50747",
@@ -4841,59 +4721,10 @@
    "reasons": [
     "참가비: '…ds 2027 – Entry Fees   All fees are in USD, charged…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.03,
-   "score": -88.2
-  },
-  {
-   "id": "cw49375",
-   "title": "Communication Arts 2027 Photography Competition",
-   "summary": "Enter the most prestigious competition for creativity in photography, the Communication Arts Photography Competition — now open for entries for 2027. Any photograph, originating from any country, first published or produced from March 2026 through March 2027 is eligible.",
-   "url": "https://www.contestwatchers.com/communication-arts-2027-photography-competition/",
-   "cats": [
-    "annual",
-    "open",
-    "photography",
-    "video"
-   ],
-   "dday": "4+ months remaining",
-   "cat": "해외 공모전",
-   "period": "26 March 2027",
-   "n_prizes": 9,
-   "ai_welcome": false,
-   "flags": [
-    "참가비"
-   ],
-   "reasons": [
-    "참가비: '…etition – Entry Fees   $40 single print entry / $80 print ser…'"
-   ],
-   "rv": 6,
-   "source": "ContestWatchers",
-   "est_entries": 300,
-   "chance": 0.03,
-   "score": -88.2
-  },
-  {
-   "id": "us1843198",
-   "title": "Scetathon 2.0",
-   "organ": "Sarvajanik College of Engineering and Technology (SCET), Surat",
-   "url": "https://unstop.com/hackathons/scetathon-20-sarvajanik-college-of-engineering-and-technology-scet-surat-1843198",
-   "period": "2026-12-26",
-   "cat": "해외 공모전",
-   "registrations": 75,
-   "n_prizes": 3,
-   "prize_inr": 30000,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Arts, Commerce, Sciences & Others"
-   ],
-   "source": "Unstop",
-   "est_entries": 22,
-   "chance": 0.133,
    "score": -88.2
   },
   {
@@ -4918,7 +4749,7 @@
    "reasons": [
     "참가비: '…ercolor – Entry Fees   Super Early Bird Deadline: 11 August 20…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.027,
@@ -4947,7 +4778,7 @@
    "reasons": [
     "참가비: '…arly-bird entry fee: $20   Regular entry fee: $40   Finalis…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.027,
@@ -4975,7 +4806,7 @@
    "reasons": [
     "참가비: '…etition – Entry Fees   Entry fees are set at $22 per image…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.027,
@@ -5005,7 +4836,7 @@
    "reasons": [
     "AI 금지: '…school assignments. AI text-to-image generated submissions are not accepted in the Advertising…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.027,
@@ -5061,7 +4892,7 @@
    "reasons": [
     "학생 전용(사이트 분류)"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.023,
@@ -5089,7 +4920,34 @@
    "reasons": [
     "참가비: '…on 2027 – Entry Fee   The entry fee of $25 is reques…'"
    ],
-   "rv": 6,
+   "rv": 7,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.023,
+   "score": -88.6
+  },
+  {
+   "id": "cw50565",
+   "title": "World Food Photography Awards 2027",
+   "summary": "The World Food Photography Awards 2027 has opened for entries. The Awards celebrate exceptional photography telling stories of food: from growing and harvesting, cooking and eating, celebrating to surviving. You do not need to specialise in food photography. With 26 categories to choose from, there’s something for every style of photographer: travel, still life, documentary, portrait & more. It’s the story that matters.",
+   "url": "https://www.contestwatchers.com/world-food-photography-awards-2027/",
+   "cats": [
+    "annual",
+    "open",
+    "photography"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "7 February 2027",
+   "n_prizes": 7,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…ds 2027 – Entry Fees   Adult entries : £35 covers up…'"
+   ],
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.023,
@@ -5118,7 +4976,7 @@
    "reasons": [
     "학생 전용(사이트 분류)"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.023,
@@ -5144,7 +5002,7 @@
    "reasons": [
     "참가비: '…etition – Registration Fees   Early Registration: €89   Standar…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.023,
@@ -5171,7 +5029,7 @@
    "reasons": [
     "참가비: '…rd 2027 – Submission Fees   Vincent van Gogh Photo Award   1 Photo: €1…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.02,
@@ -5187,7 +5045,7 @@
     "architecture",
     "open"
    ],
-   "dday": "1+ day remaining",
+   "dday": "23+ hours remaining",
    "cat": "해외 공모전",
    "period": "10 December 2026",
    "n_prizes": 5,
@@ -5198,7 +5056,7 @@
    "reasons": [
     "참가비: '…se 2026 – Entry Fees   Early Bird Registrations (until 21st August…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.017,
@@ -5226,7 +5084,7 @@
    "reasons": [
     "참가비: '…al 2027 – Entry Fees   Early Bird (30th November 2026): free su…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.017,
@@ -5254,7 +5112,7 @@
    "reasons": [
     "참가비: '…DC2027) – Entry Fees   Early Registration – until 28 February…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.017,
@@ -5281,7 +5139,7 @@
    "reasons": [
     "참가비: '…al 2027 – Entry Fees   Early Bird ( 11 December 2026 ) – £22 per entry…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.013,
@@ -5308,7 +5166,7 @@
    "reasons": [
     "참가비: '…Fee   The registration fee for one application / jazz band is 140 Euro .  Links…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.013,
@@ -5338,11 +5196,39 @@
    "reasons": [
     "참가비: '…ds 2027 – Registration Fee   The registration fee is €150 per entry…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.013,
    "score": -89.2
+  },
+  {
+   "id": "cw49762",
+   "title": "Protective Shelter at Tell es-Sultan/Ancient Jericho – Design Competition",
+   "summary": "UNESCO, in cooperation with the Palestinian Ministry of Tourism and Antiquities (MoTA) and with the financial support of Italy through the Italian Agency for Development Cooperation (AICS), has opened an international, single-stage architectural design competition to select a winning design for the Construction of a Protective Shelter over Trench I at the Ancient Jericho/Tell es-Sultan Archaeological Site in the State of Palestine. Тhe competition is an international open call conducted in open procedure and endorsed by the International Union of Architects (UIA), inviting submissions from architects and engineers worldwide.",
+   "url": "https://www.contestwatchers.com/protective-shelter-at-tell-es-sultan-ancient-jericho-design-competition/",
+   "cats": [
+    "architecture",
+    "free",
+    "multiple-disciplines",
+    "open"
+   ],
+   "dday": "6+ days remaining",
+   "cat": "해외 공모전",
+   "period": "15 December 2026",
+   "n_prizes": 3,
+   "ai_welcome": false,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "전문가·자격 보유자 한정: '…cts (UIA), inviting submissions from architects and engineers worldwide. Contest…'"
+   ],
+   "rv": 7,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.01,
+   "score": -89.4
   },
   {
    "id": "cw50897",
@@ -5367,7 +5253,7 @@
    "reasons": [
     "학생 전용(사이트 분류)"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
@@ -5394,7 +5280,7 @@
    "reasons": [
     "참가비: '…26-2027 – Registration Fees   Early Bird Registration (1 April 2026 – 10 June…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
@@ -5423,7 +5309,7 @@
    "reasons": [
     "참가비: '…rd 2027 – Entry Fee   $100 – Young Talents  $150 – Freelan…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
@@ -5450,7 +5336,7 @@
    "reasons": [
     "참가비: '…etition – Registration Fees   Early Registration (20 November 2026 – 15 Janu…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
@@ -5478,7 +5364,7 @@
    "reasons": [
     "참가비: '…al 2027 – Submission Fees   The submission fee starts at 8 Euro and vari…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
@@ -5506,7 +5392,7 @@
    "reasons": [
     "참가비: '…estival – Submission Fees   The submission fee is 20 EUR by 31st October…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
@@ -5534,32 +5420,11 @@
    "reasons": [
     "참가비: '…(CIFAC) – Entry Fees   The entry fee is $55 for up to 5 images –…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
    "score": -89.4
-  },
-  {
-   "id": "us1844308",
-   "title": "Navikaran'26 - Ranniti: A National Level Case Study Competition",
-   "organ": "K J Somaiya Institute of Management (KJ SIM), Mumbai",
-   "url": "https://unstop.com/competitions/navikaran26-ranniti-a-national-level-case-study-competition-kjsim-mumbai-1844308",
-   "period": "2026-12-20",
-   "cat": "해외 공모전",
-   "registrations": 59,
-   "n_prizes": 2,
-   "prize_inr": 30000,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Postgraduate, Management"
-   ],
-   "source": "Unstop",
-   "est_entries": 18,
-   "chance": 0.113,
-   "score": -89.5
   },
   {
    "id": "cw49548",
@@ -5585,7 +5450,7 @@
    "reasons": [
     "참가비: '…ds 2027 – Entry Fees   Students and graduates within 6 months ca…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.007,
@@ -5613,71 +5478,11 @@
    "reasons": [
     "참가비: '…ival 2027 Entry Fees   The entry fee starts at $40 (Australi…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.007,
    "score": -89.6
-  },
-  {
-   "id": "cw50215",
-   "title": "Communication Arts Design Competition 2027",
-   "summary": "Communication Arts invites you to enter the most prestigious competition for creativity in graphic design, the Communication Arts Design Competition. Any design project printed, published or aired for the first time from May 2026 through May 2027 is eligible.",
-   "url": "https://www.contestwatchers.com/communication-arts-design-competition-2027/",
-   "cats": [
-    "annual",
-    "graphic-design",
-    "multimedia",
-    "open",
-    "video"
-   ],
-   "dday": "5+ months remaining",
-   "cat": "해외 공모전",
-   "period": "21 May 2027",
-   "n_prizes": 2,
-   "ai_welcome": false,
-   "flags": [
-    "참가비"
-   ],
-   "reasons": [
-    "참가비: '…on 2027 – Entry Fees   Fees start at $45 per entry…'"
-   ],
-   "rv": 6,
-   "source": "ContestWatchers",
-   "est_entries": 300,
-   "chance": 0.007,
-   "score": -89.6
-  },
-  {
-   "id": "wv112630",
-   "ix": "112630",
-   "title": "2026년 청년 모두를 위한 재무상담 우수사례 수기 공모전",
-   "organ": "서민금융진흥원",
-   "dday": "D-5",
-   "views": 1862,
-   "cat": "웹/모바일/IT",
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112630",
-   "target": "일반인, 대학생, 기타",
-   "field": "문학/글/시나리오",
-   "period": "2026-12-01 ~ 2026-12-13",
-   "total_prize": "1천만원이하",
-   "first_prize": "50만원",
-   "homepage": "https://www.kinfa.or.kr/fill4young/participation/noticeDetail.do?bulbdSno=1702",
-   "body_len": 881,
-   "flags": [
-    "AI금지"
-   ],
-   "reasons": [
-    "AI 금지 조항: '…변화 및 성과(25점)  - 사례 확산성(25점)  ■ 유의 사항  - 생성형 인공지능(AI)을 활용하여 전부를 생성·작성한 작품은 응모 불가  - 선정작은 우수사례집 및 홍보 콘텐츠 제작 등에 활용될 수 있음…'"
-   ],
-   "ai_welcome": false,
-   "n_prizes": 6,
-   "prize_won": 500000,
-   "rv": 6,
-   "source": "위비티",
-   "est_entries": 47,
-   "chance": 0.129,
-   "score": -89.8
   },
   {
    "id": "cw50806",
@@ -5702,7 +5507,7 @@
    "reasons": [
     "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -5730,7 +5535,7 @@
    "reasons": [
     "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -5760,7 +5565,7 @@
    "reasons": [
     "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -5788,7 +5593,7 @@
    "reasons": [
     "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -5818,7 +5623,7 @@
    "reasons": [
     "학생 전용(사이트 분류)"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -5845,7 +5650,37 @@
    "reasons": [
     "참가비: '…Contest – Entry Fees   The entry fee is 20 Euro per appl…'"
    ],
-   "rv": 6,
+   "rv": 7,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -89.8
+  },
+  {
+   "id": "cw49897",
+   "title": "The Adachi UKIYOE Award 2026",
+   "summary": "The Adachi UKIYOE Award is an international competition seeking artists to create new ukiyo-e for today. The Award is based on the traditional collaborative system of ukiyo-e production, in which the eshi (artist) creates the original design, the horishi (carver) carves the woodblocks, and the surishi (printer) prints the image. Contemporary artists are invited to take on the role of the eshi, bringing their own visual language and ideas to this centuries-old process.",
+   "url": "https://www.contestwatchers.com/the-adachi-ukiyoe-award-2026/",
+   "cats": [
+    "annual",
+    "drawing",
+    "graphic-design",
+    "open",
+    "painting",
+    "printmaking"
+   ],
+   "dday": "2+ weeks remaining",
+   "cat": "해외 공모전",
+   "period": "25 December 2026",
+   "n_prizes": 1,
+   "ai_welcome": false,
+   "flags": [
+    "참가비"
+   ],
+   "reasons": [
+    "참가비: '…rd 2026 – Application Fee   The application fee is JPY 2,000 . The fee…'"
+   ],
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -5873,7 +5708,7 @@
    "reasons": [
     "참가비: '…al 2027 – Entry Fees   Entry fee starts from 10 Euro and vari…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -5903,7 +5738,7 @@
    "reasons": [
     "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -5932,7 +5767,7 @@
    "reasons": [
     "참가비: '…etition – Entry Fees   Entry fees start from $35 vary depe…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -5960,11 +5795,63 @@
    "reasons": [
     "참가비: '…CU 2027 – Submission Fees   Submission fees start from 20 Euro and vary…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
    "score": -89.8
+  },
+  {
+   "id": "us1844308",
+   "title": "Navikaran'26 - Ranniti: A National Level Case Study Competition",
+   "organ": "K J Somaiya Institute of Management (KJ SIM), Mumbai",
+   "url": "https://unstop.com/competitions/navikaran26-ranniti-a-national-level-case-study-competition-kjsim-mumbai-1844308",
+   "period": "2026-12-20",
+   "cat": "해외 공모전",
+   "registrations": 62,
+   "n_prizes": 2,
+   "prize_inr": 30000,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "대상: Postgraduate, Management"
+   ],
+   "source": "Unstop",
+   "est_entries": 19,
+   "chance": 0.108,
+   "score": -89.8
+  },
+  {
+   "id": "wv112630",
+   "ix": "112630",
+   "title": "2026년 청년 모두를 위한 재무상담 우수사례 수기 공모전",
+   "organ": "서민금융진흥원",
+   "dday": "D-5",
+   "views": 1903,
+   "cat": "웹/모바일/IT",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=6&gbn=view&ix=112630",
+   "target": "일반인, 대학생, 기타",
+   "field": "문학/글/시나리오",
+   "period": "2026-12-01 ~ 2026-12-13",
+   "total_prize": "1천만원이하",
+   "first_prize": "50만원",
+   "homepage": "https://www.kinfa.or.kr/fill4young/participation/noticeDetail.do?bulbdSno=1702",
+   "body_len": 881,
+   "flags": [
+    "AI금지"
+   ],
+   "reasons": [
+    "AI 금지 조항: '…변화 및 성과(25점)  - 사례 확산성(25점)  ■ 유의 사항  - 생성형 인공지능(AI)을 활용하여 전부를 생성·작성한 작품은 응모 불가  - 선정작은 우수사례집 및 홍보 콘텐츠 제작 등에 활용될 수 있음…'"
+   ],
+   "ai_welcome": false,
+   "n_prizes": 6,
+   "prize_won": 500000,
+   "rv": 7,
+   "source": "위비티",
+   "est_entries": 48,
+   "chance": 0.126,
+   "score": -89.9
   },
   {
    "id": "us1848793",
@@ -5994,7 +5881,7 @@
    "url": "https://unstop.com/competitions/chakra-vedha-marketing-case-study-spardha-27-vaikunth-mehta-national-institute-of-cooperative-management-va-1832479",
    "period": "2027-01-23",
    "cat": "해외 공모전",
-   "registrations": 177,
+   "registrations": 181,
    "n_prizes": 3,
    "prize_inr": 50000,
    "flags": [
@@ -6004,8 +5891,8 @@
     "대상: Engineering Students, Postgraduate, Undergraduate, Management"
    ],
    "source": "Unstop",
-   "est_entries": 53,
-   "chance": 0.056,
+   "est_entries": 54,
+   "chance": 0.055,
    "score": -90.4
   },
   {
@@ -6036,7 +5923,7 @@
    "url": "https://unstop.com/quiz/business-quiz-medha-manthan-spardha-27-vaikunth-mehta-national-institute-of-cooperative-management-vamnicom-pune-ma-1832574",
    "period": "2027-01-23",
    "cat": "해외 공모전",
-   "registrations": 189,
+   "registrations": 191,
    "n_prizes": 3,
    "prize_inr": 50000,
    "flags": [
@@ -6047,29 +5934,8 @@
    ],
    "source": "Unstop",
    "est_entries": 57,
-   "chance": 0.053,
+   "chance": 0.052,
    "score": -90.6
-  },
-  {
-   "id": "us1840474",
-   "title": "Position or Pivot: The Marketing Case Competition",
-   "organ": "Indian Institute of Management (IIM), Guwahati",
-   "url": "https://unstop.com/competitions/position-or-pivot-the-marketing-case-competition-indian-institute-of-management-iim-guwahati-1840474",
-   "period": "2026-12-22",
-   "cat": "해외 공모전",
-   "registrations": 96,
-   "n_prizes": 3,
-   "prize_inr": 19497,
-   "flags": [
-    "자격제한"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management"
-   ],
-   "source": "Unstop",
-   "est_entries": 29,
-   "chance": 0.104,
-   "score": -91.3
   },
   {
    "id": "us1834798",
@@ -6078,7 +5944,7 @@
    "url": "https://unstop.com/competitions/cyberslayer-ctf-2027-kasegaon-education-societys-rajarambapu-institute-of-technology-rit-sangli-1834798",
    "period": "2027-02-06",
    "cat": "해외 공모전",
-   "registrations": 200,
+   "registrations": 205,
    "n_prizes": 3,
    "prize_inr": 45000,
    "flags": [
@@ -6088,9 +5954,30 @@
     "대상: Engineering Students, Postgraduate, Undergraduate, Management"
    ],
    "source": "Unstop",
-   "est_entries": 60,
-   "chance": 0.05,
+   "est_entries": 62,
+   "chance": 0.049,
    "score": -91.4
+  },
+  {
+   "id": "us1840474",
+   "title": "Position or Pivot: The Marketing Case Competition",
+   "organ": "Indian Institute of Management (IIM), Guwahati",
+   "url": "https://unstop.com/competitions/position-or-pivot-the-marketing-case-competition-indian-institute-of-management-iim-guwahati-1840474",
+   "period": "2026-12-22",
+   "cat": "해외 공모전",
+   "registrations": 100,
+   "n_prizes": 3,
+   "prize_inr": 19497,
+   "flags": [
+    "자격제한"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management"
+   ],
+   "source": "Unstop",
+   "est_entries": 30,
+   "chance": 0.1,
+   "score": -91.6
   },
   {
    "id": "us1816924",
@@ -6120,7 +6007,7 @@
    "url": "https://unstop.com/competitions/call-for-hr-articles-impressions-december-2026-iim-rohtak-1844610",
    "period": "2026-12-26",
    "cat": "해외 공모전",
-   "registrations": 7,
+   "registrations": 8,
    "n_prizes": 1,
    "prize_inr": 500,
    "flags": [
@@ -6156,39 +6043,12 @@
    "score": -93.9
   },
   {
-   "id": "dp32134",
-   "title": "Dev Winter of Creativity",
-   "organ": "Hackspire AI",
-   "url": "https://devwoc.devpost.com/",
-   "dday": "1 day left",
-   "period": "Dec 02 - 09, 2026",
-   "prize_usd": 0,
-   "n_prizes": 1,
-   "registrations": 82,
-   "themes": [
-    "Enterprise",
-    "Low/No Code",
-    "Productivity"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 10,
-   "chance": 0.1,
-   "score": -94.0
-  },
-  {
    "id": "wv112414",
    "ix": "112414",
    "title": "제5회 위즈덤하우스 어린이청소년 판타지문학상 공모",
    "organ": "위즈덤하우스",
    "dday": "D-12",
-   "views": 3456,
+   "views": 3489,
    "cat": "문학/글/시나리오",
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=9&gbn=view&ix=112414",
    "target": "일반인, 대학생",
@@ -6209,11 +6069,65 @@
    "ai_welcome": false,
    "n_prizes": 0,
    "prize_won": 20000000,
-   "rv": 6,
+   "rv": 7,
    "source": "위비티",
-   "est_entries": 86,
-   "chance": 0.012,
+   "est_entries": 87,
+   "chance": 0.011,
    "score": -94.3
+  },
+  {
+   "id": "dp32093",
+   "title": "FRONTIER//26",
+   "organ": "LoveHack",
+   "url": "https://frontier26.devpost.com/",
+   "dday": "16 days left",
+   "period": "Dec 04 - 24, 2026",
+   "prize_usd": 0,
+   "n_prizes": 1,
+   "registrations": 279,
+   "themes": [
+    "Machine Learning/AI",
+    "Beginner Friendly",
+    "Low/No Code"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 28,
+   "chance": 0.036,
+   "score": -97.8
+  },
+  {
+   "id": "dp31960",
+   "title": "ML Empowerment Build Challenge 4.0 (250K IN PRIZES!)",
+   "organ": "ML Empowerment Foundation",
+   "url": "https://ml-build-challenge-4.devpost.com/",
+   "dday": "7 days left",
+   "period": "Nov 01 - Dec 16, 2026",
+   "prize_usd": 0,
+   "n_prizes": 1,
+   "registrations": 516,
+   "themes": [
+    "Beginner Friendly",
+    "Machine Learning/AI",
+    "Social Good"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 52,
+   "chance": 0.019,
+   "score": -98.8
   },
   {
    "id": "dp32141",
@@ -6229,33 +6143,6 @@
     "Beginner Friendly",
     "Education",
     "Social Good"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 10,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp31767",
-   "title": "Westlake_Chaparrals_Hack",
-   "organ": "Westlake High School",
-   "url": "https://chaparrals.devpost.com/",
-   "dday": "5 days left",
-   "period": "Dec 05 - 12, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 10,
-   "themes": [
-    "Beginner Friendly",
-    "Low/No Code",
-    "Open Ended"
    ],
    "cat": "해외 해커톤",
    "flags": [
@@ -6323,140 +6210,6 @@
    "score": -100.0
   },
   {
-   "id": "dp32017",
-   "title": "Inceptrix 3.0",
-   "organ": "Tech Council - Jain Univeristy",
-   "url": "https://inceptrix-hackathon.devpost.com/",
-   "dday": "16 days left",
-   "period": "Nov 05 - Dec 24, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 144,
-   "themes": [
-    "Beginner Friendly",
-    "Education",
-    "Web"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 14,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp32133",
-   "title": "Creators AI Winter Challenge ",
-   "organ": "Creators AI ",
-   "url": "https://creators-ai-winter-challenge.devpost.com/",
-   "dday": "1 day left",
-   "period": "Nov 19 - Dec 09, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 257,
-   "themes": [
-    "Enterprise",
-    "Fintech",
-    "Productivity"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 26,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp31798",
-   "title": "Taskforge",
-   "organ": "HackathonForEveryone",
-   "url": "https://taskforge.devpost.com/",
-   "dday": "2 days left",
-   "period": "Oct 17 - Dec 10, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 298,
-   "themes": [
-    "Beginner Friendly",
-    "Quantum"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 30,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp32267",
-   "title": "Global Open source competition (Elite Coders Winter of Code)",
-   "organ": "elite coders",
-   "url": "https://ecwoc.devpost.com/",
-   "dday": "23 days left",
-   "period": "Nov 29 - Dec 31, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 49,
-   "themes": [
-    "Beginner Friendly",
-    "Low/No Code",
-    "Open Ended"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 10,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp31108",
-   "title": "InnovArt 2027: Art and Technology Hack Day",
-   "organ": "Binnovative",
-   "url": "https://innovart2027.devpost.com/",
-   "dday": "25 days left",
-   "period": "Aug 23, 2026 - Jan 02, 2027",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 443,
-   "themes": [
-    "Music/Art",
-    "Beginner Friendly",
-    "Open Ended"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 44,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
    "id": "dp31641",
    "title": "AGENTRA 2K26",
    "organ": "Innovation Hacks",
@@ -6480,87 +6233,6 @@
    ],
    "source": "Devpost",
    "est_entries": 10,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp31297",
-   "title": "BUILD 4 ALL",
-   "organ": "CS4ALL",
-   "url": "https://build4all.devpost.com/",
-   "dday": "4 days left",
-   "period": "Dec 05 - 12, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 311,
-   "themes": [
-    "Beginner Friendly",
-    "Education",
-    "Machine Learning/AI"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 31,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp30740",
-   "title": "Code for Humanity",
-   "organ": "nill",
-   "url": "https://code-for-humanity.devpost.com/",
-   "dday": "about 1 month left",
-   "period": "Jul 16, 2026 - Jan 15, 2027",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 1142,
-   "themes": [
-    "Education",
-    "Machine Learning/AI",
-    "Web"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 114,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp31960",
-   "title": "ML Empowerment Build Challenge 4.0 (250K IN PRIZES!)",
-   "organ": "ML Empowerment Foundation",
-   "url": "https://ml-build-challenge-4.devpost.com/",
-   "dday": "8 days left",
-   "period": "Nov 01 - Dec 16, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 511,
-   "themes": [
-    "Beginner Friendly",
-    "Machine Learning/AI",
-    "Social Good"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 51,
    "chance": 0.0,
    "score": -100.0
   },
@@ -6592,87 +6264,6 @@
    "score": -100.0
   },
   {
-   "id": "dp32093",
-   "title": "FRONTIER//26",
-   "organ": "LoveHack",
-   "url": "https://frontier26.devpost.com/",
-   "dday": "16 days left",
-   "period": "Dec 04 - 24, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 278,
-   "themes": [
-    "Machine Learning/AI",
-    "Beginner Friendly",
-    "Low/No Code"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 28,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp32024",
-   "title": "Relate by Neo4j Hackathon",
-   "organ": "Neo4j",
-   "url": "https://relate.devpost.com/",
-   "dday": "3 days left",
-   "period": "Nov 11 - Dec 11, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 1637,
-   "themes": [
-    "Databases",
-    "Machine Learning/AI",
-    "Productivity"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 164,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "dp32072",
-   "title": "InnovateHER Hackathon: Girls Who Code",
-   "organ": "Girls Who Code",
-   "url": "https://hackathon-girls-who-code.devpost.com/",
-   "dday": "5 days left",
-   "period": "Nov 10 - Dec 13, 2026",
-   "prize_usd": 0,
-   "n_prizes": 0,
-   "registrations": 330,
-   "themes": [
-    "Beginner Friendly",
-    "Open Ended",
-    "Social Good"
-   ],
-   "cat": "해외 해커톤",
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Devpost",
-   "est_entries": 33,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
    "id": "dp31734",
    "title": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
    "organ": "COLORSTACKatFIU",
@@ -6700,15 +6291,95 @@
    "score": -100.0
   },
   {
+   "id": "dp32017",
+   "title": "Inceptrix 3.0",
+   "organ": "Tech Council - Jain Univeristy",
+   "url": "https://inceptrix-hackathon.devpost.com/",
+   "dday": "16 days left",
+   "period": "Nov 05 - Dec 24, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 144,
+   "themes": [
+    "Beginner Friendly",
+    "Education",
+    "Web"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 14,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp32267",
+   "title": "Global Open source competition (Elite Coders Winter of Code)",
+   "organ": "elite coders",
+   "url": "https://ecwoc.devpost.com/",
+   "dday": "23 days left",
+   "period": "Nov 29 - Dec 31, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 51,
+   "themes": [
+    "Beginner Friendly",
+    "Low/No Code",
+    "Open Ended"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp31798",
+   "title": "Taskforge",
+   "organ": "HackathonForEveryone",
+   "url": "https://taskforge.devpost.com/",
+   "dday": "2 days left",
+   "period": "Oct 17 - Dec 10, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 299,
+   "themes": [
+    "Beginner Friendly",
+    "Quantum"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 30,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
    "id": "dp31907",
    "title": "Build Your First AI App",
    "organ": "Yasir Insights",
    "url": "https://build-your-first-ai-app.devpost.com/",
-   "dday": "1 day left",
+   "dday": "about 22 hours left",
    "period": "Oct 27 - Dec 09, 2026",
    "prize_usd": 0,
    "n_prizes": 0,
-   "registrations": 1057,
+   "registrations": 1060,
    "themes": [
     "Education",
     "Machine Learning/AI",
@@ -6727,6 +6398,33 @@
    "score": -100.0
   },
   {
+   "id": "dp31767",
+   "title": "Westlake_Chaparrals_Hack",
+   "organ": "Westlake High School",
+   "url": "https://chaparrals.devpost.com/",
+   "dday": "4 days left",
+   "period": "Dec 05 - 12, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 11,
+   "themes": [
+    "Beginner Friendly",
+    "Low/No Code",
+    "Open Ended"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
    "id": "dp31905",
    "title": "Teens in AI Global Challenge 2027",
    "organ": "Teens in AI",
@@ -6735,7 +6433,7 @@
    "period": "Nov 15, 2026 - Feb 15, 2027",
    "prize_usd": 0,
    "n_prizes": 0,
-   "registrations": 343,
+   "registrations": 347,
    "themes": [
     "Databases",
     "Web",
@@ -6749,7 +6447,196 @@
     "현금 상금 없음"
    ],
    "source": "Devpost",
-   "est_entries": 34,
+   "est_entries": 35,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp31108",
+   "title": "InnovArt 2027: Art and Technology Hack Day",
+   "organ": "Binnovative",
+   "url": "https://innovart2027.devpost.com/",
+   "dday": "25 days left",
+   "period": "Aug 23, 2026 - Jan 02, 2027",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 444,
+   "themes": [
+    "Music/Art",
+    "Beginner Friendly",
+    "Open Ended"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 44,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp30740",
+   "title": "Code for Humanity",
+   "organ": "nill",
+   "url": "https://code-for-humanity.devpost.com/",
+   "dday": "about 1 month left",
+   "period": "Jul 16, 2026 - Jan 15, 2027",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 1145,
+   "themes": [
+    "Education",
+    "Machine Learning/AI",
+    "Web"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 114,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp32072",
+   "title": "InnovateHER Hackathon: Girls Who Code",
+   "organ": "Girls Who Code",
+   "url": "https://hackathon-girls-who-code.devpost.com/",
+   "dday": "5 days left",
+   "period": "Nov 10 - Dec 13, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 333,
+   "themes": [
+    "Beginner Friendly",
+    "Open Ended",
+    "Social Good"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 33,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp32134",
+   "title": "Dev Winter of Creativity",
+   "organ": "Hackspire AI",
+   "url": "https://devwoc.devpost.com/",
+   "dday": "about 21 hours left",
+   "period": "Dec 02 - 09, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 86,
+   "themes": [
+    "Enterprise",
+    "Low/No Code",
+    "Productivity"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp32133",
+   "title": "Creators AI Winter Challenge ",
+   "organ": "Creators AI ",
+   "url": "https://creators-ai-winter-challenge.devpost.com/",
+   "dday": "about 21 hours left",
+   "period": "Nov 19 - Dec 09, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 258,
+   "themes": [
+    "Enterprise",
+    "Fintech",
+    "Productivity"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 26,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp31297",
+   "title": "BUILD 4 ALL",
+   "organ": "CS4ALL",
+   "url": "https://build4all.devpost.com/",
+   "dday": "4 days left",
+   "period": "Dec 05 - 12, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 313,
+   "themes": [
+    "Beginner Friendly",
+    "Education",
+    "Machine Learning/AI"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 31,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "dp32024",
+   "title": "Relate by Neo4j Hackathon",
+   "organ": "Neo4j",
+   "url": "https://relate.devpost.com/",
+   "dday": "3 days left",
+   "period": "Nov 11 - Dec 11, 2026",
+   "prize_usd": 0,
+   "n_prizes": 0,
+   "registrations": 1665,
+   "themes": [
+    "Databases",
+    "Machine Learning/AI",
+    "Productivity"
+   ],
+   "cat": "해외 해커톤",
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Devpost",
+   "est_entries": 166,
    "chance": 0.0,
    "score": -100.0
   },
@@ -6760,7 +6647,7 @@
    "url": "https://unstop.com/hackathons/30-day-ai-agent-challenge-build-a-working-ai-agent-get-it-verified-ofed-professionals-ofpeople-foundation-1850452",
    "period": "2027-01-07",
    "cat": "해외 공모전",
-   "registrations": 0,
+   "registrations": 2,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6802,7 +6689,7 @@
    "url": "https://unstop.com/competitions/stadium-liba-chrysalis-2027-loyola-institute-of-business-administration-liba-chennai-1848419",
    "period": "2027-02-13",
    "cat": "해외 공모전",
-   "registrations": 6,
+   "registrations": 7,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6823,7 +6710,7 @@
    "url": "https://unstop.com/quiz/battle-of-brains-department-of-computer-science-engineeringpec-1843845",
    "period": "2027-01-07",
    "cat": "해외 공모전",
-   "registrations": 127,
+   "registrations": 135,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6833,7 +6720,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 38,
+   "est_entries": 40,
    "chance": 0.0,
    "score": -100.0
   },
@@ -6844,7 +6731,7 @@
    "url": "https://unstop.com/competitions/hacksphere-chennai-institute-of-technology-1847521",
    "period": "2026-12-22",
    "cat": "해외 공모전",
-   "registrations": 37,
+   "registrations": 39,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6854,7 +6741,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 11,
+   "est_entries": 12,
    "chance": 0.0,
    "score": -100.0
   },
@@ -6864,6 +6751,27 @@
    "organ": "Guru Nanak Institute of Technology",
    "url": "https://unstop.com/quiz/cloudquest-guru-nanak-institute-of-technology-guru-nanak-institute-of-technology-1847019",
    "period": "2027-01-03",
+   "cat": "해외 공모전",
+   "registrations": 39,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 12,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "us1847086",
+   "title": "Gronex Engineering Cup #2: Production Incident Debugging Contest",
+   "organ": "Gronex",
+   "url": "https://unstop.com/hackathons/gronex-engineering-cup-2-production-incident-debugging-contest-gronex-1847086",
+   "period": "2026-12-18",
    "cat": "해외 공모전",
    "registrations": 38,
    "n_prizes": 0,
@@ -6880,34 +6788,13 @@
    "score": -100.0
   },
   {
-   "id": "us1847086",
-   "title": "Gronex Engineering Cup #2: Production Incident Debugging Contest",
-   "organ": "Gronex",
-   "url": "https://unstop.com/hackathons/gronex-engineering-cup-2-production-incident-debugging-contest-gronex-1847086",
-   "period": "2026-12-18",
-   "cat": "해외 공모전",
-   "registrations": 35,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 10,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
    "id": "us1846941",
    "title": "AIKARTYA: The National Finance Case Competition ",
    "organ": "Indian Institute of Management (IIM), Kozhikode - Kochi Campus",
    "url": "https://unstop.com/competitions/aikartya-the-national-finance-case-competition-kaivalya-2027-indian-institute-of-management-iim-kozhikode-k-1846941",
    "period": "2027-02-14",
    "cat": "해외 공모전",
-   "registrations": 70,
+   "registrations": 78,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6917,7 +6804,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 21,
+   "est_entries": 23,
    "chance": 0.0,
    "score": -100.0
   },
@@ -6928,7 +6815,7 @@
    "url": "https://unstop.com/competitions/ideastorm-prelims-jaipur-indian-institute-of-technology-roorkee-1845669",
    "period": "2026-12-18",
    "cat": "해외 공모전",
-   "registrations": 108,
+   "registrations": 113,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6938,7 +6825,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 32,
+   "est_entries": 34,
    "chance": 0.0,
    "score": -100.0
   },
@@ -6970,7 +6857,7 @@
    "url": "https://unstop.com/quiz/cloud-quest-central-university-of-karnataka-quiz-central-university-of-karnataka-1845328",
    "period": "2027-01-03",
    "cat": "해외 공모전",
-   "registrations": 134,
+   "registrations": 135,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -6991,7 +6878,7 @@
    "url": "https://unstop.com/quiz/cloudquest-srm-university-ap-quiz-srm-university-srmap-andhra-pradesh-1845327",
    "period": "2027-01-03",
    "cat": "해외 공모전",
-   "registrations": 138,
+   "registrations": 139,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7001,7 +6888,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 41,
+   "est_entries": 42,
    "chance": 0.0,
    "score": -100.0
   },
@@ -7012,7 +6899,7 @@
    "url": "https://unstop.com/quiz/cloudquest-shri-vishnu-engineering-college-for-women-quiz-shri-vishnu-engineering-college-for-women-svecw-andhra-pr-1845325",
    "period": "2027-01-03",
    "cat": "해외 공모전",
-   "registrations": 214,
+   "registrations": 216,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7022,7 +6909,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 64,
+   "est_entries": 65,
    "chance": 0.0,
    "score": -100.0
   },
@@ -7033,7 +6920,7 @@
    "url": "https://unstop.com/quiz/cloudquest-dr-bapuji-salunkhe-institute-of-engineering-and-technology-quiz-dr-bapuji-salunkhe-institute-of-engineer-1845324",
    "period": "2027-01-03",
    "cat": "해외 공모전",
-   "registrations": 105,
+   "registrations": 106,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7054,7 +6941,7 @@
    "url": "https://unstop.com/quiz/cloudquest-pvgcet-quiz-pune-vidyarthi-grihas-college-of-engineering-and-technology-pvgcet-nashik-1844723",
    "period": "2027-01-05",
    "cat": "해외 공모전",
-   "registrations": 95,
+   "registrations": 96,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7064,7 +6951,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 28,
+   "est_entries": 29,
    "chance": 0.0,
    "score": -100.0
   },
@@ -7096,7 +6983,7 @@
    "url": "https://unstop.com/quiz/cloudquest-saraswati-college-of-engineering-saraswati-college-of-engineering-kharghar-1845330",
    "period": "2027-01-03",
    "cat": "해외 공모전",
-   "registrations": 118,
+   "registrations": 120,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7106,7 +6993,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 35,
+   "est_entries": 36,
    "chance": 0.0,
    "score": -100.0
   },
@@ -7117,7 +7004,7 @@
    "url": "https://unstop.com/competitions/national-marketing-case-competition-indian-institute-of-management-iim-kozhikode-kochi-campus-1845343",
    "period": "2027-01-05",
    "cat": "해외 공모전",
-   "registrations": 411,
+   "registrations": 448,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7127,7 +7014,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 123,
+   "est_entries": 134,
    "chance": 0.0,
    "score": -100.0
   },
@@ -7138,7 +7025,7 @@
    "url": "https://unstop.com/competitions/the-startup-summit-aiesec-1845337",
    "period": "2026-12-17",
    "cat": "해외 공모전",
-   "registrations": 78,
+   "registrations": 84,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7148,133 +7035,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 23,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "us1839490",
-   "title": "The Great Debate: Delimitation and The Future of Political Representation",
-   "organ": "InteractUp",
-   "url": "https://unstop.com/competitions/the-great-debate-delimitation-and-the-future-of-political-representation-interactup-1839490",
-   "period": "2026-12-24",
-   "cat": "해외 공모전",
-   "registrations": 43,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 13,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "us1839332",
-   "title": "Consulting Quiz",
-   "organ": "Tough Tongue AI",
-   "url": "https://unstop.com/quiz/consulting-quiz-tough-tongue-ai-1839332",
-   "period": "2026-12-13",
-   "cat": "해외 공모전",
-   "registrations": 309,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 93,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "us1839323",
-   "title": "Product Management Quiz",
-   "organ": "Tough Tongue AI",
-   "url": "https://unstop.com/quiz/product-management-quiz-tough-tongue-ai-1839323",
-   "period": "2026-12-13",
-   "cat": "해외 공모전",
-   "registrations": 311,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 93,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "us1839170",
-   "title": "AITD Events Platform Launch 2027",
-   "organ": "Aitd.Events",
-   "url": "https://unstop.com/competitions/aitd-events-platform-launch-2027-aitdevents-1839170",
-   "period": "2026-12-16",
-   "cat": "해외 공모전",
-   "registrations": 69,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 21,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "us1839496",
-   "title": "Valuation Vanguard 2026 (live Mentorship: Financial Modelling and Valuation from Basics to Advanced)",
-   "organ": "InteractUp",
-   "url": "https://unstop.com/competitions/valuation-vanguard-2026-live-mentorship-financial-modelling-and-valuation-from-basics-to-advanced-interactu-1839496",
-   "period": "2027-01-31",
-   "cat": "해외 공모전",
-   "registrations": 45,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 14,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "us1841253",
-   "title": "Winter of Code Social 2026",
-   "organ": "Code Social",
-   "url": "https://unstop.com/hackathons/winter-of-code-social-2026-code-social-1841253",
-   "period": "2027-02-01",
-   "cat": "해외 공모전",
-   "registrations": 207,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 62,
+   "est_entries": 25,
    "chance": 0.0,
    "score": -100.0
   },
@@ -7342,6 +7103,132 @@
    "score": -100.0
   },
   {
+   "id": "us1839490",
+   "title": "The Great Debate: Delimitation and The Future of Political Representation",
+   "organ": "InteractUp",
+   "url": "https://unstop.com/competitions/the-great-debate-delimitation-and-the-future-of-political-representation-interactup-1839490",
+   "period": "2026-12-24",
+   "cat": "해외 공모전",
+   "registrations": 43,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 13,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "us1839332",
+   "title": "Consulting Quiz",
+   "organ": "Tough Tongue AI",
+   "url": "https://unstop.com/quiz/consulting-quiz-tough-tongue-ai-1839332",
+   "period": "2026-12-13",
+   "cat": "해외 공모전",
+   "registrations": 312,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 94,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "us1839323",
+   "title": "Product Management Quiz",
+   "organ": "Tough Tongue AI",
+   "url": "https://unstop.com/quiz/product-management-quiz-tough-tongue-ai-1839323",
+   "period": "2026-12-13",
+   "cat": "해외 공모전",
+   "registrations": 315,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 94,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "us1839170",
+   "title": "AITD Events Platform Launch 2027",
+   "organ": "Aitd.Events",
+   "url": "https://unstop.com/competitions/aitd-events-platform-launch-2027-aitdevents-1839170",
+   "period": "2026-12-16",
+   "cat": "해외 공모전",
+   "registrations": 70,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 21,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "us1839496",
+   "title": "Valuation Vanguard 2026 (live Mentorship: Financial Modelling and Valuation from Basics to Advanced)",
+   "organ": "InteractUp",
+   "url": "https://unstop.com/competitions/valuation-vanguard-2026-live-mentorship-financial-modelling-and-valuation-from-basics-to-advanced-interactu-1839496",
+   "period": "2027-01-31",
+   "cat": "해외 공모전",
+   "registrations": 46,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 14,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
+   "id": "us1841253",
+   "title": "Winter of Code Social 2026",
+   "organ": "Code Social",
+   "url": "https://unstop.com/hackathons/winter-of-code-social-2026-code-social-1841253",
+   "period": "2027-02-01",
+   "cat": "해외 공모전",
+   "registrations": 210,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "상금없음"
+   ],
+   "reasons": [
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 63,
+   "chance": 0.0,
+   "score": -100.0
+  },
+  {
    "id": "us1843748",
    "title": "The 5-Minute Mystery Hunt: National Puzzle Challenge",
    "organ": "Ambedkar Delhi Skill and Entrepreneurship University (DSEU), Shakarpur Campus- I, Delhi",
@@ -7369,7 +7256,7 @@
    "url": "https://unstop.com/competitions/indian-macro-prediction-challenge-indiastox-1844876",
    "period": "2026-12-12",
    "cat": "해외 공모전",
-   "registrations": 44,
+   "registrations": 45,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7379,7 +7266,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 13,
+   "est_entries": 14,
    "chance": 0.0,
    "score": -100.0
   },
@@ -7405,109 +7292,6 @@
    "score": -100.0
   },
   {
-   "id": "us1843777",
-   "title": "Cosmothon",
-   "organ": "Cosmino",
-   "url": "https://unstop.com/hackathons/cosmothon-cosmino-1843777",
-   "period": "2026-12-12",
-   "cat": "해외 공모전",
-   "registrations": 243,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 73,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "us1842139",
-   "title": "IIT Bombay x Google Gemini",
-   "organ": "Mumbai University (MU), Mumbai",
-   "url": "https://unstop.com/competitions/get-questing-mumbai-university-mu-mumbai-1842139",
-   "period": "2026-12-16",
-   "cat": "해외 공모전",
-   "registrations": 538,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "상금없음"
-   ],
-   "reasons": [
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 161,
-   "chance": 0.0,
-   "score": -100.0
-  },
-  {
-   "id": "cw50565",
-   "title": "World Food Photography Awards 2027",
-   "summary": "The World Food Photography Awards 2027 has opened for entries. The Awards celebrate exceptional photography telling stories of food: from growing and harvesting, cooking and eating, celebrating to surviving. You do not need to specialise in food photography. With 26 categories to choose from, there’s something for every style of photographer: travel, still life, documentary, portrait & more. It’s the story that matters.",
-   "url": "https://www.contestwatchers.com/world-food-photography-awards-2027/",
-   "cats": [
-    "annual",
-    "open",
-    "photography"
-   ],
-   "dday": "2+ months remaining",
-   "cat": "해외 공모전",
-   "period": "7 February 2027",
-   "n_prizes": 7,
-   "ai_welcome": false,
-   "flags": [
-    "자격확인",
-    "참가비"
-   ],
-   "reasons": [
-    "나이 제한: 'under 18'",
-    "참가비: '…ds 2027 – Entry Fees   Adult entries : £35 covers up…'"
-   ],
-   "rv": 6,
-   "source": "ContestWatchers",
-   "est_entries": 300,
-   "chance": 0.023,
-   "score": -113.6
-  },
-  {
-   "id": "cw49897",
-   "title": "The Adachi UKIYOE Award 2026",
-   "summary": "The Adachi UKIYOE Award is an international competition seeking artists to create new ukiyo-e for today. The Award is based on the traditional collaborative system of ukiyo-e production, in which the eshi (artist) creates the original design, the horishi (carver) carves the woodblocks, and the surishi (printer) prints the image. Contemporary artists are invited to take on the role of the eshi, bringing their own visual language and ideas to this centuries-old process.",
-   "url": "https://www.contestwatchers.com/the-adachi-ukiyoe-award-2026/",
-   "cats": [
-    "annual",
-    "drawing",
-    "graphic-design",
-    "open",
-    "painting",
-    "printmaking"
-   ],
-   "dday": "2+ weeks remaining",
-   "cat": "해외 공모전",
-   "period": "25 December 2026",
-   "n_prizes": 1,
-   "ai_welcome": false,
-   "flags": [
-    "자격확인",
-    "참가비"
-   ],
-   "reasons": [
-    "나이 제한: 'under 18'",
-    "참가비: '…rd 2026 – Application Fee   The application fee is JPY 2,000 . The fee…'"
-   ],
-   "rv": 6,
-   "source": "ContestWatchers",
-   "est_entries": 300,
-   "chance": 0.003,
-   "score": -114.8
-  },
-  {
    "id": "cw50279",
    "title": "Poster for___. International Poster Competition – 6th Edition",
    "summary": "The Poster for___ project has opened the 6th edition of the Poster for___ International Poster Competition, inviting designers and artists from around the world to submit poster designs addressing social, environmental, cultural, and technological themes. The competition is structured around six categories.",
@@ -7528,10 +7312,10 @@
     "참가비"
    ],
    "reasons": [
-    "나이 제한: 'under 19'",
+    "나이 제한: 'participants under 19'",
     "참가비: '…Edition – Entry Fees   The entry fee is $50 per submi…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -7567,7 +7351,7 @@
    "url": "https://unstop.com/hackathons/wce-hackathon-2027-walchand-college-of-engineering-1844833",
    "period": "2027-01-28",
    "cat": "해외 공모전",
-   "registrations": 67,
+   "registrations": 69,
    "n_prizes": 6,
    "prize_inr": 150000,
    "flags": [
@@ -7579,9 +7363,39 @@
     "유료 등록"
    ],
    "source": "Unstop",
-   "est_entries": 20,
-   "chance": 0.299,
-   "score": -163.3
+   "est_entries": 21,
+   "chance": 0.29,
+   "score": -163.9
+  },
+  {
+   "id": "cw50920",
+   "title": "İstanbul Photo Awards 2027 – News Photography Contest",
+   "summary": "Anadolu Ajansı (Anadolu Agency) has opened applications for the 13th edition of the İstanbul Photo Awards, an international news photography contest. Professional photographers from around the world are eligible to enter, regardless of press affiliation. The contest seeks newsworthy images that document events, people and issues of global importance. Both published and unpublished work may be submitted.",
+   "url": "https://www.contestwatchers.com/istanbul-photo-awards-2027-news-photography-contest/",
+   "cats": [
+    "annual",
+    "free",
+    "open",
+    "photography"
+   ],
+   "dday": "2+ months remaining",
+   "cat": "해외 공모전",
+   "period": "28 January 2027",
+   "n_prizes": 5,
+   "ai_welcome": true,
+   "flags": [
+    "자격제한",
+    "AI금지"
+   ],
+   "reasons": [
+    "전문가·자격 보유자 한정: '…es.  The contest is open to professional photographers only . Freelancers, as w…'",
+    "AI 금지: '…otoshop effects and AI tools are prohibited ; only basic color…'"
+   ],
+   "rv": 7,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.017,
+   "score": -174.0
   },
   {
    "id": "us1842576",
@@ -7590,7 +7404,7 @@
    "url": "https://unstop.com/hackathons/webathon-30-mh-saboo-siddik-college-of-engineering-1842576",
    "period": "2027-01-21",
    "cat": "해외 공모전",
-   "registrations": 63,
+   "registrations": 67,
    "n_prizes": 3,
    "prize_inr": 50000,
    "flags": [
@@ -7602,9 +7416,87 @@
     "유료 등록"
    ],
    "source": "Unstop",
-   "est_entries": 19,
-   "chance": 0.159,
-   "score": -184.2
+   "est_entries": 20,
+   "chance": 0.149,
+   "score": -184.8
+  },
+  {
+   "id": "cw48837",
+   "title": "Communication Arts 2027 Illustration Competition",
+   "summary": "Communication Arts has opened the 2027 Illustration Competition, open for new work — first published or produced between January 2026 and January 2027. The Communication Arts Illustration Competition is the most prestigious competition for creativity in illustration.",
+   "url": "https://www.contestwatchers.com/communication-arts-2027-illustration-competition/",
+   "cats": [
+    "annual",
+    "drawing",
+    "open",
+    "painting",
+    "video",
+    "visual-arts"
+   ],
+   "dday": "1+ month remaining",
+   "cat": "해외 공모전",
+   "period": "22 January 2027",
+   "n_prizes": 21,
+   "ai_welcome": false,
+   "flags": [
+    "AI금지",
+    "참가비"
+   ],
+   "reasons": [
+    "AI 금지: '…unication Arts will not be accepting AI text-to-image gener…'",
+    "참가비: '…etition – Entry Fees   Advertising : $40 single entry/$80 series  B…'"
+   ],
+   "rv": 7,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.07,
+   "score": -185.8
+  },
+  {
+   "id": "us1848667",
+   "title": "The Talent Trap",
+   "organ": "Jaipuria Institute of Management (JIM), Noida",
+   "url": "https://unstop.com/competitions/the-talent-trap-gravity-2k26-jaipuria-institute-of-management-noida-1848667",
+   "period": "2026-12-15",
+   "cat": "해외 공모전",
+   "registrations": 0,
+   "n_prizes": 2,
+   "prize_inr": 13000,
+   "flags": [
+    "자격제한",
+    "참가비"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "유료 등록"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.2,
+   "score": -186.4
+  },
+  {
+   "id": "us1849670",
+   "title": "Stock Showdown",
+   "organ": "Jaipuria Institute of Management (JIM), Noida",
+   "url": "https://unstop.com/competitions/stock-showdown-gravity-2k26-jaipuria-institute-of-management-noida-1849670",
+   "period": "2026-12-15",
+   "cat": "해외 공모전",
+   "registrations": 2,
+   "n_prizes": 2,
+   "prize_inr": 13000,
+   "flags": [
+    "자격제한",
+    "참가비"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "유료 등록"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.2,
+   "score": -186.4
   },
   {
    "id": "us1848097",
@@ -7676,6 +7568,36 @@
    "score": -187.8
   },
   {
+   "id": "cw49375",
+   "title": "Communication Arts 2027 Photography Competition",
+   "summary": "Enter the most prestigious competition for creativity in photography, the Communication Arts Photography Competition — now open for entries for 2027. Any photograph, originating from any country, first published or produced from March 2026 through March 2027 is eligible.",
+   "url": "https://www.contestwatchers.com/communication-arts-2027-photography-competition/",
+   "cats": [
+    "annual",
+    "open",
+    "photography",
+    "video"
+   ],
+   "dday": "4+ months remaining",
+   "cat": "해외 공모전",
+   "period": "26 March 2027",
+   "n_prizes": 9,
+   "ai_welcome": false,
+   "flags": [
+    "AI금지",
+    "참가비"
+   ],
+   "reasons": [
+    "AI 금지: '…unication Arts will not be accepting AI text-to-image gener…'",
+    "참가비: '…etition – Entry Fees   $40 single print entry / $80 print ser…'"
+   ],
+   "rv": 7,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.03,
+   "score": -188.2
+  },
+  {
    "id": "cw50933",
    "title": "World Illustration Awards 2027",
    "summary": "The Association of Illustrators (AOI), in partnership with the USA-based Directory of Illustration, has opened the call for entries for the World Illustration Awards 2027. The awards celebrate great illustration being made around the world today. Professional and New Talent illustrators, working individually or as collectives, are invited to enter, together with commissioners, agents and tutors. The call is open to commissioned and self-initiated work across ten categories covering the breadth of contemporary illustration.",
@@ -7701,7 +7623,7 @@
     "AI 금지: '…twork produced with AI text-to-image software is not eligible.  Projects may be e…'",
     "참가비: '…ds 2027 – Entry Fees   Entry fees are:  £36 per Singl…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.027,
@@ -7732,42 +7654,42 @@
     "거주·국적 제한: '…e call is open to designers and studios living or working in Europe, and to designers outside Europe who submit work created for the Eur…'",
     "참가비: '…ds 2027 – Entry Fees   The entry fee is 169 Euro per entr…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
    "score": -189.4
   },
   {
-   "id": "cw50343",
-   "title": "Never Such Innocence International Competition 2026/27",
-   "summary": "Never Such Innocence (NSI) has opened for submissions its International Competition 2026/27. The edition runs under the theme “Through My Eyes”. The competition invites young people aged 9–18 from around the world. It welcomes entries in Poetry, Art and Short Film responding to the theme. The call is open for entries.",
-   "url": "https://www.contestwatchers.com/never-such-innocence-international-competition-2026-27/",
+   "id": "cw50215",
+   "title": "Communication Arts Design Competition 2027",
+   "summary": "Communication Arts invites you to enter the most prestigious competition for creativity in graphic design, the Communication Arts Design Competition. Any design project printed, published or aired for the first time from May 2026 through May 2027 is eligible.",
+   "url": "https://www.contestwatchers.com/communication-arts-design-competition-2027/",
    "cats": [
-    "filmmaking",
-    "free",
-    "multiple-disciplines",
+    "annual",
+    "graphic-design",
+    "multimedia",
     "open",
-    "visual-arts"
+    "video"
    ],
-   "dday": "3+ months remaining",
+   "dday": "5+ months remaining",
    "cat": "해외 공모전",
-   "period": "26 February 2027",
-   "n_prizes": 0,
+   "period": "21 May 2027",
+   "n_prizes": 2,
    "ai_welcome": false,
    "flags": [
     "AI금지",
-    "상금없음"
+    "참가비"
    ],
    "reasons": [
-    "AI 금지: '…works created using AI will not be accepted.  All submissions a…'",
-    "현금 상금 표기 없음(전시·출판 위주)"
+    "AI 금지: '…ng artists, we will not be accepting AI text-to-image gener…'",
+    "참가비: '…on 2027 – Entry Fees   Fees start at $45 per entry…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
-   "chance": 0.003,
-   "score": -189.8
+   "chance": 0.007,
+   "score": -189.6
   },
   {
    "id": "cw50884",
@@ -7792,7 +7714,7 @@
     "참가비: '…etition – Entry Fees   Standard – 69€ + VAT 30.11.2026 –…'",
     "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.003,
@@ -7805,7 +7727,7 @@
    "url": "https://unstop.com/hackathons/code-kombat-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology-iiit-bhubane-1848744",
    "period": "2027-02-07",
    "cat": "해외 공모전",
-   "registrations": 0,
+   "registrations": 1,
    "n_prizes": 1,
    "prize_inr": 30000,
    "flags": [
@@ -7822,13 +7744,151 @@
    "score": -190.2
   },
   {
+   "id": "us1850700",
+   "title": "MENDIX MAKERS APP DEVELOPMENT CONTEST",
+   "organ": "Visvesvaraya National Institute of Technology (VNIT), Nagpur",
+   "url": "https://unstop.com/competitions/mendix-makers-app-development-contest-vnit-nagpur-1850700",
+   "period": "2026-12-31",
+   "cat": "해외 공모전",
+   "registrations": 1,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1850390",
+   "title": "Quant Quiz",
+   "organ": "Indian Institute of Technology (IIT), Jodhpur",
+   "url": "https://unstop.com/quiz/quant-quiz-indian-institute-of-technology-iit-jodhpur-1850390",
+   "period": "2027-02-21",
+   "cat": "해외 공모전",
+   "registrations": 0,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1850693",
+   "title": "Hackathon/Codechallenges",
+   "organ": "Axis Institute of Technology and Management",
+   "url": "https://unstop.com/hackathons/hackathoncodechallenges-axis-institute-of-technology-and-management-1850693",
+   "period": "2026-12-23",
+   "cat": "해외 공모전",
+   "registrations": 3,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1848648",
+   "title": "Macroscopic - National Case Competition",
+   "organ": "Indian Institute of Management (IIM), Indore",
+   "url": "https://unstop.com/competitions/macroscopic-national-case-competition-iim-indore-1848648",
+   "period": "2026-12-29",
+   "cat": "해외 공모전",
+   "registrations": 30,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1850450",
+   "title": "CloudQuest - GLS University",
+   "organ": "GLS University (GLSU), Ahmedabad, Gujrat",
+   "url": "https://unstop.com/quiz/cloudquest-gls-university-gls-university-glsu-ahmedabad-gujrat-1850450",
+   "period": "2027-01-03",
+   "cat": "해외 공모전",
+   "registrations": 0,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
    "id": "us1849986",
    "title": "SIDE QUEST IRL",
    "organ": "Amity University, Mohali, Punjab",
    "url": "https://unstop.com/competitions/side-quest-irl-amity-university-mohali-punjab-1849986",
    "period": "2026-12-15",
    "cat": "해외 공모전",
-   "registrations": 5,
+   "registrations": 9,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1849996",
+   "title": "Brand Equation",
+   "organ": "Faculty Of Business Administration (GLSBBA), GLS University",
+   "url": "https://unstop.com/competitions/brand-equation-brand-blast-bazar-30-faculty-of-business-administration-glsbba-gls-university-1849996",
+   "period": "2027-01-08",
+   "cat": "해외 공모전",
+   "registrations": 2,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7851,7 +7911,7 @@
    "url": "https://unstop.com/competitions/battle-of-traders-indian-institute-of-technology-iit-jodhpur-1849992",
    "period": "2027-02-14",
    "cat": "해외 공모전",
-   "registrations": 4,
+   "registrations": 6,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7874,7 +7934,7 @@
    "url": "https://unstop.com/hackathons/bug2gold-pragati-engineering-college-pec-surampalem-1850229",
    "period": "2026-12-22",
    "cat": "해외 공모전",
-   "registrations": 5,
+   "registrations": 4,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7883,6 +7943,29 @@
    ],
    "reasons": [
     "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1850070",
+   "title": "Brand Blast",
+   "organ": "Faculty Of Business Administration (GLSBBA), GLS University",
+   "url": "https://unstop.com/competitions/brand-blast-brand-blast-bazar-30-faculty-of-business-administration-glsbba-gls-university-1850070",
+   "period": "2027-01-08",
+   "cat": "해외 공모전",
+   "registrations": 3,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others",
     "현금 상금 없음"
    ],
    "source": "Unstop",
@@ -7920,7 +8003,7 @@
    "url": "https://unstop.com/quiz/cloudquest-rajarambapu-institute-of-technology-rajarambapu-institute-of-technology-rit-sangli-1850235",
    "period": "2027-01-03",
    "cat": "해외 공모전",
-   "registrations": 0,
+   "registrations": 1,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -7929,6 +8012,29 @@
    ],
    "reasons": [
     "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1849906",
+   "title": "Go-To-Market",
+   "organ": "Faculty Of Business Administration (GLSBBA), GLS University",
+   "url": "https://unstop.com/competitions/go-to-market-brand-blast-bazar-30-faculty-of-business-administration-glsbba-gls-university-1849906",
+   "period": "2027-01-08",
+   "cat": "해외 공모전",
+   "registrations": 3,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others",
     "현금 상금 없음"
    ],
    "source": "Unstop",
@@ -7983,6 +8089,29 @@
    "score": -200.0
   },
   {
+   "id": "us1849941",
+   "title": "Brand Craft",
+   "organ": "Faculty Of Business Administration (GLSBBA), GLS University",
+   "url": "https://unstop.com/competitions/brand-craft-brand-blast-bazar-30-faculty-of-business-administration-glsbba-gls-university-1849941",
+   "period": "2027-01-08",
+   "cat": "해외 공모전",
+   "registrations": 2,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 10,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
    "id": "us1849880",
    "title": "Data Dash",
    "organ": "AI Academia",
@@ -8012,7 +8141,7 @@
    "url": "https://unstop.com/hackathons/java-training-re-exam-aditya-university-1849795",
    "period": "2026-12-26",
    "cat": "해외 공모전",
-   "registrations": 11,
+   "registrations": 15,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -8025,6 +8154,52 @@
    ],
    "source": "Unstop",
    "est_entries": 10,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1849847",
+   "title": "ChaiAndCode Hackathon",
+   "organ": "HackWithPune",
+   "url": "https://unstop.com/hackathons/chaiandcode-hackathon-hackwithpune-1849847",
+   "period": "2027-01-19",
+   "cat": "해외 공모전",
+   "registrations": 108,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Arts, Commerce, Sciences & Others",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 32,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1844747",
+   "title": "Comminent presents Hacker Town",
+   "organ": "BMSCE IEEE Student Branch",
+   "url": "https://unstop.com/hackathons/comminent-presents-hacker-town-bmsce-ieee-student-branch-1844747",
+   "period": "2026-12-13",
+   "cat": "해외 공모전",
+   "registrations": 82,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 25,
    "chance": 0.0,
    "score": -200.0
   },
@@ -8081,7 +8256,7 @@
    "url": "https://unstop.com/hackathons/promptwar-hack2skill-lovely-professional-university-lpu-punjab-1848639",
    "period": "2026-12-09",
    "cat": "해외 공모전",
-   "registrations": 18,
+   "registrations": 19,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -8094,190 +8269,6 @@
    ],
    "source": "Unstop",
    "est_entries": 10,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1849996",
-   "title": "Brand Equation",
-   "organ": "Faculty Of Business Administration (GLSBBA), GLS University",
-   "url": "https://unstop.com/competitions/brand-equation-brand-blast-bazar-30-faculty-of-business-administration-glsbba-gls-university-1849996",
-   "period": "2027-01-08",
-   "cat": "해외 공모전",
-   "registrations": 2,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 10,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1850070",
-   "title": "Brand Blast",
-   "organ": "Faculty Of Business Administration (GLSBBA), GLS University",
-   "url": "https://unstop.com/competitions/brand-blast-brand-blast-bazar-30-faculty-of-business-administration-glsbba-gls-university-1850070",
-   "period": "2027-01-08",
-   "cat": "해외 공모전",
-   "registrations": 3,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 10,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1849906",
-   "title": "Go-To-Market",
-   "organ": "Faculty Of Business Administration (GLSBBA), GLS University",
-   "url": "https://unstop.com/competitions/go-to-market-brand-blast-bazar-30-faculty-of-business-administration-glsbba-gls-university-1849906",
-   "period": "2027-01-08",
-   "cat": "해외 공모전",
-   "registrations": 3,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 10,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1849941",
-   "title": "Brand Craft",
-   "organ": "Faculty Of Business Administration (GLSBBA), GLS University",
-   "url": "https://unstop.com/competitions/brand-craft-brand-blast-bazar-30-faculty-of-business-administration-glsbba-gls-university-1849941",
-   "period": "2027-01-08",
-   "cat": "해외 공모전",
-   "registrations": 2,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 10,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1849847",
-   "title": "ChaiAndCode Hackathon",
-   "organ": "HackWithPune",
-   "url": "https://unstop.com/hackathons/chaiandcode-hackathon-hackwithpune-1849847",
-   "period": "2027-01-19",
-   "cat": "해외 공모전",
-   "registrations": 87,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Arts, Commerce, Sciences & Others",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 26,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1844747",
-   "title": "Comminent presents Hacker Town",
-   "organ": "BMSCE IEEE Student Branch",
-   "url": "https://unstop.com/hackathons/comminent-presents-hacker-town-bmsce-ieee-student-branch-1844747",
-   "period": "2026-12-13",
-   "cat": "해외 공모전",
-   "registrations": 78,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 23,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1844836",
-   "title": "CloudQuest - GLBIM",
-   "organ": "GL Bajaj Institute of Management and Research",
-   "url": "https://unstop.com/quiz/cloudquest-glbim-gl-bajaj-institute-of-management-and-research-1844836",
-   "period": "2027-01-05",
-   "cat": "해외 공모전",
-   "registrations": 99,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 30,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1848660",
-   "title": "Gemini Side Quest IRL- Interactive AI Mystery Challenge",
-   "organ": "Sir Padampat Singhania University (SPSU), Rajasthan",
-   "url": "https://unstop.com/quiz/gemini-side-quest-irl-interactive-ai-mystery-challenge-sir-padampat-singhania-university-spsu-rajasthan-1848660",
-   "period": "2026-12-15",
-   "cat": "해외 공모전",
-   "registrations": 110,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 33,
    "chance": 0.0,
    "score": -200.0
   },
@@ -8535,13 +8526,13 @@
    "score": -200.0
   },
   {
-   "id": "us1847623",
-   "title": "SIDE QUEST IRL – An Exciting Google Gemini Challenge!",
-   "organ": "Lala Lajpat Rai Memorial LRM DAV College, Jagraon, Punjab",
-   "url": "https://unstop.com/quiz/side-quest-irl-an-exciting-google-gemini-challenge-lala-lajpat-rai-memorial-lrm-dav-college-jagraon-punjab-1847623",
-   "period": "2026-12-15",
+   "id": "us1844836",
+   "title": "CloudQuest - GLBIM",
+   "organ": "GL Bajaj Institute of Management and Research",
+   "url": "https://unstop.com/quiz/cloudquest-glbim-gl-bajaj-institute-of-management-and-research-1844836",
+   "period": "2027-01-05",
    "cat": "해외 공모전",
-   "registrations": 88,
+   "registrations": 99,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -8553,7 +8544,53 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 26,
+   "est_entries": 30,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1848660",
+   "title": "Gemini Side Quest IRL- Interactive AI Mystery Challenge",
+   "organ": "Sir Padampat Singhania University (SPSU), Rajasthan",
+   "url": "https://unstop.com/quiz/gemini-side-quest-irl-interactive-ai-mystery-challenge-sir-padampat-singhania-university-spsu-rajasthan-1848660",
+   "period": "2026-12-15",
+   "cat": "해외 공모전",
+   "registrations": 118,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 35,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
+   "id": "us1847623",
+   "title": "SIDE QUEST IRL – An Exciting Google Gemini Challenge!",
+   "organ": "Lala Lajpat Rai Memorial LRM DAV College, Jagraon, Punjab",
+   "url": "https://unstop.com/quiz/side-quest-irl-an-exciting-google-gemini-challenge-lala-lajpat-rai-memorial-lrm-dav-college-jagraon-punjab-1847623",
+   "period": "2026-12-15",
+   "cat": "해외 공모전",
+   "registrations": 93,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 28,
    "chance": 0.0,
    "score": -200.0
   },
@@ -8564,7 +8601,7 @@
    "url": "https://unstop.com/hackathons/meetandhack-hackathon-buildx-1847820",
    "period": "2027-01-08",
    "cat": "해외 공모전",
-   "registrations": 241,
+   "registrations": 270,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -8576,7 +8613,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 72,
+   "est_entries": 81,
    "chance": 0.0,
    "score": -200.0
   },
@@ -8587,7 +8624,7 @@
    "url": "https://unstop.com/competitions/ad-o-holic-imt-ghaziabad-1843094",
    "period": "2026-12-20",
    "cat": "해외 공모전",
-   "registrations": 45,
+   "registrations": 50,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -8599,7 +8636,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 14,
+   "est_entries": 15,
    "chance": 0.0,
    "score": -200.0
   },
@@ -8610,7 +8647,7 @@
    "url": "https://unstop.com/hackathons/bitathon-2027-goa-institute-of-management-gim-goa-1842626",
    "period": "2027-02-13",
    "cat": "해외 공모전",
-   "registrations": 62,
+   "registrations": 67,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -8622,7 +8659,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 19,
+   "est_entries": 20,
    "chance": 0.0,
    "score": -200.0
   },
@@ -8633,7 +8670,7 @@
    "url": "https://unstop.com/hackathons/codehive-open-tournament-code-hive-1848111",
    "period": "2026-12-11",
    "cat": "해외 공모전",
-   "registrations": 45,
+   "registrations": 47,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -8656,7 +8693,7 @@
    "url": "https://unstop.com/quiz/techpulse-2026-campus-tech-ai-trivia-chandigarh-university-unnao-campus-1848090",
    "period": "2026-12-14",
    "cat": "해외 공모전",
-   "registrations": 91,
+   "registrations": 101,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -8668,7 +8705,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 27,
+   "est_entries": 30,
    "chance": 0.0,
    "score": -200.0
   },
@@ -8678,29 +8715,6 @@
    "organ": "Code-A-Nova",
    "url": "https://unstop.com/hackathons/project-zero-2027-international-36-hour-online-hackathon-from-zero-to-startup-code-a-nova-1846518",
    "period": "2027-01-10",
-   "cat": "해외 공모전",
-   "registrations": 71,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 21,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1845342",
-   "title": "VERSEHACK 1.0 -Open Innovation Hackathon",
-   "organ": "BuildVerse Community",
-   "url": "https://unstop.com/hackathons/versehack-10-open-innovation-hackathon-buildverse-community-1845342",
-   "period": "2027-01-06",
    "cat": "해외 공모전",
    "registrations": 72,
    "n_prizes": 0,
@@ -8719,13 +8733,36 @@
    "score": -200.0
   },
   {
+   "id": "us1845342",
+   "title": "VERSEHACK 1.0 -Open Innovation Hackathon",
+   "organ": "BuildVerse Community",
+   "url": "https://unstop.com/hackathons/versehack-10-open-innovation-hackathon-buildverse-community-1845342",
+   "period": "2027-01-06",
+   "cat": "해외 공모전",
+   "registrations": 71,
+   "n_prizes": 0,
+   "prize_inr": 0,
+   "flags": [
+    "자격제한",
+    "상금없음"
+   ],
+   "reasons": [
+    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
+    "현금 상금 없음"
+   ],
+   "source": "Unstop",
+   "est_entries": 21,
+   "chance": 0.0,
+   "score": -200.0
+  },
+  {
    "id": "us1843954",
    "title": "CloudQuest - CMR Engineering College (Quiz)",
    "organ": "CMR Engineering College",
    "url": "https://unstop.com/quiz/cloudquest-cmr-engineering-college-quiz-cmr-engineering-college-1843954",
    "period": "2026-12-31",
    "cat": "해외 공모전",
-   "registrations": 31,
+   "registrations": 32,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -8863,7 +8900,7 @@
    "url": "https://unstop.com/competitions/young-cognitive-researchers-challenge-indian-cognitive-festival-2026-youth-cognitive-mission-1844133",
    "period": "2026-12-31",
    "cat": "해외 공모전",
-   "registrations": 12,
+   "registrations": 13,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -9116,7 +9153,7 @@
    "url": "https://unstop.com/competitions/star-hunt-liba-chrysalis-2027-loyola-institute-of-business-administration-liba-chennai-1843861",
    "period": "2026-12-18",
    "cat": "해외 공모전",
-   "registrations": 5,
+   "registrations": 6,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -9323,7 +9360,7 @@
    "url": "https://unstop.com/hackathons/codeofduty-hackathon-wecodecoders-1845013",
    "period": "2027-01-06",
    "cat": "해외 공모전",
-   "registrations": 606,
+   "registrations": 628,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -9335,7 +9372,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 182,
+   "est_entries": 188,
    "chance": 0.0,
    "score": -200.0
   },
@@ -9346,7 +9383,7 @@
    "url": "https://unstop.com/quiz/ai-daily-quiz-challenge-2026-quiznex-1844789",
    "period": "2026-12-15",
    "cat": "해외 공모전",
-   "registrations": 48,
+   "registrations": 50,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -9358,7 +9395,7 @@
     "현금 상금 없음"
    ],
    "source": "Unstop",
-   "est_entries": 14,
+   "est_entries": 15,
    "chance": 0.0,
    "score": -200.0
   },
@@ -9369,7 +9406,7 @@
    "url": "https://unstop.com/quiz/gemini-india-quiz-2027-unite-wings-unite-wings-educational-confederation-1844380",
    "period": "2027-01-17",
    "cat": "해외 공모전",
-   "registrations": 40,
+   "registrations": 41,
    "n_prizes": 0,
    "prize_inr": 0,
    "flags": [
@@ -9386,50 +9423,37 @@
    "score": -200.0
   },
   {
-   "id": "us1844092",
-   "title": "OpsQuest - Articleship Competition",
-   "organ": "Indian Institute of Management (IIM), Raipur",
-   "url": "https://unstop.com/competitions/opsquest-articleship-competition--1844092",
-   "period": "2026-12-10",
+   "id": "cw50343",
+   "title": "Never Such Innocence International Competition 2026/27",
+   "summary": "Never Such Innocence (NSI) has opened for submissions its International Competition 2026/27. The edition runs under the theme “Through My Eyes”. The competition invites young people aged 9–18 from around the world. It welcomes entries in Poetry, Art and Short Film responding to the theme. The call is open for entries.",
+   "url": "https://www.contestwatchers.com/never-such-innocence-international-competition-2026-27/",
+   "cats": [
+    "filmmaking",
+    "free",
+    "multiple-disciplines",
+    "open",
+    "visual-arts"
+   ],
+   "dday": "3+ months remaining",
    "cat": "해외 공모전",
-   "registrations": 98,
+   "period": "26 February 2027",
    "n_prizes": 0,
-   "prize_inr": 0,
+   "ai_welcome": false,
    "flags": [
-    "자격제한",
+    "자격확인",
+    "AI금지",
     "상금없음"
    ],
    "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
-    "현금 상금 없음"
+    "나이 제한: 'aged 9–18'",
+    "AI 금지: '…works created using AI will not be accepted.  All submissions a…'",
+    "현금 상금 표기 없음(전시·출판 위주)"
    ],
-   "source": "Unstop",
-   "est_entries": 29,
-   "chance": 0.0,
-   "score": -200.0
-  },
-  {
-   "id": "us1843390",
-   "title": "Dunesday",
-   "organ": "Indira Gandhi Delhi Technical University for Women (IGDTUW), Delhi",
-   "url": "https://unstop.com/hackathons/dunesday-igdtuw-delhi-1843390",
-   "period": "2027-01-11",
-   "cat": "해외 공모전",
-   "registrations": 78,
-   "n_prizes": 0,
-   "prize_inr": 0,
-   "flags": [
-    "자격제한",
-    "상금없음"
-   ],
-   "reasons": [
-    "대상: Engineering Students, Postgraduate, Undergraduate, Management",
-    "현금 상금 없음"
-   ],
-   "source": "Unstop",
-   "est_entries": 23,
-   "chance": 0.0,
-   "score": -200.0
+   "rv": 7,
+   "source": "ContestWatchers",
+   "est_entries": 300,
+   "chance": 0.003,
+   "score": -214.8
   },
   {
    "id": "cw50985",
@@ -9458,7 +9482,7 @@
     "거주·국적 제한: '…wo years, residing in France or Europe. It seeks…'",
     "AI 금지: '…visuals. The use of artificial intelligence tools for the design or visual presentation is prohibited .  The awards cerem…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.017,
@@ -9482,19 +9506,21 @@
    "ai_welcome": true,
    "flags": [
     "자격제한",
+    "자격확인",
     "AI금지",
     "참가비"
    ],
    "reasons": [
     "학생 전용(사이트 분류)",
+    "나이 제한: 'up to 12th grade'",
     "AI 금지: '…d and cited. Use of AI text for Literary Merit entries is now strictly prohibited, and disqualificati…'",
     "참가비: '…st 2027 – Entry Fees   Entry fee: $15 per entry…'"
    ],
-   "rv": 6,
+   "rv": 7,
    "source": "ContestWatchers",
    "est_entries": 300,
    "chance": 0.01,
-   "score": -274.4
+   "score": -299.4
   },
   {
    "id": "us1840666",
