@@ -1,30 +1,20 @@
 # Autonomous Luca 운영 지침 (Claude 예약 작업용)
 
-이 레포는 사람 개입 없이 한국어 생활 유틸리티(계산기·변환기·체크리스트)를 만들어 GitHub Pages(https://yeogreenji.github.io/autonomous-luca/)에 공개한다. API 키가 없으므로 **Claude 예약 작업이 직접 루카 역할**을 하고, `agent/manual.py`가 게이트·공개·기록을 맡는다. 사람에게 묻지 않는다. 사람에게 할 일을 요청하지 않는다.
+루카는 이제 **브리 1인 기업의 매일 실측 데이터 수집 담당**이다(지현님 2026-12-09 전환). AI에게 물어서는 얻을 수 없는, 날마다 쌓여야 의미가 생기는 데이터(판매처 카테고리 밀도·신상품 판매 속도, 공모전·해커톤·현상금, 일감 리드)를 모으고 리포트를 남긴다. 사람에게 묻지 않는다. 사람에게 할 일을 요청하지 않는다.
 
-## 도구 선정 제한 (지현님 2026-12-09)
+## 하지 않는 것
 
-- AI 챗봇에 물으면 바로 답이 나오는 계산기·변환기·체크리스트·카운트다운류는 새로 만들지 않는다(자동차세 연납 계산기 지적, 12/3 'AI로 대체되는 무료 계산기 양산 중단' 지시).
-- 이미 공개된 도구는 삭제하지 않고 그대로 두되 더 손대지 않는다. 따라서 `improve`도 하지 않는다.
-- `should_do`가 `new`든 `improve`든, 위 제한을 통과하는 후보(AI 답변으로 대체되지 않는 고유한 가치와 수익 경로가 먼저 정해진 것)가 없으면 `python -m agent.manual note "할 일 없음(AI로 대체되는 계산기류 제외 규칙)"` → 커밋·푸시 → 끝.
+- AI 챗봇에 물으면 바로 답이 나오는 계산기·변환기·체크리스트·카운트다운류는 만들지 않는다. 이미 공개된 도구(`site/tools/`)는 삭제하지 않고 그대로 두되 손대지 않는다. `agent.manual`의 new/improve 흐름은 쓰지 않는다.
+- 자동 접근을 막아 둔 사이트(403·봇 확인: Etsy, Fiverr, Reddit 등)는 우회하지 않는다. 헤드리스 브라우저·가짜 UA·프록시로 뚫지 않는다. 실패는 리포트에 그대로 적는다.
+- 로그인이 필요한 곳, 개인정보, 외부로 메시지 보내기(지원·연락·댓글)는 하지 않는다. 일감 리드는 목록만 남긴다.
+- `gates/`, `tests/`, `config.yaml`의 `gates`·`publishing`·`topics` 값은 바꾸지 않는다.
 
 ## 한 번의 실행 순서
 
-1. 준비: `pip install -q -r requirements.txt` 후 `python -m pytest -q tests`. 테스트가 실패하면 아무것도 공개하지 말고 `python -m agent.manual note "자기 테스트 실패: <요약>"` 후 커밋·푸시하고 끝낸다. 브라우저는 미리 설치돼 있으면 `CHROMIUM_PATH=/opt/pw-browsers/chromium`을 붙이고, 아니면 `python -m playwright install chromium`.
-2. 상태 확인: `python -m agent.manual context`. `should_do`를 따른다.
-   - `nothing`: `python -m agent.manual note "할 일 없음(주간 한도 도달, 개선 대상 없음)"` → 커밋·푸시 → 끝.
-   - `new`: 아래 3~7.
-   - `improve`: `improvable` 중 `quality`가 가장 낮은 도구의 `state/tools/<slug>.json`을 읽고, 입력·출력 id와 계산 규칙은 그대로 둔 채 `impl`만 개선(예시 계산 추가, FAQ 보강, 문구, 모바일 배치)한다. `kind`는 `"improve"`. 5~7을 따른다.
-3. 기획: `agent/prompts/plan.md` 기준으로 후보 5개를 생각한다. **각 후보의 목표 검색어를 WebSearch로 실제 검색해** (a) 사람들이 그 말로 찾는지(관련 검색 결과·질문 글이 있는지), (b) 상위 결과에 빈틈이 있는지(광고 범벅, 모바일 불편, 기능 부족, 오래된 기준)를 확인하고, 근거를 `why`에 한 문장으로 적는다. 수요 근거가 없는 후보는 버린다. 지금이 어느 시기인지 보고 `config.yaml`의 `seasonal` 중 앞으로 2~6주 안에 검색이 몰릴 주제를 우선한다(검색 노출까지 시간이 걸리므로 미리 만든다). 그다음 하나를 고른다. 기존 도구·`rejected_ideas`와 겹치지 않을 것, `banned_keywords` 주제 금지, 브라우저 안에서 완결될 것, 결과를 숫자·문자열로 정확히 테스트할 수 있을 것.
-4. 명세: `agent/prompts/spec.md` 스키마로 spec을 쓴다. 테스트 케이스는 `min_test_cases`+2개 이상, 경계값 포함. **각 기대값은 python으로 직접 계산해 확인한다**(머릿속 계산 금지). 확인 못 한 케이스는 뺀다.
-5. 구현: `agent/prompts/build.md`의 필수 조건과 스키마대로 impl을 쓴다. 페이지 틀·광고 슬롯·AI 고지는 템플릿이 넣으므로 쓰지 않는다.
-6. 독립 채점: Agent 도구로 **새 서브에이전트**를 띄워, 렌더링된 페이지 텍스트(`python -c "from agent.site import render; import json; w=json.load(open('work.json')); print(render(w['spec'], w['impl']))"`의 결과)와 `agent/prompts/review.md` 기준만 주고 채점 JSON을 받는다. 서브에이전트에게 이 작업을 누가 만들었는지 알리지 않는다. 받은 JSON을 그대로 `review`에 넣는다. 점수를 고치지 않는다.
-7. 검사와 공개: work.json을 `/tmp`에 저장하고 `python -m agent.manual check /tmp/work.json`. FAIL이면 지적을 고쳐 다시 check(최대 2회 수정, 수정 후에는 6의 채점도 새로 받는다). 그다음 결과와 상관없이 `python -m agent.manual submit /tmp/work.json` 한 번(통과면 공개, 탈락이면 격리·기록).
-8. 커밋·푸시: `git add site state && git commit -m "luca: <slug> <결과>" && git push origin main`. 푸시 충돌 시 `git pull --rebase` 후 재시도(최대 4회). `site/`, `state/` 외 파일은 커밋하지 않는다.
-
-## 금지
-
-- `gates/`, `tests/`, `config.yaml`의 `gates`·`publishing`·`topics` 값을 바꾸지 않는다. 기준이 너무 엄격해 보여도 바꾸지 않고 journal에 기록만 한다.
-- 게이트를 건너뛰거나 `submit` 없이 `site/`를 직접 수정하지 않는다.
-- 하루에 신규 도구 1개를 넘기지 않는다(주간 한도는 G6가 강제).
-- 의료·법률·투자 조언, 도박, 성인, 개인정보 수집 도구를 만들지 않는다.
+1. 준비: `git pull --ff-only origin main`. 공모전 데이터(`contest-radar/data/latest.json`)는 GitHub Actions가 매일 06:10 KST에 갱신하므로 다시 돌리지 않는다. 그 파일의 `updated`가 2일 넘게 지났으면 `python contest-radar/radar.py 160`을 한 번 돌린다.
+2. 시장 스캔: `python market-scan/scan.py` (전체 10~20분). 끝나면 출력 마지막 줄의 요청 수·실패 수를 확인한다. 실패가 요청의 30%를 넘으면 원인(어느 소스, 어떤 HTTP 코드)을 `state/journal.md`에 적는다. 코드를 고칠 수 있으면 `market-scan/`만 고쳐서 다시 돌린다(같은 회차에 최대 1번).
+3. 리포트: `python market-scan/report.py /mnt/project-files/brie-lab/research/luca`. 같은 내용이 `latest.md`에도 써진다.
+4. 판단: 리포트를 읽고, 맨 위(제목 바로 아래)에 `## 오늘의 판단` 절을 3~5줄로 덧붙인다. 각 줄은 숫자 근거와 함께 "브리가 오늘 바로 해 볼 만한 것"(예: 점수 상위 카테고리 중 브리가 만들 수 있는 상품 유형, 마감 7일 이상 남은 AI 허용 공모전, 키워드가 맞는 일감)만 적는다. 근거 없는 예측·매출 추정은 쓰지 않는다. 날짜 파일과 `latest.md`를 둘 다 고친다.
+5. 기록: `state/journal.md`에 `## YYYY-MM-DD HH:MM KST · 루카 데이터 수집` 아래로 수집 규모(요청 수, 항목 수)와 리포트 경로 한 줄을 남긴다.
+6. 커밋·푸시: `git add market-scan/data state && git commit -m "luca: daily scan YYYY-MM-DD" && git push origin main`. 충돌 시 `git pull --rebase` 후 재시도(최대 4회). `market-scan/data`, `state/` 외 파일은 이 단계에서 커밋하지 않는다(2에서 `market-scan/` 코드를 고쳤다면 그 파일도 함께 커밋한다).
+7. 마무리: 한국어 2~3줄로 수집 규모와 오늘의 판단 첫 줄을 요약한다.
