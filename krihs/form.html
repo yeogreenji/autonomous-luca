@@ -37,8 +37,8 @@ canvas.sig{border:2px dashed #e0b400;background:#fff8d6;width:150px;height:50px;
 table.nov th { width: 50%; } table.nov td { font-size: 9pt; }
 .hook { background:#fff7e0; border-left:4px solid #f2a900; padding:3mm 4mm; margin:0 0 5mm; break-inside:avoid; } .ht { font-weight:bold; font-size:11pt; margin-bottom:1.5mm; } .tl { display:flex; gap:2mm; margin-top:2mm; } .tl span { flex:1; background:#fff; border:1px solid #f2a900; border-radius:2mm; padding:1.5mm; font-size:8.5pt; text-align:center; line-height:1.35; }
 .rule { border:1px solid #bbb; border-radius:2mm; padding:2.5mm 4mm; margin:3mm 0; font-size:9pt; break-inside:avoid; } .rule ul { margin:1mm 0 0; padding-left:4mm; } .rule li { margin-bottom:1mm; }
-</style></head><body><div id="bar"><b>할 일 4가지</b> ① 노란 칸에 이름·이메일·휴대폰 입력(이름은 서명란 3곳에 자동 복사) ② 서명란 3곳에 마우스로 서명 ③ 서식3·서식4의 '동의함' 네모 클릭 ④ 아래 버튼 → 대상 'PDF로 저장' → 저장<br>
-<button type="button" id="go">PDF로 저장</button> <span id="msg"></span></div>
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap"></head><body><div id="bar"><b>할 일 4가지</b> ① 노란 칸에 이름·이메일·휴대폰 입력(이름은 서명란 3곳에 자동 복사) ② '이름으로 자동 서명' 버튼 또는 서명란 한 곳에 마우스로 서명(나머지 2곳 자동 복사) ③ 서식3·서식4의 '동의함' 네모 클릭 ④ 아래 버튼 → 대상 'PDF로 저장' → 저장<br>
+<button id="auto" type="button" style="margin-right:8px">이름으로 자동 서명</button><button type="button" id="go">PDF로 저장</button> <span id="msg"></span></div>
 <div class="small">KRIHS 인터랙티브 리포트 데이터 스토리 챌린지 제출 양식</div>
 <h2>&lt;서식1&gt; 우리 지역의 내일을 위한 제안 부문 참가신청서</h2>
 <table>
@@ -112,12 +112,17 @@ const m=q('[data-k=m]');const d=q('[data-k=d]');}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k==='m'||k==='d'){q('[data-k='+k+']').forEach(x=>{if(x!==e.target)x.innerText=e.target.innerText})}sync()});
 q('.box').forEach(b=>b.onclick=()=>{q('.box',).filter(x=>x.parentNode===b.parentNode).forEach(x=>x.textContent='□');b.textContent='■'});
 const drawn=new Set();
+const cs=()=>q('canvas.sig');
+function copyFrom(i){const src=cs()[i];cs().forEach((d,j)=>{if(j===i)return;const x=d.getContext('2d');x.clearRect(0,0,d.width,d.height);x.drawImage(src,0,0);drawn.add(j)})}
+function autoSign(){const n=(document.querySelector('[data-k=name]').innerText||'').trim();const msg=document.getElementById('msg');if(!n){msg.textContent='1쪽 이름 칸을 먼저 입력해 주세요';return}
+document.fonts.load('64px "Nanum Pen Script"').then(()=>{cs().forEach((d,j)=>{const x=d.getContext('2d');x.clearRect(0,0,d.width,d.height);x.fillStyle='#111';let f=70;x.font=f+'px "Nanum Pen Script"';while(x.measureText(n).width>d.width-20&&f>30){f-=4;x.font=f+'px "Nanum Pen Script"'}x.textAlign='center';x.textBaseline='middle';x.fillText(n,d.width/2,d.height/2+4);drawn.add(j)});msg.textContent='서명 3곳에 이름이 손글씨체로 들어갔습니다'})}
 q('canvas.sig').forEach((c,i)=>{const x=c.getContext('2d');x.lineWidth=3;x.lineCap='round';x.strokeStyle='#111';let on=false;
 const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
 c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);const[a,b]=pos(e);x.beginPath();x.moveTo(a,b)};
 c.onpointermove=e=>{if(!on)return;const[a,b]=pos(e);x.lineTo(a,b);x.stroke();drawn.add(i)};
-c.onpointerup=()=>on=false;
-c.parentNode.querySelector('.clr').onclick=()=>{x.clearRect(0,0,c.width,c.height);drawn.delete(i)}});
+c.onpointerup=()=>{on=false;copyFrom(i)};
+c.parentNode.querySelector('.clr').onclick=()=>{cs().forEach((d,j)=>{d.getContext('2d').clearRect(0,0,d.width,d.height);drawn.delete(j)})}});
+document.getElementById('auto').onclick=autoSign;
 document.getElementById('go').onclick=()=>{const miss=[];
 ['name','email','phone'].forEach(k=>{if(!(document.querySelector('[data-k='+k+']').innerText||'').trim())miss.push({name:'이름',email:'이메일',phone:'휴대폰'}[k])});
 if(drawn.size<3)miss.push('서명 '+(3-drawn.size)+'곳');
