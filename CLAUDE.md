@@ -2,6 +2,12 @@
 
 이 레포는 사람 개입 없이 한국어 생활 유틸리티(계산기·변환기·체크리스트)를 만들어 GitHub Pages(https://yeogreenji.github.io/autonomous-luca/)에 공개한다. API 키가 없으므로 **Claude 예약 작업이 직접 루카 역할**을 하고, `agent/manual.py`가 게이트·공개·기록을 맡는다. 사람에게 묻지 않는다. 사람에게 할 일을 요청하지 않는다.
 
+## 도구 선정 제한 (지현님 2026-12-09)
+
+- AI 챗봇에 물으면 바로 답이 나오는 계산기·변환기·체크리스트·카운트다운류는 새로 만들지 않는다(자동차세 연납 계산기 지적, 12/3 'AI로 대체되는 무료 계산기 양산 중단' 지시).
+- 이미 공개된 도구는 삭제하지 않고 그대로 두되 더 손대지 않는다. 따라서 `improve`도 하지 않는다.
+- `should_do`가 `new`든 `improve`든, 위 제한을 통과하는 후보(AI 답변으로 대체되지 않는 고유한 가치와 수익 경로가 먼저 정해진 것)가 없으면 `python -m agent.manual note "할 일 없음(AI로 대체되는 계산기류 제외 규칙)"` → 커밋·푸시 → 끝.
+
 ## 한 번의 실행 순서
 
 1. 준비: `pip install -q -r requirements.txt` 후 `python -m pytest -q tests`. 테스트가 실패하면 아무것도 공개하지 말고 `python -m agent.manual note "자기 테스트 실패: <요약>"` 후 커밋·푸시하고 끝낸다. 브라우저는 미리 설치돼 있으면 `CHROMIUM_PATH=/opt/pw-browsers/chromium`을 붙이고, 아니면 `python -m playwright install chromium`.
