@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 자동차세 연납 계산기 (1월 할인) | 생활 계산기 연구소</title>
+<meta name="description" content="배기량과 최초 등록 연월만 넣으면 2027년 1월 자동차세 연납 납부액과 아끼는 돈을 지방교육세까지 합쳐 계산합니다. 차령 감경, 6월·9월 연납 비교, 전기차도 지원합니다.">
+<link rel="canonical" href="https://yeogreenji.github.io/autonomous-luca/tools/car-tax-prepay-calculator-2027/">
+<meta property="og:title" content="2027 자동차세 연납 계산기 (1월 할인)">
+<meta property="og:description" content="배기량과 최초 등록 연월만 넣으면 2027년 1월 자동차세 연납 납부액과 아끼는 돈을 지방교육세까지 합쳐 계산합니다. 차령 감경, 6월·9월 연납 비교, 전기차도 지원합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeogreenji.github.io/autonomous-luca/tools/car-tax-prepay-calculator-2027/">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 자동차세 연납 계산기 (1월 할인)", "description": "배기량과 최초 등록 연월만 넣으면 2027년 1월 자동차세 연납 납부액과 아끼는 돈을 지방교육세까지 합쳐 계산합니다. 차령 감경, 6월·9월 연납 비교, 전기차도 지원합니다.", "url": "https://yeogreenji.github.io/autonomous-luca/tools/car-tax-prepay-calculator-2027/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027년 1월 연납 할인율은 몇 %인가요?", "acceptedAnswer": {"@type": "Answer", "text": "법정 공제율은 5%지만 2026년부터 1월 연납은 2월~12월(334일)분만 공제되어 실제로는 자동차세의 약 4.57%가 줄어듭니다. 지방교육세도 함께 줄어 체감 할인 폭은 같습니다."}}, {"@type": "Question", "name": "1월을 놓치면 연납 혜택이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "3월, 6월, 9월에도 신청할 수 있습니다. 6월에 2기분을 미리 내면 2기분의 5%, 9월에 내면 2.5%가 공제되어 1월보다 절약액이 작습니다."}}, {"@type": "Question", "name": "작년에 연납했는데 다시 신청해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "지난해 1월 연납을 했다면 대부분 지자체가 1월에 연납 고지서를 다시 보내 줍니다. 처음이거나 고지서를 못 받았다면 위택스·이택스나 구청에서 신청하면 됩니다."}}, {"@type": "Question", "name": "연납 후 차를 팔면 손해인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 소유권을 넘긴 날 이후 기간의 세액은 신청하면 돌려받으므로 손해가 크지 않습니다."}}, {"@type": "Question", "name": "하이브리드차는 어느 쪽을 고르나요?", "acceptedAnswer": {"@type": "Answer", "text": "하이브리드는 엔진 배기량으로 과세되므로 휘발유·경유·LPG·하이브리드를 고르고 배기량을 넣으세요. 전기·수소차만 정액 10만 원입니다."}}]}]</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#5f5b53;--line:#dcd8cf;--accent:#1f5fbf;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#15161a;--ink:#ecebe7;--muted:#a7a39a;--line:#34363d;--accent:#7fa8ff;--card:#1d1f24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px;border-bottom:1px solid var(--line)}
+header.site a{color:var(--ink);text-decoration:none;font-weight:700}
+h1{font-size:1.6rem;line-height:1.3;margin:24px 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+#tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:24px}
+#tool input,#tool select,#tool textarea{width:100%;max-width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#tool button{font:inherit;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;margin-top:8px}
+#tool label{display:block;font-weight:600;margin:12px 0 4px}
+.explainer h2{font-size:1.2rem;margin-top:28px}
+.related ul{padding-left:18px}.related a{color:var(--accent)}
+.faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0}
+.ad-slot{margin:24px 0;min-height:0;text-align:center}
+.ad-slot:empty{display:none}
+.notice{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:32px}
+footer{font-size:.85rem;color:var(--muted);padding:24px 0}
+footer a{color:var(--muted)}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ct-wide{grid-column:1/-1}.ct-field{display:flex;flex-direction:column;gap:4px;min-width:0}.ct-field input,.ct-field select{width:100%;box-sizing:border-box;min-width:0;font-size:1.05em;padding:8px}.ct-field.ct-off{opacity:.45}#btn-calc{margin-top:12px;width:100%}.ct-ex-title{margin:14px 0 6px;color:var(--muted);font-size:.9em}.ct-ex{display:flex;flex-wrap:wrap;gap:6px}.ct-ex button{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:.88em}.ct-result{margin-top:16px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}.ct-result p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:10px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}.ct-result p:last-child{border-bottom:0}.ct-result span{color:var(--muted)}.ct-result strong{text-align:right;overflow-wrap:anywhere;min-width:0}.ct-main strong{font-size:1.4em;color:var(--accent)}.ct-note{color:var(--muted);font-size:.85em;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a href="../../">생활 계산기 연구소</a></header>
+<main>
+<h1>2027 자동차세 연납 계산기</h1>
+<p class="lead">배기량과 최초 등록 연월만 넣으면 2027년 1월 자동차세 연납 납부액과 아끼는 돈을 지방교육세까지 합쳐 계산합니다. 차령 감경, 6월·9월 연납 비교, 전기차도 지원합니다.</p>
+<section id="tool">
+<div class="ct-grid"><div class="ct-field ct-wide"><label for="in-type">차종 (비영업용 승용차)</label><select id="in-type"><option value="gas">휘발유·경유·LPG·하이브리드</option><option value="electric">전기·수소차</option></select></div><div class="ct-field ct-wide" id="ct-ccbox"><label for="in-cc">배기량 (cc, 자동차등록증 기재값)</label><input id="in-cc" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 1598"></div><div class="ct-field"><label for="in-year">최초 등록 연도</label><input id="in-year" type="number" inputmode="numeric" min="1950" max="2026" step="1" placeholder="예: 2024"></div><div class="ct-field"><label for="in-month">최초 등록 월</label><input id="in-month" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="1~12"></div></div><button id="btn-calc" type="button">2027 연납 금액 계산</button><p class="ct-ex-title">많이 타는 차급 예시 넣기 (배기량은 대표값, 내 차 등록증 값으로 바꿔 보세요)</p><div class="ct-ex"><button type="button" data-t="gas" data-c="998" data-y="2023" data-m="5">경차 998cc · 2023년</button><button type="button" data-t="gas" data-c="1598" data-y="2021" data-m="3">준중형 1,598cc · 2021년</button><button type="button" data-t="gas" data-c="1999" data-y="2019" data-m="9">중형 1,999cc · 2019년 9월</button><button type="button" data-t="gas" data-c="2497" data-y="2014" data-m="1">대형 2,497cc · 2014년</button><button type="button" data-t="electric" data-c="" data-y="2023" data-m="6">전기차</button></div><div class="ct-result" aria-live="polite"><p class="ct-main"><span>1월 연납 납부액 (지방교육세 포함)</span><strong id="out-pay">-</strong></p><p class="ct-main"><span>1월 연납으로 아끼는 돈</span><strong id="out-save">-</strong></p><p><span>6월·12월에 나눠 낼 때 연간 합계</span><strong id="out-annual">-</strong></p><p><span>2027년 차령과 감경률</span><strong id="out-age">-</strong></p><p><span>연납 안 하면 고지되는 금액</span><strong id="out-split">-</strong></p><p><span>1월을 놓쳤다면 (6월·9월 연납 절약액)</span><strong id="out-other">-</strong></p></div><p class="ct-note">입력하면 바로 다시 계산됩니다. 10원 미만은 버림으로 계산해 실제 고지서와 몇십 원 다를 수 있습니다.</p>
+</section>
+<div class="ad-slot" data-slot="mid"></div>
+<article class="explainer">
+<h2>쓰는 법</h2><p>자동차등록증에서 배기량과 최초 등록일을 확인해 넣으면 됩니다. 1월 연납(2027년 1월 16일~31일 신청·납부)으로 낼 금액과 6월·12월에 나눠 낼 때보다 아끼는 돈을 지방교육세까지 합쳐 보여 줍니다.</p><h2>계산 방식</h2><ul><li>기본 세액: 배기량×cc당 세액(1,000cc 이하 80원, 1,600cc 이하 140원, 초과 200원). 전기·수소차는 10만 원.</li><li>차령 감경: 3년차부터 해마다 5%씩, 12년차 이상은 50%까지 줄어듭니다. 7~12월에 등록한 차는 1기분(1~6월)과 2기분(7~12월)의 차령이 1년 달라 감경률도 기분마다 다릅니다.</li><li>1월 연납 공제: 자동차세×334/365×5%. 2026년부터 1월 공제가 남은 기간(2월~12월)만큼 일할 계산되어 실제 할인 폭은 약 4.57%입니다.</li><li>지방교육세: 공제 뒤 자동차세의 30%. 연납하면 교육세도 함께 줄어듭니다.</li><li>6월 연납은 2기분 세액의 5%, 9월 연납은 2기분 세액의 2.5%(10월~12월 92일분)만 공제됩니다.</li></ul><h2>주의사항</h2><ul><li>비영업용 승용차만 계산합니다. 영업용, 승합·화물차는 세율이 다릅니다.</li><li>공제율 5%는 2026년 12월 현재 지방세법 시행령 기준입니다. 법령이 바뀌면 금액도 달라집니다.</li><li>자동차세가 10만 원 이하인 경차·전기차 등은 연납을 안 해도 6월에 한 번에 고지되며 2기분 5%가 자동 공제됩니다.</li><li>연납 뒤 차를 팔거나 폐차하면 남은 기간 세액은 돌려받습니다. 결과는 참고용이며 정확한 금액은 위택스·이택스(서울)나 구청 고지서로 확인하세요.</li></ul>
+</article>
+<section class="faq">
+<h2>자주 묻는 질문</h2>
+<dl>
+<dt>2027년 1월 연납 할인율은 몇 %인가요?</dt><dd>법정 공제율은 5%지만 2026년부터 1월 연납은 2월~12월(334일)분만 공제되어 실제로는 자동차세의 약 4.57%가 줄어듭니다. 지방교육세도 함께 줄어 체감 할인 폭은 같습니다.</dd>
+<dt>1월을 놓치면 연납 혜택이 없나요?</dt><dd>3월, 6월, 9월에도 신청할 수 있습니다. 6월에 2기분을 미리 내면 2기분의 5%, 9월에 내면 2.5%가 공제되어 1월보다 절약액이 작습니다.</dd>
+<dt>작년에 연납했는데 다시 신청해야 하나요?</dt><dd>지난해 1월 연납을 했다면 대부분 지자체가 1월에 연납 고지서를 다시 보내 줍니다. 처음이거나 고지서를 못 받았다면 위택스·이택스나 구청에서 신청하면 됩니다.</dd>
+<dt>연납 후 차를 팔면 손해인가요?</dt><dd>아닙니다. 소유권을 넘긴 날 이후 기간의 세액은 신청하면 돌려받으므로 손해가 크지 않습니다.</dd>
+<dt>하이브리드차는 어느 쪽을 고르나요?</dt><dd>하이브리드는 엔진 배기량으로 과세되므로 휘발유·경유·LPG·하이브리드를 고르고 배기량을 넣으세요. 전기·수소차만 정액 10만 원입니다.</dd>
+</dl>
+</section>
+<div class="ad-slot" data-slot="bottom"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script></div>
+<section class="related"><h2>다른 생활 도구</h2><ul><li><a href="../korean-age-calculator/">만 나이 계산기 (생일·연 나이·D-day)</a></li><li><a href="../korean-character-counter/">글자 수 세기 (공백 포함·제외, 바이트)</a></li><li><a href="../2027-holiday-leave-planner/">2027 연차 붙여 쉬기 계산기</a></li><li><a href="../korean-zodiac-calculator/">띠 계산기 (설날 기준·2027 정미년)</a></li><li><a href="../weekly-holiday-pay-calculator-2027/">2027 주휴수당 계산기 (시급 10,700원)</a></li><li><a href="../2027-workdays-calculator/">2027 근무일수 계산기 · 영업일 계산</a></li></ul></section>
+<p class="notice">이 도구와 설명은 AI가 작성하고 자동 테스트를 통과한 뒤 공개되었습니다. 계산 결과는 참고용이며, 중요한 결정 전에는 공식 기준을 확인하세요. 입력한 값은 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+</main>
+<footer>
+<a href="../../">전체 도구</a> · <a href="../../about.html">소개</a> · <a href="../../privacy.html">개인정보처리방침</a> · 마지막 업데이트 2026-12-09
+</footer>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var Y=2027, IDS=['out-pay','out-save','out-annual','out-age','out-split','out-other'];
+  function f10(x){return Math.floor(x/10+1e-9)*10;}
+  function won(x){return x.toLocaleString('ko-KR')+'원';}
+  function edu(x){return f10(x*0.3);}
+  function show(a){for(var i=0;i<IDS.length;i++){$(IDS[i]).textContent=a[i];}}
+  function err(m){show([m,'-','-','-','-','-']);}
+  function isInt(s){return /^\d+$/.test(s);}
+  function ageTxt(n,red){
+    if(!red){return n+'년차 · 전기·수소차는 차령 감경 없음';}
+    var k=Math.min(Math.max(n,2),12);
+    if(k<=2){return n+'년차 · 감경 없음';}
+    return n+'년차 · '+((k-2)*5)+'% 감경'+(n>=12?'(최대)':'');
+  }
+  function sync(){var e=$('in-type').value==='electric';$('ct-ccbox').className='ct-field ct-wide'+(e?' ct-off':'');}
+  function calc(){
+    sync();
+    var t=$('in-type').value, cs=($('in-cc').value||'').trim(), ys=($('in-year').value||'').trim(), ms=($('in-month').value||'').trim();
+    var A, red=true;
+    if(t==='electric'){A=100000;red=false;}
+    else{
+      if(cs===''){err('배기량(cc)을 입력해 주세요. 자동차등록증의 배기량 칸에 있습니다.');return;}
+      var cc=Number(cs);
+      if(!isInt(cs)||cc<=0||cc>=10000){err('배기량은 1~9,999 사이의 정수(cc)로 입력해 주세요.');return;}
+      A=cc*(cc<=1000?80:(cc<=1600?140:200));
+    }
+    var y=Number(ys), m=Number(ms);
+    if(!isInt(ys)||y<1950||y>2026){err('최초 등록 연도를 1950~2026 사이로 입력해 주세요. 2027년에 새로 등록한 차는 등록일부터 일할 계산되어 이 계산기 대상이 아닙니다.');return;}
+    if(!isInt(ms)||m<1||m>12){err('최초 등록 월을 1~12로 입력해 주세요.');return;}
+    var n1=m<=6?Y-y+1:Y-y, n2=Y-y+1;
+    function half(n){if(!red){return f10(A/2);}var k=Math.min(Math.max(n,2),12);return f10(A/2-A/2*0.05*(k-2));}
+    var h1=half(n1), h2=half(n2), T=h1+h2, annual=T+edu(T);
+    var D=f10(T*334/365*0.05), pt=T-D, pay=pt+edu(pt), save=annual-pay;
+    function sv(d){var p=h2-d;return (h2+edu(h2))-(p+edu(p));}
+    var s6=sv(f10(h2*0.05)), s9=sv(f10(h2*92/184*0.05));
+    var age=(n1===n2)?ageTxt(n2,red):('1기분 '+ageTxt(n1,red)+' / 2기분 '+ageTxt(n2,red));
+    var split;
+    if(T<=100000){split='6월에 한 번에 '+won(annual-s6)+' (자동차세 10만 원 이하라 2기분 5% 공제가 자동 반영)';}
+    else{split='6월 '+won(h1+edu(h1))+' · 12월 '+won(h2+edu(h2));}
+    show([won(pay)+' (공제 '+won(D)+')', won(save), won(annual)+' (자동차세 '+won(T)+' + 지방교육세 '+won(edu(T))+')', age, split, '6월 연납 '+won(s6)+' · 9월 연납 '+won(s9)]);
+  }
+  $('btn-calc').addEventListener('click',calc);
+  var ins=['in-type','in-cc','in-year','in-month'];
+  for(var i=0;i<ins.length;i++){$(ins[i]).addEventListener('input',calc);$(ins[i]).addEventListener('change',calc);}
+  var ex=document.querySelectorAll('.ct-ex button');
+  for(var j=0;j<ex.length;j++){ex[j].addEventListener('click',function(){$('in-type').value=this.getAttribute('data-t');$('in-cc').value=this.getAttribute('data-c');$('in-year').value=this.getAttribute('data-y');$('in-month').value=this.getAttribute('data-m');calc();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
