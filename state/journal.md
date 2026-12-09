@@ -236,3 +236,7 @@
 -   G4 독립 채점 통과 (7.75)
 - 공개: /tools/car-tax-prepay-calculator-2027/
 - 모드 normal, 연속 실패 0회
+
+## 2026-12-10 07:39 KST · 루카 데이터 수집
+- 요청 955회, 실패 0회, 직접 읽은 항목 6,924개(Gumroad 카테고리 365·전체 753,632개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 203, 공모전 370→필터 87)
+- 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-10.md (latest.md 동일)
