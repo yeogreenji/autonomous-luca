@@ -25,7 +25,7 @@ DATA = ROOT / "data"
 KST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; contest-radar/1.0; +https://github.com/yeogreenji/autonomous-luca)"}
 DELAY = 1.2
-RULES_VERSION = 6
+RULES_VERSION = 7
 MAX_WEVITY_DETAIL = int(sys.argv[1]) if len(sys.argv) > 1 else 160
 
 # 위비티 공모전 분야 (gub=1)
@@ -338,9 +338,10 @@ CW_SKIP = {"expired", "finished", "residency", "scholarship", "workshop", "grant
 CW_RESIDE = r"(only )?(open|restricted|limited) (only )?to[^.]{0,80}(residents?|citizens?|nationals?|living|based|residing)[^.]{0,80}|(residents?|citizens?|nationals?) of [A-Z][^.]{0,80}only|residing in [A-Z][^.]{0,60}"
 CW_WORLD = r"(worldwide|international|all countries|any country|any nationality|from around the world|global(ly)?|regardless of (their )?(nationality|location))"
 CW_STUDENT = r"(open (only )?to[^.]{0,40}students|must be (a |an )?(currently )?enrolled|students? only|student competition|for students)"
-CW_AGE = r"aged? (between )?(\d{2}) ?(to|and|-|–) ?(\d{2})|under (the age of )?(\d{2})"
-CW_AI_BAN = r"((\bAI\b|[Aa]rtificial [Ii]ntelligence|[Gg]enerative)[^.]{0,60}(not (be )?(allowed|permitted|accepted|eligible)|prohibited|forbidden|banned|excluded|disqualif))|(([Nn]o|[Ww]ithout) (use of )?(\bAI\b|generative AI)[- ](generated|tools|images))"
+CW_AGE = r"aged? (between )?(\d{1,2}) ?(to|and|-|–) ?(\d{1,2})|(only|must be|entrants|participants|applicants)[^.]{0,30}under (the age of )?(\d{2})|up to (\d{1,2})(th)? grade"
+CW_AI_BAN = r"((\bAI\b|[Aa]rtificial [Ii]ntelligence|[Gg]enerative)[^.]{0,60}(not (be )?(allowed|permitted|accepted|eligible)|prohibited|forbidden|banned|excluded|disqualif))|(([Nn]o|[Ww]ithout) (use of )?(\bAI\b|generative AI)[- ](generated|tools|images))|(not (be )?accepting[^.]{0,20}\bAI\b)|(\bAI\b[^.]{0,40}(text-to-image|generated)[^.]{0,40}(not|never) (be )?(accepted|eligible|allowed))"
 CW_FEE = r"(entry|submission|registration|application) fee[^.]{0,40}(\$|€|£|¥|USD|EUR|GBP|\d)"
+CW_PRO = r"(eligibility is )?(limited|restricted) to[^.]{0,20}(industry )?professionals|open to professional (photographers|architects|designers|illustrators|filmmakers) only|professional (photographers|architects|engineers) only|(licensed|registered|chartered|qualified) (architects?|engineers?)|submissions from architects and engineers"
 CW_MONEY = r"(\$|€|£|¥|USD|EUR|GBP|CHF|JPY|INR|₹)\s?\d[\d,.]*|\d[\d,.]*\s?(Euro|euros|USD|dollars|EUR|GBP|pounds|CHF|yen|JPY)"
 
 
@@ -400,10 +401,16 @@ def cw_judge(it: dict, page: str) -> None:
         nums = [int(x) for x in m.groups() if x and x.isdigit()]
         if nums and max(nums) < 40:
             flags.append("자격확인"); reasons.append("나이 제한: '" + m.group(0) + "'")
+    m = re.search(CW_PRO, txt, flags=re.I)
+    if m:
+        flags.append("자격제한"); reasons.append("전문가·자격 보유자 한정: '…" + snippet(txt, m, 20) + "…'")
     m = re.search(CW_AI_BAN, txt)
     if m:
         flags.append("AI금지"); reasons.append("AI 금지: '…" + snippet(txt, m, 20) + "…'")
-    if "free" not in it["cats"] and (m := re.search(CW_FEE, txt, flags=re.I)):
+    m = re.search(CW_FEE, txt, flags=re.I)
+    if m and re.search(r"(\$|€|£)\s?0\b|free (single )?entry|free to enter", txt[m.start():m.end() + 80], flags=re.I):
+        m = None  # a free tier exists
+    if "free" not in it["cats"] and m:
         flags.append("참가비"); reasons.append("참가비: '…" + snippet(txt, m, 10) + "…'")
     money = re.findall(CW_MONEY, txt)
     it["n_prizes"] = min(max(len(re.findall(CW_MONEY, body)), 0), 50)
