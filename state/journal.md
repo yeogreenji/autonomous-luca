@@ -240,3 +240,7 @@
 ## 2026-12-10 07:39 KST · 루카 데이터 수집
 - 요청 955회, 실패 0회, 직접 읽은 항목 6,924개(Gumroad 카테고리 365·전체 753,632개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 203, 공모전 370→필터 87)
 - 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-10.md (latest.md 동일)
+
+## 2026-12-11 07:47 KST · 루카 데이터 수집
+- 요청 955회, 실패 0회, 항목 6,952개(Gumroad 카테고리 365·전체 754,086개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 213, 공모전 374). 첫 실행은 세션 10분 제한으로 중단돼 재실행(Gumroad 690초).
+- 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-11.md (latest.md 동일)
