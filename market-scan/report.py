@@ -217,6 +217,22 @@ def main() -> None:
         w(f"- [{x['text'][:90]}]({x['url']}) · 키워드 {', '.join(x['kw'][:5])}")
     w("")
 
+    # 9. 공공조달 공고
+    td = S.get("tenders", {})
+    w("## 9. 공공조달 공고(EU TED 최근 14일 · 영국 Contracts Finder 접수 중)")
+    w("")
+    w("EU는 GPA 가입국인 한국 사업자도 입찰 자격이 있습니다(EU 지침 2014/24 제25조). 입찰·문의는 지현님 명의 외부 행위라 목록만 남깁니다.")
+    w("")
+    for label, v in (td.get("ted") or {}).items():
+        w(f"- TED {label}: 14일간 {v.get('total_14d') or 0}건, 마감 전 {len(v.get('open', []))}건")
+        for x in v.get("open", [])[:5]:
+            w(f"  - {md_link(x['title'][:90], x['url'])} · {x.get('country', '')} · 마감 {x.get('deadline') or '-'}" + (f" · 추정가 €{x['value']}" if x.get('value') else ""))
+    for kw, v in (td.get("contracts_finder") or {}).items():
+        w(f"- 영국 '{kw}': 접수 중 {v.get('total') or 0}건")
+        for x in v.get("open", [])[:5]:
+            w(f"  - {md_link(x['title'][:90], x['url'])} · {x.get('buyer', '')} · 마감 {x.get('deadline') or '-'}")
+    w("")
+
     w("## 점수 규칙")
     w("")
     w("- Gumroad 카테고리 점수 = (최근 인기 신상품 수 ÷ 전체 상품 수) × 1000 ÷ log10(전체 상품 수). 전체 300개 미만 하위 카테고리는 제외. '최근 인기 신상품'은 Gumroad 검색의 hot_and_new 정렬 결과 수.")
