@@ -178,12 +178,75 @@ def leads() -> dict:
     return {"hn_scanned": seen, "hn_matches": out}
 
 
+# ---------- 공공조달 공고(EU TED·영국 Contracts Finder) ----------
+def post(url: str, body: dict):
+    STATS["requests"] += 1
+    try:
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                     headers={"User-Agent": UA, "Accept": "application/json", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            d = json.loads(r.read().decode("utf-8", "replace"))
+        time.sleep(0.4)
+        return d
+    except Exception:
+        STATS["errors"] += 1
+        return None
+
+
+TED_QUERIES = {  # 브리가 지금 가진 역량(웹 접근성 점검·번역·시트 자동화)과 맞는 공고
+    "웹 접근성(WCAG)": 'FT~"WCAG"',
+    "웹 접근성(EN 301 549)": 'FT~"EN 301 549"',
+    "접근성 감사": 'FT~"accessibility audit"',
+    "번역(CPV 79530000)": "classification-cpv=79530000",
+}
+CF_KEYWORDS = ["WCAG", "accessibility", "Korean", "Google Sheets"]  # 따옴표 구문 검색은 0건이 나와 단어로 둠(공고에 노이즈 섞임)
+
+
+def _first(v):
+    if isinstance(v, dict):
+        v = v.get("eng") or v.get("ENG") or next(iter(v.values()), "")
+    if isinstance(v, list):
+        v = v[0] if v else ""
+    return str(v or "")
+
+
+def tenders() -> dict:
+    since = (datetime.now(KST) - timedelta(days=14)).strftime("%Y%m%d")
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+    ted = {}
+    for label, q in TED_QUERIES.items():
+        d = post("https://api.ted.europa.eu/v3/notices/search",
+                 {"query": f"{q} AND PD>={since}", "limit": 50, "page": 1,
+                  "fields": ["publication-number", "notice-title", "buyer-name", "buyer-country",
+                             "deadline-receipt-tender-date-lot", "estimated-value-lot"]}) or {}
+        items = []
+        for n in d.get("notices", []):
+            dl = _first(n.get("deadline-receipt-tender-date-lot"))[:10]
+            if dl and dl < today:
+                continue
+            items.append({"id": n.get("publication-number"), "title": _first(n.get("notice-title"))[:160],
+                          "buyer": _first(n.get("buyer-name"))[:80], "country": _first(n.get("buyer-country")),
+                          "deadline": dl, "value": _first(n.get("estimated-value-lot")),
+                          "url": f"https://ted.europa.eu/en/notice/-/detail/{n.get('publication-number')}"})
+        ted[label] = {"total_14d": d.get("totalNoticeCount"), "open": items}
+    cf = {}
+    for kw in CF_KEYWORDS:
+        d = post("https://www.contractsfinder.service.gov.uk/api/rest/2/search_notices/json",
+                 {"searchCriteria": {"keyword": kw, "statuses": ["Open"]}, "size": 50}) or {}
+        cf[kw] = {"total": d.get("hitCount"), "open": [
+            {"title": (x["item"].get("title") or "")[:160], "buyer": (x["item"].get("organisationName") or "")[:80],
+             "deadline": (x["item"].get("deadlineDate") or "")[:10], "value": x["item"].get("valueLow"),
+             "url": "https://www.contractsfinder.service.gov.uk/Notice/" + x["item"]["id"]}
+            for x in d.get("noticeList", [])]}
+    return {"ted": ted, "contracts_finder": cf}
+
+
 def main() -> None:
     DATA.mkdir(exist_ok=True)
     today = datetime.now(KST).strftime("%Y-%m-%d")
     snap = {"date": today, "started": datetime.now(KST).isoformat(timespec="seconds"), "sources": {}}
     for name, fn in [("gumroad", gumroad), ("amo", amo), ("wordpress", wordpress), ("atlassian", atlassian),
-                     ("bounties", bounties), ("leads", leads)]:
+                     ("bounties", bounties), ("leads", leads), ("tenders", tenders)]:
         t0 = time.time()
         try:
             snap["sources"][name] = fn()
