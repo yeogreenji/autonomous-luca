@@ -248,3 +248,7 @@
 ## 2026-12-12 07:40 KST · 루카 데이터 수집
 - 요청 955회, 실패 0회, 직접 읽은 항목 6,955개(Gumroad 365 카테고리·전체 754,547개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 219, 공모전 367→필터 86).
 - 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-12.md (latest.md 동일)
+
+## 2026-12-13 07:56 KST · 루카 데이터 수집
+- 시장 스캔: 요청 963회, 실패 0회, 직접 읽은 항목 6,937개(Gumroad 카테고리 365개·전체 754,828개 밀도, 공모전 343건 중 참가 가능 80건). 첫 실행은 세션 대기 한도로 끊겨 같은 회차에 재실행.
+- 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-13.md (latest.md 동일)
