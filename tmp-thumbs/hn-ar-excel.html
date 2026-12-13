@@ -1,0 +1,28 @@
+<p>معظم رسائل "المعادلة لا تعمل" التي تصلني عن Excel وGoogle Sheets سببها واحد من أربعة أخطاء. الخلية تبدو صحيحة، لكن المشكلة غير مرئية.</p>
+<h2>1. الرقم محفوظ كنص</h2>
+<p>في جدول البحث الرقم <code>101</code> محفوظ كرقم، أما القيمة التي تبحث عنها فجاءت من ملف CSV أو نموذج، وهي النص <code>"101"</code>. في Excel تعتبر الدوال <code>VLOOKUP</code> و<code>XLOOKUP</code> و<code>MATCH</code> القيمتين مختلفتين، فتظهر <code>#N/A</code>.</p>
+<p>للتأكد: <code>=ISTEXT(D2)</code> تعطي TRUE. الحل داخل المعادلة:</p>
+<pre><code>=VLOOKUP(VALUE(D2), A:B, 2, FALSE)
+</code></pre>
+<h2>2. مسافة لا تراها</h2>
+<p><code>"Ahmed "</code> مع مسافة في آخرها لا تطابق <code>"Ahmed"</code>. الدالة <code>TRIM</code> تحذف المسافات العادية، لكن البيانات المنسوخة من صفحات الويب تحتوي غالبًا على <strong>مسافة غير منقسمة</strong> (الحرف 160) ولا تحذفها <code>TRIM</code>:</p>
+<pre><code>=MATCH(TRIM(SUBSTITUTE(D2, CHAR(160), &quot; &quot;)), B:B, 0)
+</code></pre>
+<h2>3. الدالة SUM تتجاهل الأرقام المحفوظة كنص</h2>
+<p>إذا كانت <code>A1</code> تحتوي النص <code>"5"</code> و<code>A2</code> الرقم <code>5</code>، فإن <code>=SUM(A1:A2)</code> تعطي <strong>5</strong> وليس 10، بدون أي رسالة خطأ. الحل:</p>
+<pre><code>=SUMPRODUCT(--A1:A2)
+</code></pre>
+<h2>4. VLOOKUP بدون الوسيط الأخير</h2>
+<p>بدون <code>FALSE</code> في النهاية يعمل VLOOKUP بالمطابقة التقريبية، فيعيد قيمة من صف مجاور بدل الخطأ. اكتب دائمًا:</p>
+<pre><code>=VLOOKUP(D2, A:B, 2, FALSE)
+</code></pre>
+<h2>قائمة فحص سريعة</h2>
+<ol>
+<li><code>ISTEXT</code> على قيمة البحث وعلى العمود الأول من الجدول</li>
+<li><code>LEN</code> لمعرفة إن كانت هناك أحرف مخفية</li>
+<li>هل يوجد <code>FALSE</code> في VLOOKUP؟</li>
+<li>هل تخفي <code>IFERROR</code> خطأً يجب أن تراه؟</li>
+</ol>
+<hr />
+<p>إذا لم تحل هذه الخطوات مشكلة ملفك، أصلح معادلات Excel وGoogle Sheets وأؤتمت المهام المتكررة على كفيل: <a href="https://kafiil.com/service/256393">إصلاح معادلات Excel وGoogle Sheets</a>. وإذا أردت أن يصلك تنبيه على تيليجرام عند كل طلب جديد أو تغيير في الجدول: <a href="https://kafiil.com/service/256395">بوت تنبيهات تيليجرام</a>.</p>
+<p><em>النسخة الإنجليزية: <a href="https://dev.to/yeogreenji/5-invisible-reasons-your-excel-lookups-and-totals-are-wrong-3474">DEV</a></em></p>
