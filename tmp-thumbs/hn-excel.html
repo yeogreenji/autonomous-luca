@@ -1,0 +1,42 @@
+<p>Most "my formula is broken" messages I get about Excel or Google Sheets come down to the same five causes. None of them are exotic. They are just invisible, because the cell <em>looks</em> right.</p>
+<p>Here they are, with the fix I actually paste in.</p>
+<h2>1. The number is stored as text</h2>
+<p>Your lookup table has <code>101</code> as a number. The value you're searching for came from a CSV export, a form, or a copy-paste, and it's the text <code>"101"</code>. They look identical. Excel's <code>VLOOKUP</code>, <code>XLOOKUP</code> and <code>MATCH</code> treat them as different values and return <code>#N/A</code>.</p>
+<p>How to spot it: the cell is left-aligned, there's a small green triangle in the corner, or <code>=ISTEXT(D2)</code> returns TRUE.</p>
+<p>Fix inside the formula, without touching the data:</p>
+<pre><code>=VLOOKUP(VALUE(D2), A:B, 2, FALSE)
+</code></pre>
+<p>or the shorter <code>D2*1</code>. If it's the other way round (the table holds text, the key is a number), use <code>TEXT(D2,"0")</code> or <code>D2&amp;""</code>.</p>
+<h2>2. A space you can't see</h2>
+<p><code>"Lee "</code> with a trailing space doesn't match <code>"Lee"</code>. <code>TRIM</code> handles normal spaces:</p>
+<pre><code>=MATCH(TRIM(D3), B:B, 0)
+</code></pre>
+<p>But data pasted from a web page often carries a <strong>non-breaking space</strong> (character 160). <code>TRIM</code> does not remove it, so the lookup still fails. This one is the classic "I already used TRIM and it's still #N/A":</p>
+<pre><code>=MATCH(TRIM(SUBSTITUTE(D3, CHAR(160), &quot; &quot;)), B:B, 0)
+</code></pre>
+<h2>3. SUM quietly skips text numbers</h2>
+<p>This one doesn't even give you an error. If <code>A1</code> holds the text <code>"5"</code> and <code>A2</code> holds the number <code>5</code>, <code>=SUM(A1:A2)</code> returns <strong>5</strong>, not 10. Your monthly total is just wrong, and nothing tells you.</p>
+<pre><code>=SUMPRODUCT(--A1:A2)
+</code></pre>
+<p>The double minus converts each value to a number before adding. Better long-term fix: convert the column once (Data → Text to Columns → Finish, in Excel).</p>
+<h2>4. VLOOKUP without the last argument</h2>
+<p><code>=VLOOKUP(15, A:B, 2)</code> with no fourth argument means <em>approximate match</em>. On an unsorted list, or when the exact key is missing, it returns a neighbouring row instead of an error. That's worse than <code>#N/A</code>, because it looks like a real answer.</p>
+<p>Always write <code>FALSE</code> (or <code>0</code>) for exact match:</p>
+<pre><code>=VLOOKUP(15, A:B, 2, FALSE)
+</code></pre>
+<p><code>XLOOKUP</code> defaults to exact match, which is one more reason to switch if your Excel has it.</p>
+<h2>5. Hiding the error instead of fixing it</h2>
+<p><code>IFERROR(..., "")</code> everywhere makes a sheet look clean and hides every problem above. Use the "not found" argument for the case you expect, and let real errors stay visible:</p>
+<pre><code>=XLOOKUP(D2, A:A, B:B, &quot;not found&quot;)
+</code></pre>
+<p>In Google Sheets, <code>XLOOKUP</code> works the same way. If you're on an older Excel without <code>XLOOKUP</code>, wrap only the lookup: <code>=IFNA(VLOOKUP(D2, A:B, 2, FALSE), "not found")</code>. <code>IFNA</code> catches the missing-key case but still shows <code>#REF!</code> or <code>#VALUE!</code> if the formula itself is broken.</p>
+<h2>A quick checklist before you rewrite anything</h2>
+<ol>
+<li><code>=ISTEXT()</code> on the key and on the first column of the table</li>
+<li><code>=LEN()</code> on the key vs. what you expect (extra length = hidden characters)</li>
+<li>Is the fourth argument of VLOOKUP there?</li>
+<li>Is any <code>IFERROR</code> hiding an error you'd want to see?</li>
+</ol>
+<p>Most broken lookups are fixed by step 1 or 2.</p>
+<hr />
+<p>If you have a sheet where this checklist doesn't get you there, I fix Excel and Google Sheets formulas, errors and VBA/Apps Script macros on Fiverr: <a href="https://www.fiverr.com/yeogreenji/automate-your-excel-or-google-sheets-tasks-with-formulas-and-apps-script">fix and automate your Excel or Google Sheets</a>. Send the file and what it should do, and I'll tell you what's wrong before you order.</p><p><em>Originally published on <a href="https://dev.to/yeogreenji/5-invisible-reasons-your-excel-lookups-and-totals-are-wrong-3474">DEV</a>.</em></p>
