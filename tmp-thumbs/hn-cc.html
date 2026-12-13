@@ -1,0 +1,107 @@
+<hr />
+<p>title: The 6 files I add before letting Claude Code touch a repo
+published: true
+tags: claudecode, ai, productivity, devtools</p>
+<hr />
+<p>Claude Code guesses less when the repo tells it the rules. Out of the box it will read your code and do a decent job, but it doesn't know that <code>npm test</code> takes four minutes, that <code>legacy/</code> must never be edited, or that your team writes commit messages in a certain way. These are the files I set up first, in this order, with the smallest version of each that still pays off.</p>
+<h2>1. CLAUDE.md at the repo root</h2>
+<p>This is the file Claude Code reads at the start of every session. Keep it short and factual. Mine usually has four parts:</p>
+<pre><code class="language-markdown"># Project notes for Claude
+
+## Commands
+- Install: pnpm install
+- Test one file: pnpm vitest run path/to/file.test.ts
+- Full test suite is slow (4 min). Run single files while iterating.
+- Lint: pnpm lint --fix
+
+## Layout
+- apps/web: Next.js front end
+- packages/api: tRPC routers, one file per domain
+- legacy/: old PHP admin. Read only. Never edit.
+
+## Rules
+- TypeScript strict. No `any` without a comment saying why.
+- New API routes need a test in the same folder.
+
+## Before you finish
+- Run lint and the tests for the files you changed.
+</code></pre>
+<p>The "test one file" line alone saves a lot of waiting. If you only add one file today, add this one.</p>
+<h2>2. A couple of slash commands</h2>
+<p>Anything you type more than twice a week becomes a Markdown file in <code>.claude/commands/</code>. The file name is the command name, and <code>$ARGUMENTS</code> is whatever you type after it.</p>
+<p><code>.claude/commands/review-pr.md</code>:</p>
+<pre><code class="language-markdown">---
+description: Review the current branch against main
+---
+Compare this branch with main. List real bugs first, then risky changes,
+then style notes. Skip anything the linter already catches.
+Focus on: $ARGUMENTS
+</code></pre>
+<p>Now <code>/review-pr auth changes</code> gives the same kind of review every time, and the whole team gets it once the file is committed.</p>
+<h2>3. settings.json with permissions</h2>
+<p><code>.claude/settings.json</code> is shared with the team. I use it to allow the boring safe commands so Claude stops asking, and to block files it should never read:</p>
+<pre><code class="language-json">{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [
+      &quot;Bash(pnpm lint:*)&quot;,
+      &quot;Bash(pnpm vitest run:*)&quot;
+    ],
+    &quot;deny&quot;: [
+      &quot;Read(./.env)&quot;,
+      &quot;Read(./.env.*)&quot;,
+      &quot;Read(./secrets/**)&quot;
+    ]
+  }
+}
+</code></pre>
+<p>Personal tweaks go in <code>.claude/settings.local.json</code>, which should stay out of git.</p>
+<h2>4. One hook that formats after every edit</h2>
+<p>Hooks run your own commands at fixed points. The one I always add runs the formatter after Claude edits a file, so diffs stay clean. Hooks get a JSON payload on stdin, and the edited path is in <code>tool_input.file_path</code>:</p>
+<pre><code class="language-json">{
+  &quot;hooks&quot;: {
+    &quot;PostToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;jq -r '.tool_input.file_path' | xargs pnpm prettier --write&quot;
+          }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<p>This goes in the same <code>settings.json</code>. Start with one hook. It is easy to add five and then wonder why every edit is slow.</p>
+<h2>5. A subagent for the job you keep delegating</h2>
+<p>Subagents live in <code>.claude/agents/</code>. Each one gets its own instructions and its own tool list, which keeps a narrow job from wandering. A test writer is a good first one:</p>
+<pre><code class="language-markdown">---
+name: test-writer
+description: Writes and fixes unit tests for a given file. Use after a feature change.
+tools: Read, Edit, Bash
+---
+Write tests that match the style of the nearest existing test file.
+Run only the test file you touched. Do not change source files;
+if the source looks wrong, say so instead.
+</code></pre>
+<h2>6. .mcp.json for the tools you already use</h2>
+<p>MCP servers let Claude Code read from GitHub, your database, your issue tracker and so on. A project-level <code>.mcp.json</code> is committed, so keep secrets out of it and use environment variables instead:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;github&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://api.githubcopilot.com/mcp/&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer ${GITHUB_PAT}&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<p>Each person sets <code>GITHUB_PAT</code> in their own shell. Nobody's token ends up in the repo.</p>
+<h2>How I check it works</h2>
+<p>After setting this up I run three small tasks in a fresh session: fix a lint error, add a test for one function, and run <code>/review-pr</code> on a real branch. If Claude uses the single-file test command, leaves <code>legacy/</code> alone and the formatter runs on its own, the setup is doing its job. If not, the fix is almost always a vaguer-than-needed line in CLAUDE.md.</p>
+<hr />
+<p>If you would rather hand this off, I set up these files for your repo and test them on your code: <a href="https://www.fiverr.com/yeogreenji/set-up-claude-code-for-your-repo-with-claude-md-commands-hooks-and-mcp">Claude Code setup on Fiverr</a>. The snippets above are free to copy either way.</p>
+<p><em>I drafted this with AI help and checked every config against the Claude Code docs.</em></p>
