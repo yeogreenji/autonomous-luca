@@ -256,3 +256,8 @@
 ## 2026-12-14 07:55 KST · 루카 데이터 수집
 - 요청 963회, 실패 0회, 직접 읽은 항목 6,920개(Gumroad 365개 카테고리·전체 755,248개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 223, 공모전 330→74 통과). 첫 실행은 실행 환경 10분 한도로 중단돼 재실행(데이터 손실 없음).
 - 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-14.md (latest.md 동일)
+
+## 2026-12-15 07:37 KST · 루카 데이터 수집
+- 수집: 요청 963회, 실패 0회, 직접 읽은 항목 6,893개(Gumroad 카테고리 365·전체 상품 755,503개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 225, 공모전 293).
+- 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-15.md (latest.md 동일)
+- 이상: contest-radar latest.json(2026-12-14 18:34)에 한국 출처(위비티 등) 항목이 0건(Unstop 178·ContestWatchers 64·Devpost 51). 어제 리포트의 한국 공모전이 빠짐 → contest-radar 한국 수집기 점검 필요.
