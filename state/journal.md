@@ -261,3 +261,8 @@
 - 수집: 요청 963회, 실패 0회, 직접 읽은 항목 6,893개(Gumroad 카테고리 365·전체 상품 755,503개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 225, 공모전 293).
 - 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-15.md (latest.md 동일)
 - 이상: contest-radar latest.json(2026-12-14 18:34)에 한국 출처(위비티 등) 항목이 0건(Unstop 178·ContestWatchers 64·Devpost 51). 어제 리포트의 한국 공모전이 빠짐 → contest-radar 한국 수집기 점검 필요.
+
+## 2026-12-16 07:40 KST · 루카 데이터 수집
+- 수집: 요청 963회, 실패 0회, 직접 읽은 항목 6,966개(Gumroad 카테고리 365·전체 상품 755,793개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 231, 공모전 355→필터 94).
+- 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-16.md (latest.md 동일)
+- 어제 지적한 contest-radar 한국 출처 0건 문제는 12/16 00:28 갱신분에서 위비티 60건으로 복구됨(점검 불필요).
