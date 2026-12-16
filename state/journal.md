@@ -266,3 +266,7 @@
 - 수집: 요청 963회, 실패 0회, 직접 읽은 항목 6,966개(Gumroad 카테고리 365·전체 상품 755,793개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 231, 공모전 355→필터 94).
 - 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-16.md (latest.md 동일)
 - 어제 지적한 contest-radar 한국 출처 0건 문제는 12/16 00:28 갱신분에서 위비티 60건으로 복구됨(점검 불필요).
+
+## 2026-12-17 07:40 KST · 루카 데이터 수집
+- 수집: 요청 963회, 실패 0회, 직접 읽은 항목 6,979개(Gumroad 카테고리 365·전체 상품 756,248개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 234, 공모전 354→필터 87).
+- 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-17.md (latest.md 동일)
