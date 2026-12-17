@@ -270,3 +270,7 @@
 ## 2026-12-17 07:40 KST · 루카 데이터 수집
 - 수집: 요청 963회, 실패 0회, 직접 읽은 항목 6,979개(Gumroad 카테고리 365·전체 상품 756,248개 밀도, Firefox 500, WordPress 500, Atlassian 34, HN 234, 공모전 354→필터 87).
 - 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-17.md (latest.md 동일)
+
+## 2026-12-18 07:37 KST · 루카 데이터 수집
+- 수집: 요청 963회, 실패 0회, 항목 6,993개(Gumroad 365 카테고리·Firefox 500·WordPress 500·Atlassian 34·HN 234·공모전 349)
+- 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-18.md (latest.md 동일)
