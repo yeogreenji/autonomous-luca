@@ -278,3 +278,7 @@
 ## 2026-12-19 07:38 KST · 루카 데이터 수집
 - 요청 963회·실패 0회, 직접 읽은 항목 7,008개(Gumroad 카테고리 365·Firefox 500·WordPress 500·Atlassian 34·HN 231·공모전 349 중 통과 80).
 - 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-19.md (latest.md 동일)
+
+## 2026-12-20 07:46 KST · 루카 데이터 수집
+- 요청 1,914회·실패 0회(Gumroad 30일 후기 날짜 수집 추가로 요청 약 2배, 소요 19분), 직접 읽은 항목 7,006개(Gumroad 카테고리 365·Firefox 500·WordPress 500·Atlassian 34·HN 229·공모전 345 중 통과 77, 후기 날짜 927).
+- 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-20.md (latest.md 동일)
