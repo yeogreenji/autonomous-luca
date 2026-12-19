@@ -141,6 +141,31 @@ def main() -> None:
             w(f"| {md_link(p['name'], p['url'])} | {p['tax']} | {fmt_usd(p)} | {p['ratings']:,} |")
     w("")
 
+    # 2-1. 날짜 확인된 최근 30일 구매 후기(scan.py review_dates)
+    dated = [p for p in paid if p.get("reviews_30d")]
+    if any("reviews_30d" in p for p in paid):
+        checked = sum(1 for p in paid if "reviews_30d" in p)
+        w(f"## 2-1. Gumroad: 최근 30일 구매 후기 날짜가 확인된 유료 상품 (후기 날짜 {checked:,}개 확인, 30일 후기 있는 상품 {len(dated):,}개)")
+        w("")
+        agg: dict[str, list] = {}
+        for p in dated:
+            k = "/".join(p["tax"].split("/")[:2])
+            a = agg.setdefault(k, [0, 0])
+            a[0] += 1
+            a[1] += p["reviews_30d"]
+        w("| 카테고리(2단계) | 30일 후기 있는 상품 | 30일 후기 합 |")
+        w("|---|---:|---:|")
+        for k, a in sorted(agg.items(), key=lambda x: -x[1][1])[:15]:
+            w(f"| {k} | {a[0]} | {a[1]} |")
+        w("")
+        w("| 상품 | 카테고리 | 가격 | 30일 후기 | 누적 후기 | 마지막 후기 |")
+        w("|---|---|---:|---:|---:|---|")
+        for p in sorted(dated, key=lambda x: -x["reviews_30d"])[:25]:
+            w(f"| {md_link(p['name'], p['url'])} | {p['tax']} | {fmt_usd(p)} | {p['reviews_30d']} | {p['ratings']:,} | {(p.get('latest_review') or '')[:10]} |")
+        w("")
+        w("한 상품당 후기 최대 3쪽까지만 읽으므로 30일 후기가 아주 많은 상품은 실제보다 작게 잡힐 수 있다.")
+        w("")
+
     # 3. 최상위 카테고리별 인기 신상품 가격대
     w("## 3. Gumroad 최상위 카테고리별 인기 신상품 가격대")
     w("")

@@ -97,7 +97,36 @@ def gumroad() -> dict:
                     "price_cents": x["price_cents"], "cur": x["currency_code"], "url": x["url"].split("?")[0],
                     "recurrence": x.get("recurrence"),
                 }
+    if not QUICK:
+        review_dates(products)
     return {"categories": cats, "hot_products": list(products.values())}
+
+
+def review_dates(products: dict) -> None:
+    """유료·후기 있는 상품의 구매 후기 날짜를 읽어 최근 30일 후기 수를 남긴다.
+
+    Gumroad 후기는 구매자만 쓸 수 있으므로 날짜가 찍힌 판매 증거가 된다(후기 수 < 판매 수).
+    한 상품당 최대 3쪽, 30일보다 오래된 후기가 나오면 멈춘다.
+    """
+    cut = datetime.now(timezone.utc) - timedelta(days=30)
+    for p in products.values():
+        if p["price_cents"] <= 0 or p["ratings"] <= 0:
+            continue
+        recent, latest = 0, None
+        for page in range(1, 4):
+            d = get("https://gumroad.com/product_reviews?product_id=" + urllib.parse.quote(p["id"]) + f"&page={page}")
+            if not d:
+                break
+            stop = False
+            for r in d.get("reviews", []):
+                latest = latest or r["created_at"]
+                if datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) >= cut:
+                    recent += 1
+                else:
+                    stop = True
+            if stop or page >= d.get("pagination", {}).get("pages", 1):
+                break
+        p["reviews_30d"], p["latest_review"] = recent, latest
 
 
 # ---------- Firefox 부가기능 ----------
