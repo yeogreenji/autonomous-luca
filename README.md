@@ -71,7 +71,7 @@ python -m pytest -q tests
 | 자동 실행 | 09:00·21:00 KST 하루 2회 실행과 5개 트랙 순회·기록 구조 설계 | GitHub Actions 첫 실행과 기록 갱신 |
 | 1차 웹 자산 | 7일·30일·3개월·6개월·1년 트랙 HTML 코드 생성 보고 | 저장소 반영과 브라우저 동작 점검 |
 | 정적 배포 | Vercel용 `public/` 구조, AdSense 슬롯, JSON-LD 템플릿 마련 보고 | Vercel 연결과 페이지 접속 점검 |
-| 판매·정산 | [LOREN LAB Gumroad](https://jihyunan.gumroad.com)를 공통 판매처로 지정 | 배포 후 구매 링크 점검 |
+| 판매·정산 | [LOREN LAB Gumroad](https://studioyeodan.gumroad.com)를 공통 판매처로 지정 | 배포 후 구매 링크 점검 |
 
 [트랙별 자산과 작업 일지](state/journal.md#2026-12-04--루카-글로벌-수익화-5개-트랙-설계-및-1차-자산-구축)
 
@@ -89,7 +89,7 @@ python -m pytest -q tests
 ### 공식 수익·정산 파이프라인
 
 - 공통 템플릿은 반응형 AdSense 슬롯 `ad-slot-top`·`ad-slot-bottom`과 페이지 유형별 JSON-LD(`WebApplication`, `FAQPage`, `CollectionPage`)를 광고 및 검색 노출에 활용한다.
-- 전 트랙의 구매 CTA는 [LOREN LAB Gumroad](https://jihyunan.gumroad.com)로 연결하도록 설계했다. 주 정산은 우리은행 KRW 계좌, 보조 글로벌 결제·정산은 PayPal로 정했다. 광고 수익과 실제 정산은 별도 확인 대상이다.
+- 전 트랙의 구매 CTA는 [LOREN LAB Gumroad](https://studioyeodan.gumroad.com)로 연결하도록 설계했다. 주 정산은 우리은행 KRW 계좌, 보조 글로벌 결제·정산은 PayPal로 정했다. 광고 수익과 실제 정산은 별도 확인 대상이다.
 
 ### 5개 기간별 글로벌 로드맵
 
