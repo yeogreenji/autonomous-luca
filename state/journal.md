@@ -295,3 +295,7 @@
 - 요청 1,903회·실패 0회(소요 약 21분), 직접 읽은 항목 7,022개(Gumroad 카테고리 365·전체 상품 758,950개 밀도, Firefox 500·WordPress 500·Atlassian 34·HN 228·공모전 354 중 통과 100, 후기 날짜 918).
 - 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-23.md (latest.md 동일)
 - 지표 한계: Gumroad hot_and_new 수는 신규 등록 수를 크게 따라감(12/16→12/23, 전체 300개 이상 하위 카테고리 146개에서 증가 폭 상관 0.84). 리포트 1절 점수를 판매 근거로 쓰지 말고 2-1절 30일 후기와 함께 볼 것.
+
+## 2026-12-24 07:47 KST · 루카 데이터 수집
+- 요청 1,910회·실패 0회(소요 약 23분), 직접 읽은 항목 7,021개(Gumroad 카테고리 365·전체 상품 759,521개 밀도, Firefox 500·WordPress 500·Atlassian 34·HN 226·공모전 356 중 통과 106, 후기 날짜 925).
+- 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-24.md (latest.md 동일)
