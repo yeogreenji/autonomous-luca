@@ -167,11 +167,11 @@ def main() -> None:
         return dict(items[:n])
 
     teams_out = []
-    for acc in teams_acc.values():
-        if acc["games"] < 6:
+    for tm in teams_acc.values():
+        if tm["games"] < 6:
             continue
         roster = []
-        for pid in acc["lastRoster"]:
+        for pid in tm["lastRoster"]:
             pl = pool[pid]
             roster.append({
                 "id": pid, "name": pname.get(pid, pid), "role": role.get(pid, "?"),
@@ -180,13 +180,13 @@ def main() -> None:
         order = {"TOP": 0, "JNG": 1, "MID": 2, "BOT": 3, "SUP": 4}
         roster.sort(key=lambda member: order.get(member["role"], 9))
         teams_out.append({
-            "id": acc["id"], "name": acc["name"], "league": acc["leagues"].most_common(1)[0][0],
-            "games": acc["games"], "wins": acc["wins"], "series": len(acc["series"]), "lastDate": acc["lastDate"],
-            "side": acc["side"], "byGame": dict(acc["byGame"]),
-            "picks": top(acc["picks"], n=60), "pickByGame": {game_no: dict(c.most_common(15)) for game_no, c in acc["pickByGame"].items()},
-            "firstPick": dict(acc["firstPick"].most_common(10)),
-            "bans": top(acc["bans"], n=30), "bansVs": dict(acc["bansVs"].most_common(15)),
-            "obj": acc["obj"], "roster": roster,
+            "id": tm["id"], "name": tm["name"], "league": tm["leagues"].most_common(1)[0][0],
+            "games": tm["games"], "wins": tm["wins"], "series": len(tm["series"]), "lastDate": tm["lastDate"],
+            "side": tm["side"], "byGame": dict(tm["byGame"]),
+            "picks": top(tm["picks"], n=60), "pickByGame": {game_no: dict(c.most_common(15)) for game_no, c in tm["pickByGame"].items()},
+            "firstPick": dict(tm["firstPick"].most_common(10)),
+            "bans": top(tm["bans"], n=30), "bansVs": dict(tm["bansVs"].most_common(15)),
+            "obj": tm["obj"], "roster": roster,
         })
     teams_out.sort(key=lambda entry: (entry["league"], entry["name"]))
 
