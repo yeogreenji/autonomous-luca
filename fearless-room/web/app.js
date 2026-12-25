@@ -262,6 +262,7 @@ function bindPicker() {
 /** Side (blue/red) record for one team, and the league baseline, both with sample sizes.
  *  A recommendation is only made when the sample is big enough and the gap is real;
  *  otherwise it says so, because a coach should not trade draft priority for noise. */
+const EDGE_MIN_N = 50;        // below this a per-game edge bar is marked as too few to call
 const SIDE_MIN_GAMES = 20;   // per side, before we call a team's split meaningful
 const SIDE_MIN_GAP = 8;      // percentage points between a team's two sides
 function sideSplit(t) {
@@ -435,7 +436,12 @@ function renderScout() {
   facts.sort((a, b) => b.s - a.s);
   $("#keyFacts").innerHTML = facts.slice(0, 3).map((f) => `<li>${f.html}</li>`).join("");
 
-  $("#prioPicks").innerHTML = table(["Champion", "Games", "WR", "Recent"], Object.entries(t.picks).slice(0, 12).map(([c, v]) => [esc(c), v[0], `${pct(v[1], v[0])}%`, v[2]]));
+  const staleDays = Math.round((Date.parse(D.meta.last) - Date.parse(t.lastDate)) / 86400000);
+  const stale = staleDays > D.meta.recentDays;
+  $("#prioPicks").innerHTML = (stale
+    ? `<p class="hint small stale">No games in the last ${D.meta.recentDays} days of the data set - their last game was ${t.lastDate}, ${staleDays} days before it ends. Every "last ${D.meta.recentDays}d" count below is 0 for that reason, and the roster may have changed.</p>`
+    : "")
+    + table(["Champion", "Games", "WR", `Last ${D.meta.recentDays}d`], Object.entries(t.picks).slice(0, 12).map(([c, v]) => [esc(c), v[0], `${pct(v[1], v[0])}%`, v[2]]));
   $("#banTables").innerHTML = table(["They ban", "P1", "All"], Object.entries(t.bans).sort((a, b) => b[1][1] - a[1][1]).slice(0, 6).map(([c, v]) => [esc(c), v[1], v[0]]))
     + `<div style="height:10px"></div>` + table(["Banned vs them (P1)", "n"], Object.entries(t.bansVs).slice(0, 6).map(([c, n]) => [esc(c), n]));
   $("#pools").innerHTML = t.roster.map((p) => `<div class="pool"><div class="who">${esc(p.name)} <span>${p.role} · ${playerGames(p)} games</span></div>
@@ -462,7 +468,7 @@ function renderInsights() {
   const cf = ns.map((n) => ({ n, v: Math.round((1000 * bg[n].comfortPicks) / bg[n].picks) / 10, k: bg[n].picks }));
   const g5 = bg["5"], g1 = bg["1"], g3 = bg["3"];
   $("#edgeText").innerHTML = `Win rate of the team that fielded more comfort picks (${CMIN}+ prior pro games on that champion, counted only from games before the match). Game 1: <b>${pct(g1.edgeWins, g1.edgeGames)}%</b> (n=${g1.edgeGames}), Game 3: <b>${pct(g3.edgeWins, g3.edgeGames)}%</b> (n=${g3.edgeGames}), Game 5: <b>${pct(g5.edgeWins, g5.edgeGames)}%</b> (n=${g5.edgeGames} - too few to call). Dashed line = 50%. Comfort is worth a few points in every game, so spending it early is a real trade-off.`;
-  $("#edgeChart").innerHTML = bars(edge, 100, "%", 50);
+  $("#edgeChart").innerHTML = bars(edge, 100, "%", 50, EDGE_MIN_N);
   $("#newText").innerHTML = `Share of picks on a champion the player had <b>never</b> played in a pro game in this data set: ${nw[0].v}% in Game 1 rising to ${nw[nw.length - 1].v}% in Game 5. Comfort-pick share falls from ${cf[0].v}% to ${cf[cf.length - 1].v}%.`;
   $("#newChart").innerHTML = bars(nw, 40, "%");
   const leagues = Object.keys(D.insights.edgeByLeague).filter((l) => l !== "LTA" && l !== "Other");
@@ -471,14 +477,23 @@ function renderInsights() {
   })]));
   $("#method").textContent = `Data: ${D.meta.games} games / ${D.meta.series} series, ${D.meta.first} to ${D.meta.last} (LCK, LEC, LCS, LTA). Insight window starts ${D.insights.from} so players have history. Games where both teams had equal comfort counts are excluded from the edge rate. Roles inferred from laning positions (90-420 s).`;
 }
-function bars(data, max, unit, ref) {
-  const W = 520, H = 200, pad = 28, bw = (W - pad * 2) / data.length;
-  const y = (v) => H - pad - ((H - pad * 2) * v) / max;
+// minN: below this the bar is drawn hatched and dimmed, so a reader skimming the chart
+// cannot mistake a small-sample spike for a result. Nothing is hidden - the value and n
+// are still printed.
+function bars(data, max, unit, ref, minN) {
+  const W = 520, H = 210, pad = 28, bw = (W - pad * 2) / data.length;
+  const y = (v) => H - pad - ((H - pad * 2 - 10) * v) / max;
   const refLine = ref != null ? `<line x1="${pad}" x2="${W - pad}" y1="${y(ref)}" y2="${y(ref)}" stroke="#3a4a5a" stroke-dasharray="4 4"/>` : "";
-  return `<svg viewBox="0 0 ${W} ${H}" role="img">${refLine}${data.map((d, i) => {
+  const hatch = `<defs><pattern id="thin" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <rect width="6" height="6" fill="#38b6ff" opacity="0.14"/><line x1="0" y1="0" x2="0" y2="6" stroke="#38b6ff" stroke-width="2" opacity="0.5"/></pattern></defs>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${hatch}${refLine}${data.map((d, i) => {
     const x = pad + i * bw + bw * 0.18, w = bw * 0.64;
-    return `<rect x="${x}" y="${y(d.v)}" width="${w}" height="${H - pad - y(d.v)}" rx="4" fill="#38b6ff" opacity="${0.55 + (0.45 * i) / data.length}"/>
-      <text x="${x + w / 2}" y="${y(d.v) - 6}" text-anchor="middle" style="fill:#e6edf3;font-weight:600">${d.v}${unit}</text>
+    const thin = minN != null && d.k < minN;
+    const fill = thin ? `url(#thin)` : `#38b6ff`;
+    const op = thin ? 1 : 0.55 + (0.45 * i) / data.length;
+    return `<rect x="${x}" y="${y(d.v)}" width="${w}" height="${H - pad - y(d.v)}" rx="4" fill="${fill}" opacity="${op}"${thin ? ` stroke="#38b6ff" stroke-opacity="0.45" stroke-dasharray="3 3"` : ""}/>
+      <text x="${x + w / 2}" y="${y(d.v) - 6}" text-anchor="middle" style="fill:${thin ? "#8aa0b4" : "#e6edf3"};font-weight:600">${d.v}${unit}</text>
+      ${thin ? `<text x="${x + w / 2}" y="${y(d.v) - 20}" text-anchor="middle" style="fill:#d98a3a;font-size:10px;font-weight:700">too few</text>` : ""}
       <text x="${x + w / 2}" y="${H - pad + 14}" text-anchor="middle">Game ${d.n}</text>
       <text x="${x + w / 2}" y="${H - pad + 26}" text-anchor="middle">n=${d.k}</text>`;
   }).join("")}</svg>`;

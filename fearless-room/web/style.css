@@ -167,3 +167,5 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .side-tbl .num { text-align: right; }
 .side-tbl .n { color: var(--muted); font-size: 11px; }
 .hint.small { font-size: 11px; }
+
+.hint.stale{color:#e0a85c;border-left:3px solid #d98a3a;padding-left:10px;margin:0 0 10px}
