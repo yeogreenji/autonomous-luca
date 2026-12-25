@@ -273,7 +273,7 @@ function sideAdvice(us, them) {
   const uGap = u.bp - u.rp, tGap = t.bp - t.rp;
   const uOK = u.bg >= SIDE_MIN_GAMES && u.rg >= SIDE_MIN_GAMES && Math.abs(uGap) >= SIDE_MIN_GAP;
   const tOK = t.bg >= SIDE_MIN_GAMES && t.rg >= SIDE_MIN_GAMES && Math.abs(tGap) >= SIDE_MIN_GAP;
-  if (!uOK && !tOK) return { side: null, why: `Neither split clears the bar (${SIDE_MIN_GAMES}+ games each side and a ${SIDE_MIN_GAP}pp gap). Choose on draft priority, not on side.` };
+  if (!uOK && !tOK) return { side: null, why: `Neither split clears the bar (${SIDE_MIN_GAMES}+ games each side and an ${SIDE_MIN_GAP}pp gap). Choose on draft priority, not on side.` };
   // Our own edge first; their weakness only as a tie-breaker.
   if (uOK) {
     const side = uGap > 0 ? "Blue" : "Red";
