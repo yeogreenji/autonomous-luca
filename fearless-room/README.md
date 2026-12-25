@@ -1,5 +1,7 @@
 # Fearless Room
 
+**Live demo: https://fearless-room-yeogreenji.vercel.app**
+
 Draft prep for League of Legends **Fearless** series (Category 2: LoL Macro Scouting & Draft Management).
 
 A coach picks an opponent and gets, in seconds:
@@ -44,7 +46,29 @@ per-game extracts; `web/data/aggregates.json` holds aggregate results only.
 
 ## Built with JetBrains
 
-See `docs/AI_WORKFLOW.md`. (Fill in the IDE / JetBrains Air / Junie steps you actually used.)
+**Qodana** — JetBrains' static analysis engine, the same inspections the IntelliJ-platform IDEs
+run — gates every push to this project. The workflow is
+[`.github/workflows/qodana-fearless-room.yml`](../.github/workflows/qodana-fearless-room.yml);
+the config is [`qodana.yaml`](qodana.yaml). It runs the **Qodana Community for Python** linter,
+which needs no licence and no Qodana Cloud token.
+
+What it actually changed here: the first run reported 12 issues in `pipeline/aggregate.py` —
+nine shadowed names, one PEP 8 naming violation, one unused parameter and one dictionary that
+should have been a literal. Commit `ad7095b` fixes all twelve and adds four tests; `b72c93a`
+clears the last two that the refactor itself introduced. The run is now clean, and each scan
+uploads its SARIF report as a build artifact.
+
+See `docs/AI_WORKFLOW.md` for how the code was written.
+
+## Tests
+
+```bash
+pip install pytest && python -m pytest tests -q
+```
+
+Four tests build a small synthetic season, so the aggregation step runs without the licensed
+GRID data. They pin the two numbers the app puts on screen: hard Fearless (no champion is ever
+picked twice inside a series) and the comfort split by game number.
 
 ## License
 
