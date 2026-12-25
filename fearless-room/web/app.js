@@ -216,6 +216,9 @@ function closePicker() { PK.input = null; $("#picker").hidden = true; }
 function commitChamp(input, name) {
   const gs = S.games[S.current][input.dataset.side];
   if (input.dataset.role) gs.picks[input.dataset.role] = name; else gs.bans[+input.dataset.ban] = name;
+  // render() replaces this element; the browser can still fire its change event on the way
+  // out, carrying the half-typed text. Mark it so the change handler ignores it.
+  input.dataset.committed = "1";
   save(); closePicker(); render();
 }
 
@@ -511,15 +514,27 @@ function bind() {
     if (!el.dataset.side) return;
     // The picker commits on Enter or click; this only catches a typed name the
     // viewer leaves in the box (blur, autofill) so nothing is silently dropped.
+    // Ignore an element the picker already committed, or one already detached.
+    if (el.dataset.committed || !document.contains(el)) return;
     const gs = S.games[S.current][el.dataset.side];
     const v = canonical(el.value);
     if (el.dataset.role) gs.picks[el.dataset.role] = v; else gs.bans[+el.dataset.ban] = v;
     save(); closePicker(); render();
   });
 }
+/** Resolve typed text to a real champion: exact name, else a single unambiguous
+ *  prefix or substring match. Anything else is dropped rather than stored as a
+ *  fake champion, which would otherwise burn a name nobody can pick. */
 function canonical(v) {
   const s = norm(v).toLowerCase();
-  return D.meta.champions.find((c) => c.toLowerCase() === s) || norm(v);
+  if (!s) return "";
+  const exact = D.meta.champions.find((c) => c.toLowerCase() === s);
+  if (exact) return exact;
+  const pre = D.meta.champions.filter((c) => c.toLowerCase().startsWith(s));
+  if (pre.length === 1) return pre[0];
+  const sub = D.meta.champions.filter((c) => c.toLowerCase().includes(s));
+  if (sub.length === 1) return sub[0];
+  return pre.length > 1 || sub.length > 1 ? (pre[0] || sub[0]) : "";
 }
 
 async function main() {

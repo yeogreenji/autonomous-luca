@@ -78,6 +78,16 @@ Four tests build a small synthetic season, so the aggregation step runs without 
 GRID data. They pin the two numbers the app puts on screen: hard Fearless (no champion is ever
 picked twice inside a series) and the comfort split by game number.
 
+A browser smoke test covers the board itself — that the picker commits the full champion name
+rather than the typed prefix, that text matching nothing is dropped instead of stored as a fake
+champion, that locking a game burns ten champions, that the side call states its sample, and
+that 390px has no horizontal scroll:
+
+```
+python3 -m http.server 8778 --directory web &
+node tests/ui_smoke.js
+```
+
 ## License
 
 MIT for the code. GRID data is not included and not covered by this license.
