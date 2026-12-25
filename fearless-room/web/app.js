@@ -163,6 +163,11 @@ function pickerRows(input, q) {
           return b.g - a.g || a.c.localeCompare(b.c);
         })
     : rows.sort((a, b) => {
+        // Champions this player has actually played come first, burned ones included:
+        // seeing that your best champion is already gone is the point of the format.
+        // Then the rest, available before unavailable.
+        const ka = a.g > 0, kb = b.g > 0;
+        if (ka !== kb) return ka ? -1 : 1;
         if (!!a.st !== !!b.st) return a.st ? 1 : -1;
         return b.g - a.g || a.c.localeCompare(b.c);
       });
