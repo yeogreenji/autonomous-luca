@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fearless Room</title>
+<meta name="description" content="Draft prep for Fearless series: opponent scouting, pool-exhaustion tracking and evidence-backed ban/pick calls from GRID pro data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Fearless Room</h1>
+      <p class="sub">Draft prep for Fearless series. Every call shows its sample size.</p>
+    </div>
+  </div>
+  <div class="pickers">
+    <label>Our team <select id="us"></select></label>
+    <span class="vs">vs</span>
+    <label>Opponent <select id="them"></select></label>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-view="board" aria-selected="true">Fearless Board</button>
+  <button role="tab" data-view="scout">Opponent Scout</button>
+  <button role="tab" data-view="insights">League Insights</button>
+</nav>
+
+<main>
+  <!-- ============ FEARLESS BOARD ============ -->
+  <section id="view-board" class="view">
+    <div class="series-bar">
+      <div class="games" id="gameTabs"></div>
+      <div class="series-actions">
+        <button id="autoGame" class="ghost" title="Fill this game with the most likely picks for both teams">Auto-draft this game</button>
+        <button id="nextGame">Lock game &amp; next</button>
+        <button id="resetSeries" class="ghost">Reset series</button>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="col">
+        <div class="panel">
+          <h2>Draft <span class="muted" id="draftTitle"></span></h2>
+          <div class="draft">
+            <div class="side" id="draftUs"></div>
+            <div class="side" id="draftThem"></div>
+          </div>
+          <datalist id="champList"></datalist>
+        </div>
+        <div class="panel">
+          <h2>Burned this series <span class="muted" id="burnCount"></span></h2>
+          <p class="hint">Hard Fearless: a champion picked by either team in an earlier game is gone for both teams. Verified on every series in the data set: <b id="fearlessCheck"></b> repeat picks, including Game 5.</p>
+          <div class="chips" id="burned"></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="panel accent">
+          <h2>Ban calls <span class="muted">pool-pressure ranking</span></h2>
+          <ol class="calls" id="banCalls"></ol>
+        </div>
+        <div class="panel">
+          <h2>Their likely picks <span class="muted">by role, still available</span></h2>
+          <div id="theirPicks" class="roles"></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="panel">
+          <h2>Pool health <span class="muted">comfort = <span class="cmin"></span>+ pro games</span></h2>
+          <div class="health">
+            <div><h3 id="usHealthTitle">Us</h3><div id="usHealth"></div></div>
+            <div><h3 id="themHealthTitle">Them</h3><div id="themHealth"></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Deny-pick candidates</h2>
+          <p class="hint">Comfort champions both teams' same-role players share. Taking one early both secures it and burns it for them.</p>
+          <ol class="calls small" id="denyCalls"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCOUT ============ -->
+  <section id="view-scout" class="view" hidden>
+    <div class="scout-head" id="scoutHead"></div>
+    <div class="grid3">
+      <div class="panel accent"><h2>Three things to know</h2><ol class="calls" id="keyFacts"></ol></div>
+      <div class="panel"><h2>Priority picks <span class="muted">all games</span></h2><div id="prioPicks"></div></div>
+      <div class="panel"><h2>Bans <span class="muted">they make / made vs them, phase 1</span></h2><div id="banTables"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h2>Player pools</h2><div id="pools"></div></div>
+      <div class="panel"><h2>Early objectives <span class="muted">first-to rate, avg time vs league</span></h2><div id="objectives"></div>
+        <h2 class="mt">Late-series picks <span class="muted">Game 3+ only</span></h2><div id="lateSeries"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ INSIGHTS ============ -->
+  <section id="view-insights" class="view" hidden>
+    <div class="grid2">
+      <div class="panel">
+        <h2>Does the comfort edge survive Fearless?</h2>
+        <p class="hint" id="edgeText"></p>
+        <div id="edgeChart" class="chart"></div>
+      </div>
+      <div class="panel">
+        <h2>Pools run dry as the series goes on</h2>
+        <p class="hint" id="newText"></p>
+        <div id="newChart" class="chart"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Comfort-edge win rate by league and game</h2>
+      <div id="leagueTable"></div>
+      <p class="hint" id="method"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot"></footer>
+<script src="app.js"></script>
+</body>
+</html>

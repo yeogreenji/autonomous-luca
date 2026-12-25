@@ -1,0 +1,31 @@
+name: Qodana (fearless-room)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/project-thread-qtymx6
+    paths:
+      - 'fearless-room/**'
+      - '.github/workflows/qodana-fearless-room.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  qodana:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Qodana Scan (Community for Python, no licence, no token)
+        uses: JetBrains/qodana-action@v2026.2
+        with:
+          args: "--project-dir,fearless-room,--linter,jetbrains/qodana-python-community:2026.2"
+          pr-mode: false
+          post-pr-comment: false
+          push-fixes: none
+          use-caches: false
+          upload-result: true
