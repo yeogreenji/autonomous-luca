@@ -119,6 +119,178 @@ function denyCalls(us, them, unav) {
   return out.sort((x, y) => y.s - x.s).slice(0, 6);
 }
 
+/* ---------------- champion picker ----------------
+ * Replaces a plain text box. Typing filters; with the box empty it offers the
+ * picks that actually matter for this slot, and every row carries its evidence
+ * (pro games, win rate) and its Fearless status (burned in game N, banned, taken).
+ * Names only, no champion art: the rules bar third-party marks from the entry.
+ */
+const PK = { input: null, rows: [], hi: 0 };
+
+function slotPlayer(input) {
+  if (!input || !input.dataset.role) return null;
+  const team = teamById(input.dataset.side === "us" ? S.us : S.them);
+  return rosterByRole(team)[input.dataset.role] || null;
+}
+
+/** Why a champion cannot be taken in the current game, or "" when it is free. */
+function statusOf(c, idx) {
+  const burned = burnedBefore(idx).get(c);
+  if (burned) return { kind: "burned", label: `burned G${burned}` };
+  const g = S.games[idx];
+  for (const side of ["us", "them"]) {
+    if (Object.values(g[side].picks).map(norm).includes(c)) return { kind: "taken", label: "picked this game" };
+    if (g[side].bans.map(norm).includes(c)) return { kind: "taken", label: "banned this game" };
+  }
+  return null;
+}
+
+function pickerRows(input, q) {
+  const idx = S.current;
+  const player = slotPlayer(input);
+  const needle = q.trim().toLowerCase();
+  const rows = D.meta.champions.map((c) => {
+    const v = player ? player.pool[c] : null;
+    const st = statusOf(c, idx);
+    return { c, g: v ? v[0] : 0, w: v ? v[1] : 0, r: v ? v[2] : 0, st };
+  });
+  const scored = needle
+    ? rows.filter((x) => x.c.toLowerCase().includes(needle))
+        .sort((a, b) => {
+          const pa = a.c.toLowerCase().startsWith(needle), pb = b.c.toLowerCase().startsWith(needle);
+          if (pa !== pb) return pa ? -1 : 1;
+          if (!!a.st !== !!b.st) return a.st ? 1 : -1;
+          return b.g - a.g || a.c.localeCompare(b.c);
+        })
+    : rows.sort((a, b) => {
+        if (!!a.st !== !!b.st) return a.st ? 1 : -1;
+        return b.g - a.g || a.c.localeCompare(b.c);
+      });
+  return scored.slice(0, 60);
+}
+
+function pickerHTML(rows, player) {
+  if (!rows.length) return `<div class="pk-empty">No champion matches that.</div>`;
+  const head = player
+    ? `<div class="pk-head">${esc(player.name)} · ${ROLE_NAME[player.role]} — ${playerGames(player)} pro games in the data set</div>`
+    : `<div class="pk-head">Ban slot — any champion</div>`;
+  return head + rows.map((x, i) => {
+    const ev = x.g
+      ? `<span class="pk-ev">${x.g} games · ${pct(x.w, x.g)}%${x.r ? ` · ${x.r} recent` : ""}${x.g >= CMIN ? ` <b class="pk-comfort">comfort</b>` : ""}</span>`
+      : `<span class="pk-ev pk-none">no games on record</span>`;
+    const st = x.st ? `<span class="pk-st ${x.st.kind}">${x.st.label}</span>` : "";
+    return `<div class="pk-row ${i === PK.hi ? "hi" : ""} ${x.st ? "off" : ""}" role="option" aria-selected="${i === PK.hi}" data-i="${i}" data-c="${esc(x.c)}"><span class="pk-name">${esc(x.c)}</span>${ev}${st}</div>`;
+  }).join("");
+}
+
+function placePicker(input) {
+  const el = $("#picker"), r = input.getBoundingClientRect();
+  if (window.innerWidth <= 640) { el.style.cssText = ""; el.classList.add("sheet"); return; }
+  el.classList.remove("sheet");
+  const below = window.innerHeight - r.bottom;
+  const w = Math.max(r.width, 320);
+  el.style.left = `${Math.min(r.left, window.innerWidth - w - 12)}px`;
+  el.style.width = `${w}px`;
+  if (below > 260 || below > r.top) { el.style.top = `${r.bottom + 4}px`; el.style.bottom = "auto"; el.style.maxHeight = `${below - 16}px`; }
+  else { el.style.bottom = `${window.innerHeight - r.top + 4}px`; el.style.top = "auto"; el.style.maxHeight = `${r.top - 16}px`; }
+}
+
+function openPicker(input) {
+  if (input.disabled) return;
+  PK.input = input; PK.hi = 0;
+  refreshPicker();
+}
+function refreshPicker() {
+  const input = PK.input;
+  if (!input) return;
+  PK.rows = pickerRows(input, input.value);
+  if (PK.hi >= PK.rows.length) PK.hi = 0;
+  const el = $("#picker");
+  el.innerHTML = pickerHTML(PK.rows, slotPlayer(input));
+  el.hidden = false;
+  placePicker(input);
+  el.querySelector(".pk-row.hi")?.scrollIntoView({ block: "nearest" });
+}
+function closePicker() { PK.input = null; $("#picker").hidden = true; }
+
+function commitChamp(input, name) {
+  const gs = S.games[S.current][input.dataset.side];
+  if (input.dataset.role) gs.picks[input.dataset.role] = name; else gs.bans[+input.dataset.ban] = name;
+  save(); closePicker(); render();
+}
+
+function bindPicker() {
+  document.addEventListener("focusin", (e) => { if (e.target.classList?.contains("champ")) openPicker(e.target); });
+  document.addEventListener("input", (e) => { if (e.target === PK.input) { PK.hi = 0; refreshPicker(); } });
+  document.addEventListener("keydown", (e) => {
+    if (!PK.input) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      PK.hi = Math.max(0, Math.min(PK.rows.length - 1, PK.hi + (e.key === "ArrowDown" ? 1 : -1)));
+      refreshPicker();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const row = PK.rows[PK.hi];
+      if (row) commitChamp(PK.input, row.c);
+    } else if (e.key === "Escape" || e.key === "Tab") {
+      const input = PK.input; closePicker();
+      if (e.key === "Escape") { input.value = (input.dataset.role ? S.games[S.current][input.dataset.side].picks[input.dataset.role] : S.games[S.current][input.dataset.side].bans[+input.dataset.ban]) || ""; }
+    }
+  });
+  $("#picker").addEventListener("mousedown", (e) => {
+    const row = e.target.closest(".pk-row");
+    if (!row || !PK.input) return;
+    e.preventDefault();
+    commitChamp(PK.input, row.dataset.c);
+  });
+  document.addEventListener("mousedown", (e) => {
+    if (PK.input && !e.target.closest("#picker") && e.target !== PK.input) closePicker();
+  });
+  window.addEventListener("resize", () => { if (PK.input) placePicker(PK.input); });
+  window.addEventListener("scroll", () => { if (PK.input) placePicker(PK.input); }, true);
+}
+
+
+/** Side (blue/red) record for one team, and the league baseline, both with sample sizes.
+ *  A recommendation is only made when the sample is big enough and the gap is real;
+ *  otherwise it says so, because a coach should not trade draft priority for noise. */
+const SIDE_MIN_GAMES = 20;   // per side, before we call a team's split meaningful
+const SIDE_MIN_GAP = 8;      // percentage points between a team's two sides
+function sideSplit(t) {
+  const b = t.side.blue || [0, 0], r = t.side.red || [0, 0];
+  return { bg: b[0], bw: b[1], rg: r[0], rw: r[1], bp: pct(b[1], b[0]), rp: pct(r[1], r[0]) };
+}
+function leagueSide() {
+  let bg = 0, bw = 0, rg = 0, rw = 0;
+  for (const t of D.teams) { bg += t.side.blue[0]; bw += t.side.blue[1]; rg += t.side.red[0]; rw += t.side.red[1]; }
+  return { bg, bw, rg, rw, bp: pct(bw, bg), rp: pct(rw, rg) };
+}
+function sideAdvice(us, them) {
+  const u = sideSplit(us), t = sideSplit(them);
+  const uGap = u.bp - u.rp, tGap = t.bp - t.rp;
+  const uOK = u.bg >= SIDE_MIN_GAMES && u.rg >= SIDE_MIN_GAMES && Math.abs(uGap) >= SIDE_MIN_GAP;
+  const tOK = t.bg >= SIDE_MIN_GAMES && t.rg >= SIDE_MIN_GAMES && Math.abs(tGap) >= SIDE_MIN_GAP;
+  if (!uOK && !tOK) return { side: null, why: `Neither split clears the bar (${SIDE_MIN_GAMES}+ games each side and a ${SIDE_MIN_GAP}pp gap). Choose on draft priority, not on side.` };
+  // Our own edge first; their weakness only as a tie-breaker.
+  if (uOK) {
+    const side = uGap > 0 ? "Blue" : "Red";
+    const extra = tOK && ((uGap > 0) === (tGap > 0)) ? ` ${esc(them.name)} lean the same way, so this also takes the side they prefer.` : "";
+    return { side, why: `${esc(us.name)} are ${Math.abs(uGap)}pp better on ${side.toLowerCase()} (${u.bp}% on ${u.bg} blue, ${u.rp}% on ${u.rg} red).${extra}` };
+  }
+  const side = tGap > 0 ? "Red" : "Blue";
+  return { side, why: `No usable split for ${esc(us.name)}, but ${esc(them.name)} are ${Math.abs(tGap)}pp worse on ${side.toLowerCase()} (${t.bp}% on ${t.bg} blue, ${t.rp}% on ${t.rg} red), so take it away from them.` };
+}
+function renderSideCall(us, them) {
+  const L = leagueSide(), u = sideSplit(us), t = sideSplit(them), a = sideAdvice(us, them);
+  const row = (name, x) => `<tr><td>${esc(name)}</td><td class="num">${x.bp}%<span class="n"> / ${x.bg}</span></td><td class="num">${x.rp}%<span class="n"> / ${x.rg}</span></td></tr>`;
+  $("#sideCall").innerHTML =
+    `<p class="side-pick">${a.side ? `Take <b class="${a.side === "Blue" ? "blue" : "red"}">${a.side}</b>` : `<b>No side edge</b>`}</p>
+     <p class="hint">${a.why}</p>
+     <table class="tbl side-tbl"><thead><tr><th></th><th class="num">Blue</th><th class="num">Red</th></tr></thead><tbody>
+     ${row(us.name, u)}${row(them.name, t)}${row("Data set", L)}</tbody></table>
+     <p class="hint small">Win rate / games played on that side, over the whole data set. Side is unrecorded in a handful of games, so the two columns do not sum identically.</p>`;
+}
+
 /* ---------------- board rendering ---------------- */
 function render() {
   const us = teamById(S.us), them = teamById(S.them);
@@ -141,9 +313,9 @@ function render() {
     const slots = ROLES.map((r) => {
       const v = gs.picks[r];
       const bad = v && burned.has(norm(v));
-      return `<div class="slot"><span class="role">${r}</span><input list="champList" data-side="${key}" data-role="${r}" value="${esc(v)}" placeholder="${esc(ROLE_NAME[r])} pick" class="${bad ? "bad" : ""}" ${bad ? `title="Burned in Game ${burned.get(norm(v))}"` : ""} ${gs === g.us || gs === g.them ? "" : ""}></div>`;
+      return `<div class="slot"><span class="role">${r}</span><input class="champ ${bad ? "bad" : ""}" autocomplete="off" spellcheck="false" data-side="${key}" data-role="${r}" value="${esc(v)}" placeholder="${esc(ROLE_NAME[r])} pick" ${bad ? `title="Burned in Game ${burned.get(norm(v))}"` : ""}></div>`;
     }).join("");
-    const bans = gs.bans.map((v, i) => `<input list="champList" data-side="${key}" data-ban="${i}" value="${esc(v)}" placeholder="B${i + 1}">`).join("");
+    const bans = gs.bans.map((v, i) => `<input class="champ" autocomplete="off" spellcheck="false" data-side="${key}" data-ban="${i}" value="${esc(v)}" placeholder="B${i + 1}">`).join("");
     return `<h3>${esc(team.name)}</h3>${slots}<div class="label-sm">Bans</div><div class="bans">${bans}</div>`;
   };
   $("#draftUs").className = "side us"; $("#draftUs").innerHTML = sideHTML("us", us);
@@ -154,6 +326,8 @@ function render() {
   // burned
   $("#burnCount").textContent = `${burned.size} champions`;
   $("#burned").innerHTML = burned.size ? [...burned].map(([c, n]) => `<span class="chip burn">${esc(c)}<span class="g">G${n}</span></span>`).join("") : `<span class="empty">Nothing burned yet - Game 1 has the full pool.</span>`;
+
+  renderSideCall(us, them);
 
   // ban calls
   const bans = banCalls(them, unav, idx, "them");
@@ -335,10 +509,12 @@ function bind() {
       return;
     }
     if (!el.dataset.side) return;
+    // The picker commits on Enter or click; this only catches a typed name the
+    // viewer leaves in the box (blur, autofill) so nothing is silently dropped.
     const gs = S.games[S.current][el.dataset.side];
     const v = canonical(el.value);
     if (el.dataset.role) gs.picks[el.dataset.role] = v; else gs.bans[+el.dataset.ban] = v;
-    save(); render();
+    save(); closePicker(); render();
   });
 }
 function canonical(v) {
@@ -356,7 +532,6 @@ async function main() {
   CMIN = D.insights.comfortMin;
   document.querySelectorAll(".cmin").forEach((e) => (e.textContent = CMIN));
   $("#fearlessCheck").textContent = D.meta.fearlessRepeats;
-  $("#champList").innerHTML = D.meta.champions.map((c) => `<option value="${esc(c)}">`).join("");
   const teams = [...D.teams].sort((a, b) => a.name.localeCompare(b.name));
   const opts = teams.map((t) => `<option value="${t.id}">${esc(t.name)} (${t.league})</option>`).join("");
   $("#us").innerHTML = opts; $("#them").innerHTML = opts;
@@ -367,6 +542,7 @@ async function main() {
   const them = last && teamById(last.them) ? last.them : (sameLeague[0] || teams.find((t) => t.id !== us)).id;
   $("#us").value = us; $("#them").value = them;
   bind();
+  bindPicker();
   loadSeries(us, them);
   renderInsights();
   const v = store.get("fr:view");

@@ -40,6 +40,16 @@ Fixes:
 
 Second run after the fixes, with the IDE caches cleared: **0 problems**. `pytest` still passes.
 
+### Second pass over the front end
+
+The profile was then widened to the IDE's JavaScript, HTML and CSS inspections and run over
+`web/`. It reported **no correctness problems** in `app.js`, `index.html` or `style.css` —
+only 8 spelling hits on identifiers (`CMIN`, `mmss`, `thead`, `tbody`, `mousedown`, `Segoe`,
+`voidgrub`), which went into the project dictionary. Those 8 are kept in
+`inspection-before/web-SpellCheckingInspection.json`. The 1,001 further hits on champion names
+inside `web/data/aggregates.json` are not in that file: the data folder is excluded from the
+module, and only the explicit `-d web` scope of this one run reached it.
+
 ## Qodana (secondary)
 
 `qodana.yaml` and `.github/workflows/qodana-fearless-room.yml` run

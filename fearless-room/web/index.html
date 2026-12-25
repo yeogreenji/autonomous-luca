@@ -49,12 +49,15 @@
             <div class="side" id="draftUs"></div>
             <div class="side" id="draftThem"></div>
           </div>
-          <datalist id="champList"></datalist>
         </div>
         <div class="panel">
           <h2>Burned this series <span class="muted" id="burnCount"></span></h2>
           <p class="hint">Hard Fearless: a champion picked by either team in an earlier game is gone for both teams. Verified on every series in the data set: <b id="fearlessCheck"></b> repeat picks, including Game 5.</p>
           <div class="chips" id="burned"></div>
+        </div>
+        <div class="panel">
+          <h2>Side call <span class="muted">blue or red, this game</span></h2>
+          <div id="sideCall"></div>
         </div>
       </div>
 
@@ -124,6 +127,7 @@
 </main>
 
 <footer class="foot" id="foot"></footer>
+<div id="picker" class="picker" hidden role="listbox" aria-label="Champion search"></div>
 <script src="app.js"></script>
 </body>
 </html>
