@@ -32,7 +32,7 @@ def league_of(event: str) -> str:
 
 def main() -> None:
     rows = json.loads(CACHE.read_text(encoding="utf-8"))
-    rows.sort(key=lambda r: (r["date"], r["series"], r["n"]))
+    rows.sort(key=lambda row: (row["date"], row["series"], row["n"]))
     last_date = dt.date.fromisoformat(rows[-1]["date"])
     recent_cut = (last_date - dt.timedelta(days=RECENT_DAYS)).isoformat()
 
@@ -47,13 +47,13 @@ def main() -> None:
     role = {pid: c.most_common(1)[0][0] for pid, c in role_votes.items()}
 
     # ---------- per team / per player accumulators ----------
-    T: dict[str, dict] = {}
+    teams_acc: dict[str, dict] = {}
 
-    def team(tid, name):
-        t = T.get(tid)
-        if not t:
-            t = T[tid] = {
-                "id": tid, "name": name, "leagues": collections.Counter(), "games": 0, "wins": 0,
+    def team(team_id, name):
+        acc = teams_acc.get(team_id)
+        if not acc:
+            acc = teams_acc[team_id] = {
+                "id": team_id, "name": name, "leagues": collections.Counter(), "games": 0, "wins": 0,
                 "series": set(), "lastDate": "", "lastSeries": "",
                 "side": {"blue": [0, 0], "red": [0, 0]},
                 "byGame": collections.defaultdict(lambda: [0, 0]),
@@ -62,11 +62,11 @@ def main() -> None:
                 "firstPick": collections.Counter(),                          # their 1st pick when they own pick 1
                 "bans": collections.defaultdict(lambda: [0, 0, 0]),         # n, phase-1 n, recent n
                 "bansVs": collections.Counter(),                             # what opponents ban vs them (phase 1)
-                "obj": {k: [0, 0, 0] for k in OBJ_KEYS},                     # taken, games, sum seconds when taken
+                "obj": {key: [0, 0, 0] for key in OBJ_KEYS},                 # taken, games, sum seconds when taken
                 "lastRoster": {},
             }
-        t["name"] = name  # keep latest broadcast name
-        return t
+        acc["name"] = name  # keep latest broadcast name
+        return acc
 
     pool: dict[str, dict] = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0, 0]))
     history: dict[tuple, int] = collections.Counter()  # (player, champ) -> prior games (chronological)
@@ -162,46 +162,45 @@ def main() -> None:
             pp[0] += 1; pp[1] += r["winner"] == p["team"]; pp[2] += recent
 
     # ---------- serialise ----------
-    def top(d, k=None, n=40):
+    def top(d, n=40):
         items = sorted(d.items(), key=lambda kv: -(kv[1][0] if isinstance(kv[1], list) else kv[1]))
         return dict(items[:n])
 
     teams_out = []
-    for t in T.values():
-        if t["games"] < 6:
+    for acc in teams_acc.values():
+        if acc["games"] < 6:
             continue
         roster = []
-        for pid in t["lastRoster"]:
+        for pid in acc["lastRoster"]:
             pl = pool[pid]
             roster.append({
                 "id": pid, "name": pname.get(pid, pid), "role": role.get(pid, "?"),
                 "pool": dict(sorted(pl.items(), key=lambda kv: -kv[1][0])[:25]),
             })
         order = {"TOP": 0, "JNG": 1, "MID": 2, "BOT": 3, "SUP": 4}
-        roster.sort(key=lambda p: order.get(p["role"], 9))
+        roster.sort(key=lambda member: order.get(member["role"], 9))
         teams_out.append({
-            "id": t["id"], "name": t["name"], "league": t["leagues"].most_common(1)[0][0],
-            "games": t["games"], "wins": t["wins"], "series": len(t["series"]), "lastDate": t["lastDate"],
-            "side": t["side"], "byGame": dict(t["byGame"]),
-            "picks": top(t["picks"], n=60), "pickByGame": {k: dict(v.most_common(15)) for k, v in t["pickByGame"].items()},
-            "firstPick": dict(t["firstPick"].most_common(10)),
-            "bans": top(t["bans"], n=30), "bansVs": dict(t["bansVs"].most_common(15)),
-            "obj": t["obj"], "roster": roster,
+            "id": acc["id"], "name": acc["name"], "league": acc["leagues"].most_common(1)[0][0],
+            "games": acc["games"], "wins": acc["wins"], "series": len(acc["series"]), "lastDate": acc["lastDate"],
+            "side": acc["side"], "byGame": dict(acc["byGame"]),
+            "picks": top(acc["picks"], n=60), "pickByGame": {game_no: dict(c.most_common(15)) for game_no, c in acc["pickByGame"].items()},
+            "firstPick": dict(acc["firstPick"].most_common(10)),
+            "bans": top(acc["bans"], n=30), "bansVs": dict(acc["bansVs"].most_common(15)),
+            "obj": acc["obj"], "roster": roster,
         })
-    teams_out.sort(key=lambda t: (t["league"], t["name"]))
+    teams_out.sort(key=lambda entry: (entry["league"], entry["name"]))
 
     insights = {
         "comfortMin": COMFORT_MIN, "from": INSIGHT_FROM,
-        "byGame": {str(k): v for k, v in sorted(by_n.items())},
-        "edgeByLeague": {k: dict(v) for k, v in by_n_league.items()},
+        "byGame": {str(game_no): v for game_no, v in sorted(by_n.items())},
+        "edgeByLeague": {lg: dict(v) for lg, v in by_n_league.items()},
     }
     meta = {"games": len(rows), "series": len({r["series"] for r in rows}), "first": rows[0]["date"],
             "last": rows[-1]["date"], "recentDays": RECENT_DAYS,
-            "fearlessRepeats": 0,  # verified in check_fearless(): no champion is ever picked twice in a series
+            "fearlessRepeats": check_fearless(rows),  # no champion is ever picked twice in a series
             "champions": sorted({a["champ"] for r in rows for a in r["draft"] if a.get("champ")}),
             "leagueObj": league_obj(rows),
             "source": "GRID esports data (Sky's The Limit 2026 starter). Aggregates only."}
-    meta["fearlessRepeats"] = check_fearless(rows)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"meta": meta, "insights": insights, "teams": teams_out}, separators=(",", ":")),
                    encoding="utf-8")
@@ -222,7 +221,7 @@ def league_obj(rows) -> dict:
 def check_fearless(rows) -> int:
     seen: dict[str, set] = collections.defaultdict(set)
     repeats = 0
-    for r in sorted(rows, key=lambda r: (r["series"], r["n"])):
+    for r in sorted(rows, key=lambda row: (row["series"], row["n"])):
         picks = {a["champ"] for a in r["draft"] if a["kind"] == "pick"}
         repeats += len(picks & seen[r["series"]])
         seen[r["series"]] |= picks
