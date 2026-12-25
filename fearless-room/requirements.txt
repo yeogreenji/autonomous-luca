@@ -1,0 +1,4 @@
+# Optional: only needed to re-run pipeline/extract.py against the raw GRID feeds.
+# The committed web/data/aggregates.json needs nothing to view.
+zstandard>=0.22
+pytest>=8.0

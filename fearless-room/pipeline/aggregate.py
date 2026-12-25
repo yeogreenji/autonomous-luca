@@ -74,7 +74,8 @@ def main() -> None:
     # insights
     by_n = collections.defaultdict(lambda: {"games": 0, "picks": 0, "newPicks": 0, "comfortPicks": 0,
                                             "edgeGames": 0, "edgeWins": 0, "blueWins": 0})
-    by_n_league = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))  # league->n->[edge games, edge wins]
+    # league -> n -> [edge games, edge wins]
+    by_n_league = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
 
     for r in rows:
         tids = list(r["teams"].keys())
@@ -92,7 +93,8 @@ def main() -> None:
             if a["kind"] == "ban":
                 ban_i += 1
                 b = t["bans"][a["champ"]]
-                b[0] += 1; b[2] += recent
+                b[0] += 1
+                b[2] += recent
                 if ban_i <= 6:
                     b[1] += 1
                     team(opp, r["teams"][opp]["name"])["bansVs"][a["champ"]] += 1
@@ -102,7 +104,9 @@ def main() -> None:
                     first_pick_done = True
                 won = r["winner"] == tid
                 p = t["picks"][a["champ"]]
-                p[0] += 1; p[1] += won; p[2] += recent
+                p[0] += 1
+                p[1] += won
+                p[2] += recent
                 t["pickByGame"][str(r["n"])][a["champ"]] += 1
 
         comfort = {}
@@ -111,7 +115,8 @@ def main() -> None:
             won = r["winner"] == tid
             side = r["teams"][tid]["side"]
             t["leagues"][lg] += 1
-            t["games"] += 1; t["wins"] += won
+            t["games"] += 1
+            t["wins"] += won
             t["series"].add(r["series"])
             if r["date"] >= t["lastDate"]:
                 if r["series"] != t["lastSeries"]:
@@ -121,9 +126,11 @@ def main() -> None:
                     if p["team"] == tid:
                         t["lastRoster"][p["player"]] = 1
             if side in t["side"]:
-                t["side"][side][0] += 1; t["side"][side][1] += won
+                t["side"][side][0] += 1
+                t["side"][side][1] += won
             bg = t["byGame"][str(r["n"])]
-            bg[0] += 1; bg[1] += won
+            bg[0] += 1
+            bg[1] += won
             for k in OBJ_KEYS:
                 o = r["obj"].get(k)
                 if o:
@@ -152,14 +159,18 @@ def main() -> None:
             a, b = tids
             if comfort[a] != comfort[b]:
                 more = a if comfort[a] > comfort[b] else b
-                s["edgeGames"] += 1; s["edgeWins"] += r["winner"] == more
+                s["edgeGames"] += 1
+                s["edgeWins"] += r["winner"] == more
                 e = by_n_league[lg][str(r["n"])]
-                e[0] += 1; e[1] += r["winner"] == more
+                e[0] += 1
+                e[1] += r["winner"] == more
         # update history + player pools AFTER the game
         for p in r["roster"]:
             history[(p["player"], p["champ"])] += 1
             pp = pool[p["player"]][p["champ"]]
-            pp[0] += 1; pp[1] += r["winner"] == p["team"]; pp[2] += recent
+            pp[0] += 1
+            pp[1] += r["winner"] == p["team"]
+            pp[2] += recent
 
     # ---------- serialise ----------
     def top(d, n=40):
@@ -183,7 +194,9 @@ def main() -> None:
             "id": tm["id"], "name": tm["name"], "league": tm["leagues"].most_common(1)[0][0],
             "games": tm["games"], "wins": tm["wins"], "series": len(tm["series"]), "lastDate": tm["lastDate"],
             "side": tm["side"], "byGame": dict(tm["byGame"]),
-            "picks": top(tm["picks"], n=60), "pickByGame": {game_no: dict(c.most_common(15)) for game_no, c in tm["pickByGame"].items()},
+            "picks": top(tm["picks"], n=60),
+            "pickByGame": {game_no: dict(c.most_common(15))
+                           for game_no, c in tm["pickByGame"].items()},
             "firstPick": dict(tm["firstPick"].most_common(10)),
             "bans": top(tm["bans"], n=30), "bansVs": dict(tm["bansVs"].most_common(15)),
             "obj": tm["obj"], "roster": roster,
@@ -214,7 +227,8 @@ def league_obj(rows) -> dict:
         for k in OBJ_KEYS:
             o = r["obj"].get(k)
             if o and o.get("t"):
-                acc[k][0] += o["t"]; acc[k][1] += 1
+                acc[k][0] += o["t"]
+                acc[k][1] += 1
     return {k: round(v[0] / v[1]) if v[1] else None for k, v in acc.items()}
 
 

@@ -1,0 +1,344 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/extract.py",
+      "line": 81,
+      "offset": 21,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/extract.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/extract.py",
+      "line": 81,
+      "offset": 32,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/extract.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/extract.py",
+      "line": 81,
+      "offset": 43,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/extract.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/extract.py",
+      "line": 81,
+      "offset": 54,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/extract.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 77,
+      "offset": 92,
+      "length": 36,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": "# league-\u003en-\u003e[edge games, edge wins]",
+      "language": "Python",
+      "description": "PEP 8: E501 line too long (128 \u003e 120 characters)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 95,
+      "offset": 25,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 105,
+      "offset": 25,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 105,
+      "offset": 38,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 114,
+      "offset": 27,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 124,
+      "offset": 39,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 126,
+      "offset": 22,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 155,
+      "offset": 35,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 157,
+      "offset": 25,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 162,
+      "offset": 22,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 162,
+      "offset": 57,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 186,
+      "offset": 114,
+      "length": 12,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": "\"pickByGame\"",
+      "language": "Python",
+      "description": "PEP 8: E501 line too long (137 \u003e 120 characters)"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 217,
+      "offset": 35,
+      "length": 1,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "PEP 8 coding style violation",
+        "id": "PyPep8Inspection",
+        "severity": "WEAK WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": ";",
+      "language": "Python",
+      "description": "PEP 8: E702 multiple statements on one line (semicolon)"
+    }
+  ]
+}

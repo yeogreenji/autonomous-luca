@@ -46,6 +46,14 @@ per-game extracts; `web/data/aggregates.json` holds aggregate results only.
 
 ## Built with JetBrains
 
+**PyCharm Community 2025.3** (build PY-253.28294.336) is the IDE this project is developed in.
+It is a normal PyCharm project: [`.idea/`](.idea) is committed, with the module, the interpreter
+binding, the inspection profile and the project dictionary. Because the machine is headless, the
+IDE is driven through its documented command-line inspector (`inspect.sh`), which starts a real
+PyCharm instance and runs the IDE's own inspections. The first run reported 24 problems across
+`pipeline/`; after the fixes, and with the IDE caches cleared, it reports 0. The raw results of
+the first run and the full write-up are in [`docs/jetbrains/`](docs/jetbrains/README.md).
+
 **Qodana** — JetBrains' static analysis engine, the same inspections the IntelliJ-platform IDEs
 run — gates every push to this project. The workflow is
 [`.github/workflows/qodana-fearless-room.yml`](../.github/workflows/qodana-fearless-room.yml);

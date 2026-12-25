@@ -78,7 +78,11 @@ def _track_positions(out, g):
             x, y = pos["x"], pos["y"]
             a = rec["pos"].setdefault(p["id"], [0, 0.0, 0.0, 0.0, 0.0])
             d = x - y
-            a[0] += 1; a[1] += x; a[2] += y; a[3] += d; a[4] += d * d
+            a[0] += 1
+            a[1] += x
+            a[2] += y
+            a[3] += d
+            a[4] += d * d
 
 
 def assign_roles(players, pos, sup_buyers):

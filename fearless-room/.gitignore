@@ -8,3 +8,4 @@ stl-hackathon-2026-grid-starter/
 # local per-game extract (derived from licensed data) - never commit
 .cache/
 __pycache__/
+.venv/
