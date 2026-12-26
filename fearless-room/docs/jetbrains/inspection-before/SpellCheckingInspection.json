@@ -1,0 +1,124 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/extract.py",
+      "line": 24,
+      "offset": 8,
+      "length": 5,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "Spelling",
+        "id": "SpellCheckingInspection",
+        "severity": "TYPO",
+        "attribute_key": "TYPO"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/extract.py"
+      },
+      "highlighted_element": "zopen",
+      "language": "Python",
+      "description": "Typo: In word \u0027zopen\u0027"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/extract.py",
+      "line": 29,
+      "offset": 8,
+      "length": 5,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "Spelling",
+        "id": "SpellCheckingInspection",
+        "severity": "TYPO",
+        "attribute_key": "TYPO"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/extract.py"
+      },
+      "highlighted_element": "zopen",
+      "language": "Python",
+      "description": "Typo: In word \u0027zopen\u0027"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/extract.py",
+      "line": 60,
+      "offset": 62,
+      "length": 6,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "Spelling",
+        "id": "SpellCheckingInspection",
+        "severity": "TYPO",
+        "attribute_key": "TYPO"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/extract.py"
+      },
+      "highlighted_element": "laning",
+      "language": "Python",
+      "description": "Typo: In word \u0027laning\u0027"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/extract.py",
+      "line": 85,
+      "offset": 72,
+      "length": 6,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "Spelling",
+        "id": "SpellCheckingInspection",
+        "severity": "TYPO",
+        "attribute_key": "TYPO"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/extract.py"
+      },
+      "highlighted_element": "laning",
+      "language": "Python",
+      "description": "Typo: In word \u0027laning\u0027"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 41,
+      "offset": 4,
+      "length": 5,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "Spelling",
+        "id": "SpellCheckingInspection",
+        "severity": "TYPO",
+        "attribute_key": "TYPO"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": "pname",
+      "language": "Python",
+      "description": "Typo: In word \u0027pname\u0027"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/pipeline/aggregate.py",
+      "line": 80,
+      "offset": 8,
+      "length": 4,
+      "module": "fearless-room",
+      "problem_class": {
+        "name": "Spelling",
+        "id": "SpellCheckingInspection",
+        "severity": "TYPO",
+        "attribute_key": "TYPO"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/pipeline/aggregate.py"
+      },
+      "highlighted_element": "tids",
+      "language": "Python",
+      "description": "Typo: In word \u0027tids\u0027"
+    }
+  ]
+}
