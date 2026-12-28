@@ -174,11 +174,11 @@ def atlassian() -> dict:
 
 # ---------- 현상금(Superteam Earn) ----------
 def bounties() -> dict:
-    d = get("https://earn.superteam.fun/api/listings?take=50") or []
+    d = get("https://superteam.fun/api/listings?take=50") or []
     return {"superteam": [{"title": x["title"], "reward": x.get("rewardAmount"), "token": x.get("token"),
                            "deadline": x.get("deadline"), "type": x.get("type"), "agent": x.get("agentAccess"),
                            "submissions": (x.get("_count") or {}).get("Submission"),
-                           "url": "https://earn.superteam.fun/listing/" + x["slug"]} for x in d]}
+                           "url": "https://superteam.fun/earn/listing/" + x["slug"]} for x in d]}
 
 
 # ---------- 일감 리드(HN Freelancer 스레드) ----------
