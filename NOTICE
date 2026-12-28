@@ -1,0 +1,9 @@
+Data notice
+===========
+
+The MIT licence in LICENSE covers the code in this repository.
+
+It does not cover the GRID esports data that fearless-room/web/data/aggregates.json
+was built from. That data is licensed by Cloud9/GRID for the Sky's The Limit
+hackathon only. No GRID feed, `meta/` copy or per-game extract is included in this
+repository, and none may be redistributed from it.
