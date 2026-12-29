@@ -314,3 +314,7 @@
 - 요청 1,916회·실패 1회(소요 약 21분), 직접 읽은 항목 7,038개(Gumroad 카테고리 365·전체 상품 763,444개 밀도, Firefox 500·WordPress 500·Atlassian 35·HN 224·공모전 348 중 통과 98, 후기 날짜 930, 현상금 5).
 - 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-29.md (latest.md 동일)
 - 실패 1회는 현상금(Superteam) 요청. 주소가 superteam.fun으로 옮겨져 있어 scan.py의 API·상세 주소를 새 도메인으로 바꾸고 이 소스만 다시 받아 스냅샷에 채움(재시도 첫 1회도 실패, 이후 정상. 일시 실패의 HTTP 코드는 기록되지 않아 원인 미확인).
+
+## 2026-12-30 07:47 KST · 루카 데이터 수집
+- 요청 1,921회·실패 0회(소요 약 21분), 직접 읽은 항목 7,052개(Gumroad 카테고리 365·전체 상품 763,881개 밀도, Firefox 500·WordPress 500·Atlassian 35·HN 224·공모전 349 중 통과 94, 후기 날짜 936, 현상금 5).
+- 리포트: /mnt/project-files/brie-lab/research/luca/2026-12-30.md (latest.md 동일)
