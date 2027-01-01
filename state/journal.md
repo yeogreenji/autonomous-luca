@@ -327,3 +327,7 @@
 - 요청 1,924회·실패 0회(소요 약 20분), 직접 읽은 항목 7,068개(Gumroad 카테고리 365·전체 상품 765,070개 밀도, Firefox 500·WordPress 500·Atlassian 35·HN 224·공모전 344 중 통과 91, 후기 날짜 947, 현상금 5).
 - 리포트: /mnt/project-files/brie-lab/research/luca/2027-01-01.md (latest.md 동일)
 - 참고: Gumroad 상품 페이지의 sales_count는 판매자가 공개한 경우만 보임(관련 유료 45개 중 7개). 후기 3개에 판매 202개인 사례가 있어 후기 수는 판매를 크게 낮게 잡음.
+
+## 2027-01-02 07:45 KST · 루카 데이터 수집
+- 요청 1,930회·실패 0회(소요 약 21분), 직접 읽은 항목 7,056개(Gumroad 카테고리 365·전체 상품 766,855개 밀도, Firefox 500·WordPress 500·Atlassian 35·HN 224·공모전 331 중 통과 65, 후기 날짜 952, 현상금 5).
+- 리포트: /mnt/project-files/brie-lab/research/luca/2027-01-02.md (latest.md 동일)
